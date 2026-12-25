@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
+import '../content/content_mode.dart';
+import '../content/content_mode_switcher.dart';
+import '../content/kdrama_home.dart';
 import '../data/anitabi_client.dart';
 import '../data/pilgrimage_repository.dart';
 import '../l10n/app_localizations.dart';
@@ -35,6 +38,7 @@ class ExploreScreen extends StatefulWidget {
     required this.onPlanUpdated,
     this.searchRequest,
     this.anitabiClient,
+    this.onOpenMap,
     super.key,
   });
 
@@ -58,6 +62,9 @@ class ExploreScreen extends StatefulWidget {
   final Future<void> Function() onPlanUpdated;
 
   final AnitabiClient? anitabiClient;
+
+  /// 韩剧首页的地区入口：切到地图页。
+  final VoidCallback? onOpenMap;
 
   /// Invoked when a work card is tapped. Receives the tapped item (which may
   /// carry a [ExploreWorkItem.planId]) so the shell can switch to the owning
@@ -112,7 +119,12 @@ class _ExploreScreenState extends State<ExploreScreen>
     _anitabiClient = widget.anitabiClient ?? AnitabiClient();
     _catalogFuture = _fetchCatalog();
     widget.searchRequest?.addListener(_onSearchRequested);
+    contentModeController.addListener(_onContentModeChanged);
     _loadAllPlans();
+  }
+
+  void _onContentModeChanged() {
+    if (mounted) setState(() {});
   }
 
   Future<void> _loadAllPlans() async {
@@ -130,6 +142,7 @@ class _ExploreScreenState extends State<ExploreScreen>
   @override
   void dispose() {
     widget.searchRequest?.removeListener(_onSearchRequested);
+    contentModeController.removeListener(_onContentModeChanged);
     _searchTimer?.cancel();
     _searchController.dispose();
     super.dispose();
@@ -671,6 +684,28 @@ class _ExploreScreenState extends State<ExploreScreen>
       );
     }
 
+    // ── K-Drama mode: 韩剧首页 ────────────────────────────────────
+    if (contentModeController.value == ContentMode.kDrama) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        body: SafeArea(
+          bottom: false,
+          child: ListView(
+            children: [
+              const Padding(
+                padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: ContentModeSwitcher(),
+                ),
+              ),
+              KDramaHome(onOpenMap: widget.onOpenMap ?? () {}),
+            ],
+          ),
+        ),
+      );
+    }
+
     // ── Normal mode: catalog + collections ────────────────────────
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -693,6 +728,8 @@ class _ExploreScreenState extends State<ExploreScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      const ContentModeSwitcher(),
+                      const SizedBox(height: 8),
                       Text(
                         l10n.tabExplore,
                         style: const TextStyle(

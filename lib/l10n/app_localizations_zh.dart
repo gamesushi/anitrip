@@ -4903,6 +4903,42 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get photoLocationWriteFailed => '位置没能写进照片';
+
+  @override
+  String get modeAnime => '动漫';
+
+  @override
+  String get modeKDrama => '韩剧';
+
+  @override
+  String get kdramaHeroTitle => '韩剧圣地巡礼';
+
+  @override
+  String get kdramaHeroSubtitle => '走进你喜欢的韩剧里的那些地方。';
+
+  @override
+  String get kdramaComingSoon => '韩剧取景地正在逐个核实，核实过的地点会陆续上线。';
+
+  @override
+  String get kdramaRegionsTitle => '地区探索';
+
+  @override
+  String get regionSeoul => '首尔';
+
+  @override
+  String get regionBusan => '釜山';
+
+  @override
+  String get regionIncheon => '仁川';
+
+  @override
+  String get regionGangwon => '江原';
+
+  @override
+  String get regionGyeonggi => '京畿';
+
+  @override
+  String get regionJeju => '济州';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -9780,4 +9816,40 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get photoLocationWriteFailed => '位置沒能寫進照片';
+
+  @override
+  String get modeAnime => '動漫';
+
+  @override
+  String get modeKDrama => '韓劇';
+
+  @override
+  String get kdramaHeroTitle => '韓劇聖地巡禮';
+
+  @override
+  String get kdramaHeroSubtitle => '走進你喜歡的韓劇裡的那些地方。';
+
+  @override
+  String get kdramaComingSoon => '韓劇取景地正在逐個核實，核實過的地點會陸續上線。';
+
+  @override
+  String get kdramaRegionsTitle => '地區探索';
+
+  @override
+  String get regionSeoul => '首爾';
+
+  @override
+  String get regionBusan => '釜山';
+
+  @override
+  String get regionIncheon => '仁川';
+
+  @override
+  String get regionGangwon => '江原';
+
+  @override
+  String get regionGyeonggi => '京畿';
+
+  @override
+  String get regionJeju => '濟州';
 }

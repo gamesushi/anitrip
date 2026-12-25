@@ -2213,5 +2213,17 @@
       }
     }
   },
-  "tripPlannerNote": "Anggaran daripada jarak garis lurus × faktor lencongan ÷ kelajuan purata. Tidak termasuk ketinggian, keadaan jalan dan waktu operasi — sediakan masa tambahan."
+  "tripPlannerNote": "Anggaran daripada jarak garis lurus × faktor lencongan ÷ kelajuan purata. Tidak termasuk ketinggian, keadaan jalan dan waktu operasi — sediakan masa tambahan.",
+  "modeAnime": "Anime",
+  "modeKDrama": "K-Drama",
+  "kdramaHeroTitle": "Ziarah K-Drama",
+  "kdramaHeroSubtitle": "Lawati lokasi drama Korea kegemaran anda.",
+  "kdramaComingSoon": "Lokasi penggambaran sedang disahkan satu demi satu. Yang disahkan akan muncul tidak lama lagi.",
+  "kdramaRegionsTitle": "Terokai ikut wilayah",
+  "regionSeoul": "Seoul",
+  "regionBusan": "Busan",
+  "regionIncheon": "Incheon",
+  "regionGangwon": "Gangwon",
+  "regionGyeonggi": "Gyeonggi",
+  "regionJeju": "Jeju"
 }

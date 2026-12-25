@@ -2213,5 +2213,17 @@
       }
     }
   },
-  "tripPlannerNote": "Estimado a partir de la distancia en línea recta × factor de desvío ÷ velocidad media. No incluye desnivel, estado de las carreteras ni horarios: deja margen."
+  "tripPlannerNote": "Estimado a partir de la distancia en línea recta × factor de desvío ÷ velocidad media. No incluye desnivel, estado de las carreteras ni horarios: deja margen.",
+  "modeAnime": "Anime",
+  "modeKDrama": "K-Drama",
+  "kdramaHeroTitle": "Peregrinación K-Drama",
+  "kdramaHeroSubtitle": "Visita los lugares de tus dramas coreanos favoritos.",
+  "kdramaComingSoon": "Estamos verificando las localizaciones una a una. Las confirmadas aparecerán pronto.",
+  "kdramaRegionsTitle": "Explorar por región",
+  "regionSeoul": "Seúl",
+  "regionBusan": "Busan",
+  "regionIncheon": "Incheon",
+  "regionGangwon": "Gangwon",
+  "regionGyeonggi": "Gyeonggi",
+  "regionJeju": "Jeju"
 }

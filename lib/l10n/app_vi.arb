@@ -2213,5 +2213,17 @@
       }
     }
   },
-  "tripPlannerNote": "Ước tính từ khoảng cách đường thẳng × hệ số vòng ÷ tốc độ trung bình. Không bao gồm độ cao, tình trạng đường và giờ mở cửa — hãy chừa thời gian dự phòng."
+  "tripPlannerNote": "Ước tính từ khoảng cách đường thẳng × hệ số vòng ÷ tốc độ trung bình. Không bao gồm độ cao, tình trạng đường và giờ mở cửa — hãy chừa thời gian dự phòng.",
+  "modeAnime": "Anime",
+  "modeKDrama": "Phim Hàn",
+  "kdramaHeroTitle": "Hành hương phim Hàn",
+  "kdramaHeroSubtitle": "Ghé thăm những nơi trong bộ phim Hàn bạn yêu thích.",
+  "kdramaComingSoon": "Các địa điểm quay phim đang được xác minh từng nơi. Nơi đã xác minh sẽ sớm xuất hiện.",
+  "kdramaRegionsTitle": "Khám phá theo vùng",
+  "regionSeoul": "Seoul",
+  "regionBusan": "Busan",
+  "regionIncheon": "Incheon",
+  "regionGangwon": "Gangwon",
+  "regionGyeonggi": "Gyeonggi",
+  "regionJeju": "Jeju"
 }

@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:geolocator/geolocator.dart';
+import '../content/content_mode.dart';
+import '../content/content_mode_switcher.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../app_theme.dart';
@@ -106,6 +108,10 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
       const MapNavigationLauncher();
 
   LatLng? _currentLocation;
+
+  /// 进入地图时取到的用户位置，用来决定没有点位时的默认中心。
+  LatLng? _userHint;
+  bool _seededCenter = false;
   double? _heading;
 
   /// Keeps the position fresh after the user has located themselves once.
@@ -200,6 +206,8 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
       }),
     );
     _controller.addListener(_handleControllerChanged);
+    contentModeController.addListener(_handleContentModeChanged);
+    if (widget.isActive) unawaited(_seedCenterFromUserLocation());
     widget.focusRequest?.addListener(_handleFocusRequest);
     _gpsRecorder = GpsTrackRecorder(
       store: _createGpsTrackStore(),
@@ -222,6 +230,9 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
   @override
   void didUpdateWidget(covariant PilgrimageMapScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (!oldWidget.isActive && widget.isActive) {
+      unawaited(_seedCenterFromUserLocation());
+    }
     if (oldWidget.settings.mapThumbnailConcurrentLoads !=
         widget.settings.mapThumbnailConcurrentLoads) {
       _thumbnailLoadLimiter.maxConcurrent =
@@ -443,6 +454,7 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
     _clusterZoomStep.dispose();
     _gpsTicker?.cancel();
     _gpsRecorder.dispose();
+    contentModeController.removeListener(_handleContentModeChanged);
     super.dispose();
   }
 
@@ -1783,6 +1795,11 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  const Align(
+                    alignment: Alignment.centerLeft,
+                    child: ContentModeSwitcher(),
+                  ),
+                  const SizedBox(height: 8),
                   if (widget.onStartSearch != null)
                     ExploreSearchBar(
                       hintText: AppLocalizations.of(context)!.exploreSearchHint,
@@ -2010,8 +2027,60 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
     );
   }
 
-  LatLng get _fallbackCenter {
-    return const LatLng(34.9671, 135.7727);
+  LatLng get _fallbackCenter =>
+      contentModeController.value.defaultMapCenter(_userHint);
+
+  /// 取一次用户位置作为默认中心：只在地图页第一次可见时问权限。
+  Future<void> _seedCenterFromUserLocation() async {
+    if (_seededCenter) return;
+    _seededCenter = true;
+    try {
+      if (!await Geolocator.isLocationServiceEnabled()) return;
+      var permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
+        return;
+      }
+      Position? position;
+      try {
+        position = await Geolocator.getLastKnownPosition();
+      } catch (_) {
+        // 网页端不支持，改用下面的定位。
+      }
+      position ??= await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.low,
+          timeLimit: Duration(seconds: 8),
+        ),
+      );
+      if (!mounted) return;
+      final hint = LatLng(position.latitude, position.longitude);
+      setState(() => _userHint = hint);
+      if (_controller.points.isEmpty) {
+        _moveToModeCenter();
+      }
+    } catch (_) {
+      // 拿不到位置就用板块默认城市。
+    }
+  }
+
+  void _moveToModeCenter() {
+    try {
+      final mode = contentModeController.value;
+      final center = mode.defaultMapCenter(_userHint);
+      _mapController.move(center, center == mode.fallbackCenter ? 11 : 14);
+    } catch (_) {
+      // 地图还没就绪，首次构建会用同一个中心。
+    }
+  }
+
+  void _handleContentModeChanged() {
+    if (!mounted) return;
+    setState(() {});
+    _moveToModeCenter();
   }
 
   /// Marker status for a location: completed only when every visible work is,

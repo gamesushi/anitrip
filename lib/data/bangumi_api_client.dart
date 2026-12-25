@@ -36,7 +36,9 @@ class BangumiApiClient {
       _httpClient.post(
         uri,
         headers: {
-          'Authorization': 'Bearer ${BangumiConfig.apiToken}',
+          if (BangumiConfig.apiToken.isNotEmpty)
+            if (BangumiConfig.apiToken.isNotEmpty)
+              'Authorization': 'Bearer ${BangumiConfig.apiToken}',
           'Content-Type': 'application/json',
           if (!kIsWeb) 'User-Agent': BangumiConfig.userAgent,
         },
@@ -85,7 +87,9 @@ class BangumiApiClient {
         _httpClient.get(
           uri,
           headers: {
-            'Authorization': 'Bearer ${BangumiConfig.apiToken}',
+            if (BangumiConfig.apiToken.isNotEmpty)
+            if (BangumiConfig.apiToken.isNotEmpty)
+              'Authorization': 'Bearer ${BangumiConfig.apiToken}',
             if (!kIsWeb) 'User-Agent': BangumiConfig.userAgent,
           },
         ),

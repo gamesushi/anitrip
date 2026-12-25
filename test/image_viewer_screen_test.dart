@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:anitrip/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:anitrip/plan/pilgrimage_models.dart';
 import 'package:anitrip/widgets/image_viewer_screen.dart';
@@ -14,6 +15,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: ImageViewerScreen(
           imageUrl: 'https://image.anitabi.cn/points/1/id.jpg',
           remoteImageResolver: (url, imageSource) => completer.future,
@@ -37,6 +41,9 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: ImageViewerScreen(
           imageUrl: 'https://image.anitabi.cn/points/1/id.jpg',
           imageSource: AnitabiImageSource.auto,

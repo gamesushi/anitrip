@@ -8874,6 +8874,78 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'位置没能写进照片'**
   String get photoLocationWriteFailed;
+
+  /// No description provided for @modeAnime.
+  ///
+  /// In zh, this message translates to:
+  /// **'动漫'**
+  String get modeAnime;
+
+  /// No description provided for @modeKDrama.
+  ///
+  /// In zh, this message translates to:
+  /// **'韩剧'**
+  String get modeKDrama;
+
+  /// No description provided for @kdramaHeroTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'韩剧圣地巡礼'**
+  String get kdramaHeroTitle;
+
+  /// No description provided for @kdramaHeroSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'走进你喜欢的韩剧里的那些地方。'**
+  String get kdramaHeroSubtitle;
+
+  /// No description provided for @kdramaComingSoon.
+  ///
+  /// In zh, this message translates to:
+  /// **'韩剧取景地正在逐个核实，核实过的地点会陆续上线。'**
+  String get kdramaComingSoon;
+
+  /// No description provided for @kdramaRegionsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'地区探索'**
+  String get kdramaRegionsTitle;
+
+  /// No description provided for @regionSeoul.
+  ///
+  /// In zh, this message translates to:
+  /// **'首尔'**
+  String get regionSeoul;
+
+  /// No description provided for @regionBusan.
+  ///
+  /// In zh, this message translates to:
+  /// **'釜山'**
+  String get regionBusan;
+
+  /// No description provided for @regionIncheon.
+  ///
+  /// In zh, this message translates to:
+  /// **'仁川'**
+  String get regionIncheon;
+
+  /// No description provided for @regionGangwon.
+  ///
+  /// In zh, this message translates to:
+  /// **'江原'**
+  String get regionGangwon;
+
+  /// No description provided for @regionGyeonggi.
+  ///
+  /// In zh, this message translates to:
+  /// **'京畿'**
+  String get regionGyeonggi;
+
+  /// No description provided for @regionJeju.
+  ///
+  /// In zh, this message translates to:
+  /// **'济州'**
+  String get regionJeju;
 }
 
 class _AppLocalizationsDelegate

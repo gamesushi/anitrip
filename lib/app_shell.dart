@@ -381,6 +381,7 @@ class _AppShellState extends State<AppShell> {
                         onOpenWork: _openWorkOnMap,
                         onPlanCreated: _reloadAndOpenPlan,
                         onPlanUpdated: _loadActivePlan,
+                        onOpenMap: _openMap,
                       ),
                       PlanScreen(
                         controller: controller,

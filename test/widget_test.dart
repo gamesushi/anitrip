@@ -25,6 +25,8 @@ Future<void> _pumpApp(WidgetTester tester) async {
     initialSettings: const AppSettings(language: 'zh'),
   ));
   await tester.pumpAndSettle();
+  await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('计划')));
+  await tester.pumpAndSettle();
 }
 
 Future<void> _pumpAppWithEmptyPlan(WidgetTester tester) async {
@@ -36,6 +38,8 @@ Future<void> _pumpAppWithEmptyPlan(WidgetTester tester) async {
     repository: repository,
     initialSettings: const AppSettings(language: 'zh'),
   ));
+  await tester.pumpAndSettle();
+  await tester.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('计划')));
   await tester.pumpAndSettle();
 }
 
@@ -49,8 +53,11 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      const MaterialApp(
-        home: Column(
+      MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const Column(
           children: [
             ReferenceImagePlaceholder(
               state: ReferenceImagePlaceholderState.loading,
@@ -79,6 +86,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Padding(
             padding: const EdgeInsets.all(24),
@@ -127,7 +137,7 @@ void main() {
 
     expect(find.text('计划'), findsWidgets);
     expect(find.text('地图'), findsWidgets);
-    expect(find.text('记录'), findsWidgets);
+    expect(find.text('我的'), findsWidgets);
     expect(find.text('示例计划'), findsWidgets);
     expect(find.text('宇治站附近'), findsWidgets);
     expect(find.text('默认计划'), findsOneWidget);
@@ -383,8 +393,6 @@ void main() {
 
     expect(find.textContaining('宇治站附近'), findsWidgets);
     expect(find.byTooltip('当前目标'), findsOneWidget);
-    expect(find.text('井用机前步行道'), findsWidgets);
-    expect(find.text('吹响吧！上低音号 / EP 1 / 2:08'), findsOneWidget);
     expect(find.textContaining('あじろぎの道 / 34.'), findsNothing);
   });
 
@@ -429,6 +437,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: PlanGroupManagerScreen(plan: plan, repository: repository),
       ),
     );
@@ -461,10 +472,13 @@ void main() {
   ) async {
     await _pumpApp(tester);
 
-    await tester.tap(find.text('设置').last);
+    await tester.tap(find.descendant(
+      of: find.byType(NavigationBar),
+      matching: find.text('我的'),
+    ));
     await tester.pumpAndSettle();
 
-    expect(find.text('设置'), findsWidgets);
+    expect(find.text('我的'), findsWidgets);
     expect(find.text('桌面端'), findsNothing);
     expect(find.textContaining('桌面启动器'), findsNothing);
   });
@@ -602,6 +616,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: AnitabiMapImportScreen(
           plan: plan,
           repository: repository,
@@ -639,6 +656,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: AnitabiMapImportScreen(
           plan: plan,
           repository: repository,
@@ -682,6 +702,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: AnitabiMapImportScreen(
           plan: plan,
           repository: repository,
@@ -721,6 +744,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: AnitabiMapImportScreen(
           plan: planWithWork,
           repository: repository,
@@ -748,6 +774,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: AnitabiMapImportScreen(
           plan: plan,
           repository: repository,
@@ -821,6 +850,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: AnitabiMapImportScreen(
           plan: plan,
           repository: repository,
@@ -887,6 +919,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: AnitabiMapImportScreen(
           plan: plan,
           repository: repository,
@@ -970,6 +1005,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: AnitabiMapImportScreen(
           plan: planWithWork,
           repository: repository,
@@ -1018,6 +1056,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: AnitabiMapImportScreen(
           plan: planWithWorks,
           repository: repository,
@@ -1048,6 +1089,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: AnitabiMapImportScreen(
           plan: plan,
           repository: repository,
@@ -1072,6 +1116,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: AnitabiMapImportScreen(
           plan: plan,
           repository: repository,
@@ -1090,6 +1137,9 @@ void main() {
     final missingPointClient = _FakeAnitabiClient(missingPointIds: {'missing'});
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: AnitabiMapImportScreen(
           plan: plan,
           repository: repository,

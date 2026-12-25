@@ -2683,5 +2683,17 @@
   "photoLocationFailed": "没能获取位置，照片不带位置",
   "photoLocationSkip": "跳过",
   "photoLocationRetry": "重试",
-  "photoLocationWriteFailed": "位置没能写进照片"
+  "photoLocationWriteFailed": "位置没能写进照片",
+  "modeAnime": "动漫",
+  "modeKDrama": "韩剧",
+  "kdramaHeroTitle": "韩剧圣地巡礼",
+  "kdramaHeroSubtitle": "走进你喜欢的韩剧里的那些地方。",
+  "kdramaComingSoon": "韩剧取景地正在逐个核实，核实过的地点会陆续上线。",
+  "kdramaRegionsTitle": "地区探索",
+  "regionSeoul": "首尔",
+  "regionBusan": "釜山",
+  "regionIncheon": "仁川",
+  "regionGangwon": "江原",
+  "regionGyeonggi": "京畿",
+  "regionJeju": "济州"
 }

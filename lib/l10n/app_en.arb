@@ -2492,5 +2492,17 @@
   "photoLocationFailed": "Could not get a location. No location for this photo",
   "photoLocationSkip": "Skip",
   "photoLocationRetry": "Retry",
-  "photoLocationWriteFailed": "The location could not be written into the photo"
+  "photoLocationWriteFailed": "The location could not be written into the photo",
+  "modeAnime": "Anime",
+  "modeKDrama": "K-Drama",
+  "kdramaHeroTitle": "K-Drama Pilgrimage",
+  "kdramaHeroSubtitle": "Visit the places behind your favorite Korean dramas.",
+  "kdramaComingSoon": "Filming locations are being verified one by one. Checked places will appear here soon.",
+  "kdramaRegionsTitle": "Explore by region",
+  "regionSeoul": "Seoul",
+  "regionBusan": "Busan",
+  "regionIncheon": "Incheon",
+  "regionGangwon": "Gangwon",
+  "regionGyeonggi": "Gyeonggi",
+  "regionJeju": "Jeju"
 }

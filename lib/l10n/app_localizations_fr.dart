@@ -5051,4 +5051,42 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get photoLocationWriteFailed => '位置没能写进照片';
+
+  @override
+  String get modeAnime => 'Anime';
+
+  @override
+  String get modeKDrama => 'K-Drama';
+
+  @override
+  String get kdramaHeroTitle => 'Pèlerinage K-Drama';
+
+  @override
+  String get kdramaHeroSubtitle =>
+      'Visitez les lieux de vos dramas coréens préférés.';
+
+  @override
+  String get kdramaComingSoon =>
+      'Les lieux de tournage sont vérifiés un par un. Ceux qui sont confirmés arriveront bientôt.';
+
+  @override
+  String get kdramaRegionsTitle => 'Explorer par région';
+
+  @override
+  String get regionSeoul => 'Séoul';
+
+  @override
+  String get regionBusan => 'Busan';
+
+  @override
+  String get regionIncheon => 'Incheon';
+
+  @override
+  String get regionGangwon => 'Gangwon';
+
+  @override
+  String get regionGyeonggi => 'Gyeonggi';
+
+  @override
+  String get regionJeju => 'Jeju';
 }
