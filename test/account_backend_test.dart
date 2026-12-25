@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:anitrip/account/account_controller.dart';
+import 'package:anitrip/account/session_store.dart';
 import 'package:anitrip/account/supabase_api.dart';
 import 'package:anitrip/data/local_json_store.dart';
 import 'package:anitrip/favorites/favorites_store.dart';
@@ -12,6 +13,18 @@ import 'package:http/testing.dart';
 import 'package:latlong2/latlong.dart';
 
 const _config = BackendConfig(url: 'https://demo.supabase.co', anonKey: 'anon');
+
+/// Secure storage that is unavailable (locked Keychain, insecure web
+/// context, ...): reads find nothing, writes fail.
+class _FailingSessionStore implements SessionStore {
+  @override
+  Future<String?> read() async => null;
+  @override
+  Future<void> write(String contents) async =>
+      throw StateError('secure storage unavailable');
+  @override
+  Future<void> delete() async {}
+}
 
 /// A tiny fake of the Supabase endpoints the app calls.
 class _FakeServer {
@@ -104,10 +117,14 @@ void main() {
     await favorites.toggleWork(
       FavoriteWork(key: 'bgm:1', title: 'Local', addedAt: DateTime(2026, 6)),
     );
-    final disk = MemoryJsonStore();
+    final secure = MemorySessionStore();
+    final legacy = MemoryJsonStore();
+    final marker = MemoryJsonStore('1');
     final account = AccountController(
       api: SupabaseApi(_config, client: server.client),
-      store: disk,
+      sessionStore: secure,
+      legacyStore: legacy,
+      installMarkerStore: marker,
       favorites: favorites,
     );
 
@@ -121,6 +138,9 @@ void main() {
     await account.verifyCode('a@b.co', '123456');
     expect(account.isSignedIn, isTrue);
     expect(account.nickname, 'Kumiko');
+    // The session is in secure storage, not in the plain JSON file.
+    expect(secure.value, contains('refresh-1'));
+    expect(legacy.value, isNull);
     expect(favorites.hasWork('bgm:9'), isTrue);
     final uploaded = server.favorites!['works'] as List;
     expect(
@@ -130,7 +150,9 @@ void main() {
 
     final again = AccountController(
       api: SupabaseApi(_config, client: server.client),
-      store: disk,
+      sessionStore: secure,
+      legacyStore: legacy,
+      installMarkerStore: marker,
       favorites: favorites,
     );
     await again.ensureLoaded();
@@ -138,14 +160,17 @@ void main() {
 
     await again.signOut();
     expect(again.isSignedIn, isFalse);
-    expect(disk.value, isNull);
+    expect(secure.value, isNull);
+    expect(legacy.value, isNull);
   });
 
   test('an expiring token is refreshed before use', () async {
     final server = _FakeServer()..expired = true;
     final account = AccountController(
       api: SupabaseApi(_config, client: server.client),
-      store: MemoryJsonStore(),
+      sessionStore: MemorySessionStore(),
+      legacyStore: MemoryJsonStore(),
+      installMarkerStore: MemoryJsonStore('1'),
       favorites: FavoritesStore(store: MemoryJsonStore()),
     );
     await account.verifyCode('a@b.co', '123456');
@@ -157,7 +182,9 @@ void main() {
     final server = _FakeServer();
     final account = AccountController(
       api: SupabaseApi(_config, client: server.client),
-      store: MemoryJsonStore(),
+      sessionStore: MemorySessionStore(),
+      legacyStore: MemoryJsonStore(),
+      installMarkerStore: MemoryJsonStore('1'),
       favorites: FavoritesStore(store: MemoryJsonStore()),
     );
     final store = SubmissionStore(
@@ -194,5 +221,88 @@ void main() {
 
     await store.refreshStatuses();
     expect(store.items.single.status, SubmissionStatus.approved);
+  });
+
+  test('a session in the old JSON file moves to secure storage', () async {
+    final server = _FakeServer();
+    final legacy = MemoryJsonStore(
+      jsonEncode({
+        'accessToken': 'old-access',
+        'refreshToken': 'old-refresh',
+        'expiresAt': DateTime(2100).toIso8601String(),
+        'userId': 'u1',
+        'email': 'a@b.co',
+        'nickname': 'Kumiko',
+      }),
+    );
+    final secure = MemorySessionStore();
+    final account = AccountController(
+      api: SupabaseApi(_config, client: server.client),
+      sessionStore: secure,
+      legacyStore: legacy,
+      // No install marker yet: this is the first launch of the version
+      // that introduced secure storage, upgrading in place.
+      installMarkerStore: MemoryJsonStore(),
+      favorites: FavoritesStore(store: MemoryJsonStore()),
+    );
+
+    await account.ensureLoaded();
+    expect(account.isSignedIn, isTrue);
+    expect(account.email, 'a@b.co');
+    expect(secure.value, contains('old-refresh'));
+    expect(legacy.value, isNull, reason: 'plain copy deleted after migration');
+
+    await account.signOut();
+    expect(account.isSignedIn, isFalse);
+    expect(secure.value, isNull);
+  });
+
+  test('a Keychain leftover from a previous install is dropped', () async {
+    final server = _FakeServer();
+    // iOS keeps Keychain items after the app is deleted; the install
+    // marker file does not survive, so its absence means fresh install.
+    final secure = MemorySessionStore(
+      jsonEncode({
+        'accessToken': 'old-access',
+        'refreshToken': 'old-refresh',
+        'expiresAt': DateTime(2100).toIso8601String(),
+        'userId': 'u1',
+        'email': 'a@b.co',
+        'nickname': null,
+      }),
+    );
+    final marker = MemoryJsonStore();
+    final account = AccountController(
+      api: SupabaseApi(_config, client: server.client),
+      sessionStore: secure,
+      legacyStore: MemoryJsonStore(),
+      installMarkerStore: marker,
+      favorites: FavoritesStore(store: MemoryJsonStore()),
+    );
+
+    await account.ensureLoaded();
+    expect(account.isSignedIn, isFalse);
+    expect(secure.value, isNull);
+    expect(marker.value, isNotNull);
+  });
+
+  test('secure storage failure never falls back to the plain file', () async {
+    final server = _FakeServer();
+    final legacy = MemoryJsonStore();
+    final account = AccountController(
+      api: SupabaseApi(_config, client: server.client),
+      sessionStore: _FailingSessionStore(),
+      legacyStore: legacy,
+      installMarkerStore: MemoryJsonStore('1'),
+      favorites: FavoritesStore(store: MemoryJsonStore()),
+    );
+
+    await account.verifyCode('a@b.co', '123456');
+    expect(account.isSignedIn, isTrue, reason: 'session kept in memory');
+    expect(
+      legacy.value,
+      isNull,
+      reason: 'tokens are not written in plain text',
+    );
   });
 }

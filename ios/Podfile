@@ -39,6 +39,13 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
+    # Some plugin podspecs still declare iOS 9/13 deployment targets,
+    # which current Xcode (supported range starts at 15.0) rejects as a
+    # Target Integrity error. The app platform is already 15.0 above,
+    # so raise every pod target to match.
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+    end
   end
 
   # Flutter + CocoaPods integration: make sure each Pods-Runner xcconfig pulls in Flutter's

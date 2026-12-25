@@ -5,26 +5,45 @@ import 'package:flutter/foundation.dart';
 
 import '../data/local_json_store.dart';
 import '../favorites/favorites_store.dart';
+import 'session_store.dart';
 import 'supabase_api.dart';
 
 /// The signed-in account, if any. Everything else in the app keeps working
 /// without one; an account adds favourite sync and submissions.
 ///
-/// The session is kept in a local JSON file. That is the same protection as
-/// the rest of the app's data (the app sandbox), not the Keychain.
+/// The session lives in platform secure storage (the iOS Keychain, see
+/// [SecureSessionStore]). Versions before that kept it in a plain JSON file
+/// in the app sandbox; that file is still read once, migrated into secure
+/// storage and then deleted, so nobody is signed out by the upgrade.
 class AccountController extends ChangeNotifier {
   AccountController({
     SupabaseApi? api,
-    LocalJsonStore? store,
+    SessionStore? sessionStore,
+    LocalJsonStore? legacyStore,
+    LocalJsonStore? installMarkerStore,
     FavoritesStore? favorites,
   }) : api = api ?? SupabaseApi(BackendConfig.fromEnvironment()),
-       _store = store ?? localJsonStore('account'),
+       _sessionStore = sessionStore ?? SecureSessionStore(),
+       _legacyStore = legacyStore ?? localJsonStore('account'),
+       _installMarkerStore =
+           installMarkerStore ?? localJsonStore('account_install_marker'),
        _favorites = favorites ?? FavoritesStore.instance;
 
   static final instance = AccountController();
 
   final SupabaseApi api;
-  final LocalJsonStore _store;
+  final SessionStore _sessionStore;
+
+  /// The pre-Keychain session file (`account.json`). Only used to migrate
+  /// an existing session into [_sessionStore] and to make sure no plain
+  /// copy of the tokens is left behind; never written to.
+  final LocalJsonStore _legacyStore;
+
+  /// A plain marker file that exists only while the app is installed.
+  /// iOS Keychain items survive uninstalling the app, so a missing marker
+  /// means a fresh install and any session found in secure storage is a
+  /// leftover from a previous install: it is deleted, not restored.
+  final LocalJsonStore _installMarkerStore;
   final FavoritesStore _favorites;
   AuthTokens? _tokens;
   Future<void>? _loading;
@@ -39,16 +58,70 @@ class AccountController extends ChangeNotifier {
   String? get userId => _tokens?.userId;
 
   Future<void> ensureLoaded() => _loading ??= () async {
-    try {
-      final raw = await _store.read();
-      if (raw != null && raw.isNotEmpty) {
-        _tokens = AuthTokens.tryParse(jsonDecode(raw));
-      }
-    } catch (error) {
-      debugPrint('Account session could not be read: $error');
-    }
+    await _load();
     notifyListeners();
   }();
+
+  Future<void> _load() async {
+    try {
+      if (await _installMarkerStore.read() == null) {
+        await _deleteSecureQuietly();
+        await _installMarkerStore.write('1');
+      }
+    } catch (error) {
+      debugPrint('Account install marker could not be checked: $error');
+    }
+
+    String? secureRaw;
+    try {
+      secureRaw = await _sessionStore.read();
+    } catch (error) {
+      debugPrint('Account session could not be read securely: $error');
+    }
+    final secureTokens = _tryParse(secureRaw);
+    if (secureTokens != null) {
+      _tokens = secureTokens;
+      // A plain copy should not exist any more; remove it if one does.
+      await _deleteLegacyQuietly();
+      return;
+    }
+    if (secureRaw != null && secureRaw.isNotEmpty) {
+      // An unreadable entry must not shadow a legacy session or a new
+      // sign-in.
+      await _deleteSecureQuietly();
+    }
+
+    String? legacyRaw;
+    try {
+      legacyRaw = await _legacyStore.read();
+    } catch (error) {
+      debugPrint('Legacy account session could not be read: $error');
+    }
+    final legacyTokens = _tryParse(legacyRaw);
+    if (legacyTokens == null) return;
+    _tokens = legacyTokens;
+
+    // Migrate: only drop the plain file once the secure copy is written
+    // and read back intact. If secure storage is unavailable the session
+    // stays where it was and migration is retried on the next launch.
+    try {
+      await _sessionStore.write(legacyRaw!);
+      if (await _sessionStore.read() == legacyRaw) {
+        await _legacyStore.delete();
+      }
+    } catch (error) {
+      debugPrint('Account session migration deferred: $error');
+    }
+  }
+
+  static AuthTokens? _tryParse(String? raw) {
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      return AuthTokens.tryParse(jsonDecode(raw));
+    } catch (_) {
+      return null;
+    }
+  }
 
   Future<T> _run<T>(Future<T> Function() body) async {
     _busy = true;
@@ -132,9 +205,34 @@ class AccountController extends ChangeNotifier {
   Future<void> _save() async {
     final tokens = _tokens;
     if (tokens == null) {
-      await _store.delete();
-    } else {
-      await _store.write(jsonEncode(tokens.toJson()));
+      await _deleteSecureQuietly();
+      await _deleteLegacyQuietly();
+      return;
+    }
+    try {
+      await _sessionStore.write(jsonEncode(tokens.toJson()));
+    } catch (error) {
+      // Never fall back to the plain JSON file: the session then lives in
+      // memory only and the user signs in again next launch.
+      debugPrint('Account session could not be saved securely: $error');
+      return;
+    }
+    await _deleteLegacyQuietly();
+  }
+
+  Future<void> _deleteSecureQuietly() async {
+    try {
+      await _sessionStore.delete();
+    } catch (error) {
+      debugPrint('Account session could not be deleted securely: $error');
+    }
+  }
+
+  Future<void> _deleteLegacyQuietly() async {
+    try {
+      await _legacyStore.delete();
+    } catch (error) {
+      debugPrint('Legacy account session could not be deleted: $error');
     }
   }
 

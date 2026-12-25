@@ -1,5 +1,6 @@
 import 'package:anitrip/account/account_controller.dart';
 import 'package:anitrip/account/account_screen.dart';
+import 'package:anitrip/account/session_store.dart';
 import 'package:anitrip/account/supabase_api.dart';
 import 'package:anitrip/data/local_json_store.dart';
 import 'package:anitrip/data/sample_pilgrimage_repository.dart';
@@ -53,7 +54,9 @@ void main() {
   ) async {
     final account = AccountController(
       api: SupabaseApi(const BackendConfig(url: '', anonKey: '')),
-      store: MemoryJsonStore(),
+      sessionStore: MemorySessionStore(),
+      legacyStore: MemoryJsonStore(),
+      installMarkerStore: MemoryJsonStore('1'),
       favorites: FavoritesStore(store: MemoryJsonStore()),
     );
     final controller = PilgrimagePlanController(plan: samplePilgrimagePlan);
@@ -86,7 +89,9 @@ void main() {
   ) async {
     final account = AccountController(
       api: SupabaseApi(const BackendConfig(url: '', anonKey: '')),
-      store: MemoryJsonStore(),
+      sessionStore: MemorySessionStore(),
+      legacyStore: MemoryJsonStore(),
+      installMarkerStore: MemoryJsonStore('1'),
       favorites: FavoritesStore(store: MemoryJsonStore()),
     );
     final store = SubmissionStore(store: MemoryJsonStore(), account: account);

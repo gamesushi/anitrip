@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The account session is encrypted with a key in the Android KeyStore,
+     which does not survive a backup restore. Keep the secure-storage
+     preferences out of backups so a restored device signs in again
+     instead of holding an undecryptable session. Everything else backs
+     up as before. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureKeyStorage.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration.xml" />
+</full-backup-content>

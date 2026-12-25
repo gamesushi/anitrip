@@ -125,5 +125,5 @@ Xcode 直接运行时，在 Scheme → Run → Arguments 里加同样的 `--dart
 
 - **App Store 5.1.1(v)**：App 内能注册，就必须能在 App 内注销 —— 已做（账号页「注销账号」，调用 `delete_my_account`）。
 - **隐私说明**：`docs/legal/privacy_policy.html` 已加邮箱、收藏、投稿三项；App Store Connect 的「App 隐私」问卷要同步勾选「电子邮件地址」「用户内容（照片）」「精确位置（投稿坐标）」，用途为「App 功能」，关联用户身份。
-- **登录凭证**存放在 App 沙盒内的 JSON 文件（与其他数据同级），没有放进 Keychain。要更安全可以加 `flutter_secure_storage`。
+- **登录凭证**（access/refresh token）经 `flutter_secure_storage` 存放：iOS 进 Keychain（`unlocked_this_device`，备份恢复到新设备不迁移、需重新登录），Android 进 KeyStore 加密存储且已排除在备份/换机迁移之外。旧版本沙盒里的 `account.json` 会在首次启动时迁移进安全存储并删除。
 - 只做了邮箱验证码登录。若以后加微信、Google 等第三方登录，App Store 要求同时提供「通过 Apple 登录」。
