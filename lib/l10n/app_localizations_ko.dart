@@ -4966,4 +4966,31 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get regionJeju => '제주';
+
+  @override
+  String get kdramaSearchHint => '한국 드라마 검색 (한국어·영어·중국어)';
+
+  @override
+  String get kdramaTokenMissing => 'TMDB 액세스 토큰이 설정되지 않아 검색할 수 없습니다.';
+
+  @override
+  String get kdramaNoResults => '해당하는 한국 드라마가 없습니다';
+
+  @override
+  String get kdramaSearchFailed => '검색에 실패했습니다. 잠시 후 다시 시도하세요.';
+
+  @override
+  String get kdramaCastTitle => '출연';
+
+  @override
+  String get kdramaOverviewTitle => '줄거리';
+
+  @override
+  String kdramaSpotsCount(int count) {
+    return '촬영지 $count곳 등록';
+  }
+
+  @override
+  String get kdramaTmdbCredit =>
+      '작품 정보와 포스터는 TMDB 제공입니다. 이 앱은 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받은 것은 아닙니다.';
 }

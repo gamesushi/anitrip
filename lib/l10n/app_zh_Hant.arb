@@ -2504,5 +2504,14 @@
   "regionIncheon": "仁川",
   "regionGangwon": "江原",
   "regionGyeonggi": "京畿",
-  "regionJeju": "濟州"
+  "regionJeju": "濟州",
+  "kdramaSearchHint": "搜尋韓劇（韓文、英文、中文都可以）",
+  "kdramaTokenMissing": "尚未設定 TMDB 存取權杖，暫時無法搜尋韓劇。",
+  "kdramaNoResults": "沒有找到相關韓劇",
+  "kdramaSearchFailed": "搜尋失敗，請稍後再試",
+  "kdramaCastTitle": "演員",
+  "kdramaOverviewTitle": "劇情簡介",
+  "kdramaSpotsCount": "已收錄 {count} 處取景地",
+  "@kdramaSpotsCount": {"placeholders": {"count": {"type": "int"}}},
+  "kdramaTmdbCredit": "作品資訊與海報來自 TMDB。本應用使用 TMDB API，但未經 TMDB 認可或認證。"
 }

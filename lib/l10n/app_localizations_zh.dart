@@ -4939,6 +4939,33 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get regionJeju => '济州';
+
+  @override
+  String get kdramaSearchHint => '搜索韩剧（韩文、英文、中文都行）';
+
+  @override
+  String get kdramaTokenMissing => '还没有配置 TMDB 访问令牌，暂时不能搜索韩剧。';
+
+  @override
+  String get kdramaNoResults => '没有找到相关韩剧';
+
+  @override
+  String get kdramaSearchFailed => '搜索失败，请稍后再试';
+
+  @override
+  String get kdramaCastTitle => '演员';
+
+  @override
+  String get kdramaOverviewTitle => '剧情简介';
+
+  @override
+  String kdramaSpotsCount(int count) {
+    return '已收录 $count 处取景地';
+  }
+
+  @override
+  String get kdramaTmdbCredit =>
+      '作品信息和海报来自 TMDB。本应用使用 TMDB API，但未经 TMDB 认可或认证。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -9852,4 +9879,31 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get regionJeju => '濟州';
+
+  @override
+  String get kdramaSearchHint => '搜尋韓劇（韓文、英文、中文都可以）';
+
+  @override
+  String get kdramaTokenMissing => '尚未設定 TMDB 存取權杖，暫時無法搜尋韓劇。';
+
+  @override
+  String get kdramaNoResults => '沒有找到相關韓劇';
+
+  @override
+  String get kdramaSearchFailed => '搜尋失敗，請稍後再試';
+
+  @override
+  String get kdramaCastTitle => '演員';
+
+  @override
+  String get kdramaOverviewTitle => '劇情簡介';
+
+  @override
+  String kdramaSpotsCount(int count) {
+    return '已收錄 $count 處取景地';
+  }
+
+  @override
+  String get kdramaTmdbCredit =>
+      '作品資訊與海報來自 TMDB。本應用使用 TMDB API，但未經 TMDB 認可或認證。';
 }

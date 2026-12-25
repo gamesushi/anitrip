@@ -4976,4 +4976,31 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get regionJeju => '済州';
+
+  @override
+  String get kdramaSearchHint => '韓国ドラマを検索（韓国語・英語・中国語）';
+
+  @override
+  String get kdramaTokenMissing => 'TMDB のアクセストークンが未設定のため、検索できません。';
+
+  @override
+  String get kdramaNoResults => '該当する韓国ドラマが見つかりません';
+
+  @override
+  String get kdramaSearchFailed => '検索に失敗しました。しばらくしてからもう一度お試しください。';
+
+  @override
+  String get kdramaCastTitle => 'キャスト';
+
+  @override
+  String get kdramaOverviewTitle => 'あらすじ';
+
+  @override
+  String kdramaSpotsCount(int count) {
+    return 'ロケ地 $count か所を収録';
+  }
+
+  @override
+  String get kdramaTmdbCredit =>
+      '作品情報とポスターは TMDB 提供です。本アプリは TMDB API を使用していますが、TMDB の承認・認証は受けていません。';
 }

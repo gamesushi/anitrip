@@ -5051,4 +5051,31 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get regionJeju => 'เชจู';
+
+  @override
+  String get kdramaSearchHint => 'ค้นหาซีรีส์เกาหลี (เกาหลี อังกฤษ จีน)';
+
+  @override
+  String get kdramaTokenMissing => 'ยังไม่ได้ตั้งค่าโทเค็น TMDB จึงค้นหาไม่ได้';
+
+  @override
+  String get kdramaNoResults => 'ไม่พบซีรีส์เกาหลี';
+
+  @override
+  String get kdramaSearchFailed => 'ค้นหาไม่สำเร็จ โปรดลองใหม่ภายหลัง';
+
+  @override
+  String get kdramaCastTitle => 'นักแสดง';
+
+  @override
+  String get kdramaOverviewTitle => 'เรื่องย่อ';
+
+  @override
+  String kdramaSpotsCount(int count) {
+    return 'เพิ่มสถานที่ถ่ายทำแล้ว $count แห่ง';
+  }
+
+  @override
+  String get kdramaTmdbCredit =>
+      'ข้อมูลและโปสเตอร์มาจาก TMDB แอปนี้ใช้ TMDB API แต่ไม่ได้รับการรับรองจาก TMDB';
 }

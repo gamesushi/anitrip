@@ -5126,4 +5126,33 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get regionJeju => 'Jeju';
+
+  @override
+  String get kdramaSearchHint =>
+      'Cerca drama coreani (coreano, inglese o cinese)';
+
+  @override
+  String get kdramaTokenMissing =>
+      'Il token di accesso TMDB non è impostato, quindi la ricerca non è disponibile.';
+
+  @override
+  String get kdramaNoResults => 'Nessun drama coreano trovato';
+
+  @override
+  String get kdramaSearchFailed => 'Ricerca non riuscita. Riprova più tardi.';
+
+  @override
+  String get kdramaCastTitle => 'Cast';
+
+  @override
+  String get kdramaOverviewTitle => 'Trama';
+
+  @override
+  String kdramaSpotsCount(int count) {
+    return '$count location aggiunte';
+  }
+
+  @override
+  String get kdramaTmdbCredit =>
+      'Dati e locandine provengono da TMDB. Questo prodotto usa l\'API TMDB ma non è approvato né certificato da TMDB.';
 }

@@ -2225,5 +2225,14 @@
   "regionIncheon": "Инчхон",
   "regionGangwon": "Канвон",
   "regionGyeonggi": "Кёнгидо",
-  "regionJeju": "Чеджу"
+  "regionJeju": "Чеджу",
+  "kdramaSearchHint": "Поиск корейских дорам (корейский, английский, китайский)",
+  "kdramaTokenMissing": "Токен доступа TMDB не задан, поиск недоступен.",
+  "kdramaNoResults": "Корейские дорамы не найдены",
+  "kdramaSearchFailed": "Не удалось выполнить поиск. Повторите позже.",
+  "kdramaCastTitle": "В ролях",
+  "kdramaOverviewTitle": "Описание",
+  "kdramaSpotsCount": "Добавлено мест съёмок: {count}",
+  "@kdramaSpotsCount": {"placeholders": {"count": {"type": "int"}}},
+  "kdramaTmdbCredit": "Данные и постеры предоставлены TMDB. Продукт использует API TMDB, но не одобрен и не сертифицирован TMDB."
 }

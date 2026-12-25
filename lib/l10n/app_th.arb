@@ -2225,5 +2225,14 @@
   "regionIncheon": "อินชอน",
   "regionGangwon": "คังวอน",
   "regionGyeonggi": "คยองกี",
-  "regionJeju": "เชจู"
+  "regionJeju": "เชจู",
+  "kdramaSearchHint": "ค้นหาซีรีส์เกาหลี (เกาหลี อังกฤษ จีน)",
+  "kdramaTokenMissing": "ยังไม่ได้ตั้งค่าโทเค็น TMDB จึงค้นหาไม่ได้",
+  "kdramaNoResults": "ไม่พบซีรีส์เกาหลี",
+  "kdramaSearchFailed": "ค้นหาไม่สำเร็จ โปรดลองใหม่ภายหลัง",
+  "kdramaCastTitle": "นักแสดง",
+  "kdramaOverviewTitle": "เรื่องย่อ",
+  "kdramaSpotsCount": "เพิ่มสถานที่ถ่ายทำแล้ว {count} แห่ง",
+  "@kdramaSpotsCount": {"placeholders": {"count": {"type": "int"}}},
+  "kdramaTmdbCredit": "ข้อมูลและโปสเตอร์มาจาก TMDB แอปนี้ใช้ TMDB API แต่ไม่ได้รับการรับรองจาก TMDB"
 }

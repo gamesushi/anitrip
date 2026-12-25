@@ -2225,5 +2225,14 @@
   "regionIncheon": "Incheon",
   "regionGangwon": "Gangwon",
   "regionGyeonggi": "Gyeonggi",
-  "regionJeju": "Jeju"
+  "regionJeju": "Jeju",
+  "kdramaSearchHint": "Tìm phim Hàn (tiếng Hàn, Anh hoặc Trung)",
+  "kdramaTokenMissing": "Chưa cấu hình token TMDB nên chưa thể tìm phim.",
+  "kdramaNoResults": "Không tìm thấy phim Hàn",
+  "kdramaSearchFailed": "Tìm kiếm thất bại, vui lòng thử lại sau.",
+  "kdramaCastTitle": "Diễn viên",
+  "kdramaOverviewTitle": "Nội dung",
+  "kdramaSpotsCount": "Đã thêm {count} địa điểm quay",
+  "@kdramaSpotsCount": {"placeholders": {"count": {"type": "int"}}},
+  "kdramaTmdbCredit": "Dữ liệu và poster lấy từ TMDB. Sản phẩm dùng API của TMDB nhưng không được TMDB chứng nhận hay bảo trợ."
 }

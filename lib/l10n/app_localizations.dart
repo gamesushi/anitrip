@@ -8946,6 +8946,54 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'济州'**
   String get regionJeju;
+
+  /// No description provided for @kdramaSearchHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索韩剧（韩文、英文、中文都行）'**
+  String get kdramaSearchHint;
+
+  /// No description provided for @kdramaTokenMissing.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有配置 TMDB 访问令牌，暂时不能搜索韩剧。'**
+  String get kdramaTokenMissing;
+
+  /// No description provided for @kdramaNoResults.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有找到相关韩剧'**
+  String get kdramaNoResults;
+
+  /// No description provided for @kdramaSearchFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'搜索失败，请稍后再试'**
+  String get kdramaSearchFailed;
+
+  /// No description provided for @kdramaCastTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'演员'**
+  String get kdramaCastTitle;
+
+  /// No description provided for @kdramaOverviewTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'剧情简介'**
+  String get kdramaOverviewTitle;
+
+  /// No description provided for @kdramaSpotsCount.
+  ///
+  /// In zh, this message translates to:
+  /// **'已收录 {count} 处取景地'**
+  String kdramaSpotsCount(int count);
+
+  /// No description provided for @kdramaTmdbCredit.
+  ///
+  /// In zh, this message translates to:
+  /// **'作品信息和海报来自 TMDB。本应用使用 TMDB API，但未经 TMDB 认可或认证。'**
+  String get kdramaTmdbCredit;
 }
 
 class _AppLocalizationsDelegate

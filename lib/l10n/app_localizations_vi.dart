@@ -5085,4 +5085,32 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get regionJeju => 'Jeju';
+
+  @override
+  String get kdramaSearchHint => 'Tìm phim Hàn (tiếng Hàn, Anh hoặc Trung)';
+
+  @override
+  String get kdramaTokenMissing =>
+      'Chưa cấu hình token TMDB nên chưa thể tìm phim.';
+
+  @override
+  String get kdramaNoResults => 'Không tìm thấy phim Hàn';
+
+  @override
+  String get kdramaSearchFailed => 'Tìm kiếm thất bại, vui lòng thử lại sau.';
+
+  @override
+  String get kdramaCastTitle => 'Diễn viên';
+
+  @override
+  String get kdramaOverviewTitle => 'Nội dung';
+
+  @override
+  String kdramaSpotsCount(int count) {
+    return 'Đã thêm $count địa điểm quay';
+  }
+
+  @override
+  String get kdramaTmdbCredit =>
+      'Dữ liệu và poster lấy từ TMDB. Sản phẩm dùng API của TMDB nhưng không được TMDB chứng nhận hay bảo trợ.';
 }

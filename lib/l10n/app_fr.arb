@@ -2225,5 +2225,14 @@
   "regionIncheon": "Incheon",
   "regionGangwon": "Gangwon",
   "regionGyeonggi": "Gyeonggi",
-  "regionJeju": "Jeju"
+  "regionJeju": "Jeju",
+  "kdramaSearchHint": "Rechercher un drama coréen (coréen, anglais ou chinois)",
+  "kdramaTokenMissing": "Le jeton d'accès TMDB n'est pas configuré, la recherche est indisponible.",
+  "kdramaNoResults": "Aucun drama coréen trouvé",
+  "kdramaSearchFailed": "La recherche a échoué. Réessayez plus tard.",
+  "kdramaCastTitle": "Distribution",
+  "kdramaOverviewTitle": "Synopsis",
+  "kdramaSpotsCount": "{count} lieux de tournage ajoutés",
+  "@kdramaSpotsCount": {"placeholders": {"count": {"type": "int"}}},
+  "kdramaTmdbCredit": "Les données et affiches viennent de TMDB. Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB."
 }

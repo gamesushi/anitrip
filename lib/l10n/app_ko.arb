@@ -2225,5 +2225,14 @@
   "regionIncheon": "인천",
   "regionGangwon": "강원",
   "regionGyeonggi": "경기",
-  "regionJeju": "제주"
+  "regionJeju": "제주",
+  "kdramaSearchHint": "한국 드라마 검색 (한국어·영어·중국어)",
+  "kdramaTokenMissing": "TMDB 액세스 토큰이 설정되지 않아 검색할 수 없습니다.",
+  "kdramaNoResults": "해당하는 한국 드라마가 없습니다",
+  "kdramaSearchFailed": "검색에 실패했습니다. 잠시 후 다시 시도하세요.",
+  "kdramaCastTitle": "출연",
+  "kdramaOverviewTitle": "줄거리",
+  "kdramaSpotsCount": "촬영지 {count}곳 등록",
+  "@kdramaSpotsCount": {"placeholders": {"count": {"type": "int"}}},
+  "kdramaTmdbCredit": "작품 정보와 포스터는 TMDB 제공입니다. 이 앱은 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받은 것은 아닙니다."
 }

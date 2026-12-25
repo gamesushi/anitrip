@@ -5097,4 +5097,34 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get regionJeju => 'Чеджу';
+
+  @override
+  String get kdramaSearchHint =>
+      'Поиск корейских дорам (корейский, английский, китайский)';
+
+  @override
+  String get kdramaTokenMissing =>
+      'Токен доступа TMDB не задан, поиск недоступен.';
+
+  @override
+  String get kdramaNoResults => 'Корейские дорамы не найдены';
+
+  @override
+  String get kdramaSearchFailed =>
+      'Не удалось выполнить поиск. Повторите позже.';
+
+  @override
+  String get kdramaCastTitle => 'В ролях';
+
+  @override
+  String get kdramaOverviewTitle => 'Описание';
+
+  @override
+  String kdramaSpotsCount(int count) {
+    return 'Добавлено мест съёмок: $count';
+  }
+
+  @override
+  String get kdramaTmdbCredit =>
+      'Данные и постеры предоставлены TMDB. Продукт использует API TMDB, но не одобрен и не сертифицирован TMDB.';
 }
