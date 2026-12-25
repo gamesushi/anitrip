@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:latlong2/latlong.dart';
@@ -11,6 +12,7 @@ import '../plan/pilgrimage_models.dart';
 import 'plan_export_v2.dart';
 import 'plan_package.dart';
 import 'plan_share_link.dart';
+import 'plan_transfer_background.dart';
 import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 
@@ -145,6 +147,33 @@ PlanImportPackage readPlanImportPackageFromBytes(
     exportMode: 'legacy_json',
   );
 }
+
+/// Parses [bytes] in a worker isolate on native platforms so ZIP inflate,
+/// CRC and JSON work cannot stall the UI isolate.
+Future<PlanImportPackage> readPlanImportPackageInBackground(
+  Uint8List bytes, {
+  required String sourceName,
+  PlanTransferCancellation? cancellation,
+}) async {
+  // Spawning a worker and copying the bytes over costs more than unzipping
+  // a small package, so only large ones leave the UI isolate. (Widget tests
+  // also run on a fake clock that a real worker isolate never wakes.)
+  if (bytes.length < _inlineImportLimit) {
+    cancellation?.throwIfCancelled();
+    final package = readPlanImportPackageFromBytes(
+      bytes,
+      sourceName: sourceName,
+    );
+    cancellation?.throwIfCancelled();
+    return package;
+  }
+  return runPlanTransferTask(
+    () => readPlanImportPackageFromBytes(bytes, sourceName: sourceName),
+    cancellation: cancellation,
+  );
+}
+
+const _inlineImportLimit = 4 * 1024 * 1024;
 
 bool _looksLikeZip(List<int> bytes) {
   return bytes.length >= 4 &&

@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import 'plan_import_package.dart';
 import 'plan_import_preview_screen.dart';
 import 'plan_link.dart';
+import 'plan_transfer_background.dart';
 
 /// Import a plan from a link: a `.sjhplan` file anywhere on the public web,
 /// or a GitHub repository or release that has one attached.
@@ -41,6 +42,7 @@ class _PlanLinkImportScreenState extends State<PlanLinkImportScreen> {
   int _received = 0;
   int? _total;
   Completer<void>? _cancel;
+  PlanTransferCancellation? _reading;
 
   bool get _busy =>
       _stage == _Stage.checking ||
@@ -66,6 +68,8 @@ class _PlanLinkImportScreenState extends State<PlanLinkImportScreen> {
     final cancel = _cancel;
     _cancel = null;
     if (cancel != null && !cancel.isCompleted) cancel.complete();
+    _reading?.cancel();
+    _reading = null;
   }
 
   String _message(AppLocalizations l10n, PlanLinkException e) =>
@@ -186,17 +190,26 @@ class _PlanLinkImportScreenState extends State<PlanLinkImportScreen> {
 
   Future<void> _open(DownloadedPlan plan) async {
     setState(() => _stage = _Stage.reading);
+    final reading = _reading = PlanTransferCancellation();
     final PlanImportPackage package;
     try {
-      package = readPlanImportPackageFromBytes(
+      // Large packages are unzipped off the UI thread.
+      package = await readPlanImportPackageInBackground(
         plan.bytes,
         sourceName: plan.fileName,
+        cancellation: reading,
       );
-    } catch (_) {
-      _fail(const PlanLinkException(PlanLinkError.notAPlan));
+    } on PlanTransferCancelledException {
       return;
+    } catch (_) {
+      if (mounted && !reading.isCancelled) {
+        _fail(const PlanLinkException(PlanLinkError.notAPlan));
+      }
+      return;
+    } finally {
+      if (identical(_reading, reading)) _reading = null;
     }
-    if (!mounted) return;
+    if (!mounted || reading.isCancelled) return;
     setState(() => _stage = _Stage.idle);
     final imported = await Navigator.of(context).push<bool>(
       MaterialPageRoute<bool>(

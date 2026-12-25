@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import '../map/route_leg_cache.dart';
 import 'package:archive/archive.dart';
@@ -10,7 +11,9 @@ import '../plan/pilgrimage_models.dart';
 import '../plan/reference_image_status.dart';
 import 'plan_export_asset_stub.dart'
     if (dart.library.io) 'plan_export_asset_io.dart';
+import 'plan_export_zip_source.dart';
 import 'plan_package.dart';
+import 'plan_transfer_background.dart';
 import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 
@@ -59,7 +62,8 @@ enum PlanExportWarningType {
   fullReferenceMissing('fullReferenceMissing'),
   userReferenceMissing('userReferenceMissing'),
   visitPhotoMissing('visitPhotoMissing'),
-  gradedPhotoMissing('gradedPhotoMissing');
+  gradedPhotoMissing('gradedPhotoMissing'),
+  deletedDuringExport('deletedDuringExport');
 
   const PlanExportWarningType(this.key);
 
@@ -76,13 +80,47 @@ Future<PlanExportV2Result> buildPlanExportV2Package({
   BuildContext? context,
   DateTime? exportedAt,
   ExportNetworkBytesReader? networkBytesReader,
+  PlanTransferCancellation? cancellation,
   List<CachedRouteLeg> routeLegs = const [],
 }) async {
-  final exportTime = exportedAt ?? DateTime.now();
   final l10n = context == null
       ? lookupAppLocalizations(const Locale('zh'))
       : AppLocalizations.of(context)!;
-  final archive = Archive();
+  final spool = PlanExportAssetSpool();
+  try {
+    return await _buildPlanExportV2Package(
+      plan: plan,
+      visitRecords: visitRecords,
+      options: options,
+      l10n: l10n,
+      exportedAt: exportedAt,
+      networkBytesReader: networkBytesReader,
+      cancellation: cancellation,
+      spool: spool,
+      routeLegs: routeLegs,
+    );
+  } finally {
+    // The worker has read every spooled file once encoding finished or was
+    // cancelled.
+    await spool.dispose();
+  }
+}
+
+Future<PlanExportV2Result> _buildPlanExportV2Package({
+  required PilgrimagePlan plan,
+  required List<PilgrimageVisitRecord> visitRecords,
+  required PlanExportV2Options options,
+  required AppLocalizations l10n,
+  required DateTime? exportedAt,
+  required ExportNetworkBytesReader? networkBytesReader,
+  required PlanTransferCancellation? cancellation,
+  required PlanExportAssetSpool spool,
+  required List<CachedRouteLeg> routeLegs,
+}) async {
+  final exportTime = exportedAt ?? DateTime.now();
+  // Only file paths and small generated files live here on native platforms,
+  // so keeping the list alive while the worker zips costs no photo memory.
+  final entries = <_PlanExportZipEntry>[];
   final readNetworkBytes = networkBytesReader ?? readExportNetworkBytes;
   final records = options.includeRecords
       ? visitRecords
@@ -100,7 +138,12 @@ Future<PlanExportV2Result> buildPlanExportV2Package({
   final recordAssetRefsById = <String, _RecordAssetRefs>{};
 
   void addString(String name, String content) {
-    archive.addFile(ArchiveFile.string(name, content));
+    entries.add(
+      _PlanExportZipEntry(
+        name,
+        PlanExportZipSource.bytes(utf8.encode(content)),
+      ),
+    );
   }
 
   void addWarning(PlanExportWarningType type, String message) {
@@ -108,12 +151,17 @@ Future<PlanExportV2Result> buildPlanExportV2Package({
     warningCounts[type.key] = (warningCounts[type.key] ?? 0) + 1;
   }
 
-  void addBytesAsset({
-    required List<int> bytes,
+  Future<void> addSourceAsset({
+    required PlanExportZipSource source,
     required String targetPath,
     required String countKey,
-  }) {
-    archive.addFile(ArchiveFile.bytes(targetPath, bytes));
+  }) async {
+    cancellation?.throwIfCancelled();
+    final bytes = source.bytes;
+    // On native, in-memory images are spooled to disk so that no image bytes
+    // are copied into the ZIP worker isolate.
+    final held = bytes == null ? source : await spool.hold(bytes);
+    entries.add(_PlanExportZipEntry(targetPath, held));
     assetCounts[countKey] = (assetCounts[countKey] ?? 0) + 1;
   }
 
@@ -136,12 +184,16 @@ Future<PlanExportV2Result> buildPlanExportV2Package({
       }
       return null;
     }
-    final bytes = await readExportAssetBytes(normalizedPath);
-    if (bytes == null) {
+    final source = await readExportAssetSource(normalizedPath);
+    if (source == null) {
       addWarning(warningType, '$warningLabel missing: $normalizedPath');
       return null;
     }
-    addBytesAsset(bytes: bytes, targetPath: targetPath, countKey: countKey);
+    await addSourceAsset(
+      source: source,
+      targetPath: targetPath,
+      countKey: countKey,
+    );
     return targetPath;
   }
 
@@ -164,12 +216,16 @@ Future<PlanExportV2Result> buildPlanExportV2Package({
       }
       return null;
     }
-    final bytes = await readExportAssetBytes(normalizedPath);
-    if (bytes == null) {
+    final source = await readExportAssetSource(normalizedPath);
+    if (source == null) {
       addWarning(warningType, '$warningLabel missing: $normalizedPath');
       return null;
     }
-    addBytesAsset(bytes: bytes, targetPath: targetPath, countKey: countKey);
+    await addSourceAsset(
+      source: source,
+      targetPath: targetPath,
+      countKey: countKey,
+    );
     return targetPath;
   }
 
@@ -185,10 +241,10 @@ Future<PlanExportV2Result> buildPlanExportV2Package({
   }) async {
     final normalizedPath = sourcePath?.trim();
     if (normalizedPath != null && normalizedPath.isNotEmpty) {
-      final localBytes = await readExportAssetBytes(normalizedPath);
-      if (localBytes != null) {
-        addBytesAsset(
-          bytes: localBytes,
+      final localSource = await readExportAssetSource(normalizedPath);
+      if (localSource != null) {
+        await addSourceAsset(
+          source: localSource,
           targetPath: targetPath,
           countKey: countKey,
         );
@@ -206,7 +262,11 @@ Future<PlanExportV2Result> buildPlanExportV2Package({
         );
         return null;
       }
-      addBytesAsset(bytes: bytes, targetPath: targetPath, countKey: countKey);
+      await addSourceAsset(
+        source: PlanExportZipSource.bytes(_asUint8List(bytes)),
+        targetPath: targetPath,
+        countKey: countKey,
+      );
       return targetPath;
     }
 
@@ -328,10 +388,19 @@ Future<PlanExportV2Result> buildPlanExportV2Package({
     addString('records.csv', _recordsCsv(plan, records, l10n));
   }
 
-  final bytes = ZipEncoder().encode(archive);
+  final encoded = await _encodePlanExportZip(entries, cancellation);
+  if (encoded.skipped.isNotEmpty) {
+    // Deleted between collecting assets and zipping them; the package is
+    // still usable, the importer treats them as missing.
+    for (final name in encoded.skipped) {
+      warnings.add('asset deleted during export: $name');
+    }
+    warningCounts[PlanExportWarningType.deletedDuringExport.key] =
+        encoded.skipped.length;
+  }
 
   return PlanExportV2Result(
-    bytes: bytes,
+    bytes: encoded.bytes,
     fileName: suggestPlanExportV2FileName(plan: plan, exportedAt: exportTime),
     warnings: List.unmodifiable(warnings),
     warningCounts: Map.unmodifiable(warningCounts),
@@ -681,4 +750,81 @@ String _timestamp(DateTime value) {
   String twoDigits(int number) => number.toString().padLeft(2, '0');
   return '${value.year}${twoDigits(value.month)}${twoDigits(value.day)}_'
       '${twoDigits(value.hour)}${twoDigits(value.minute)}${twoDigits(value.second)}';
+}
+
+class _PlanExportZipEntry {
+  const _PlanExportZipEntry(this.name, this.source);
+
+  final String name;
+  final PlanExportZipSource source;
+}
+
+const _inlineExportLimit = 4 * 1024 * 1024;
+
+Uint8List _asUint8List(List<int> bytes) =>
+    bytes is Uint8List ? bytes : Uint8List.fromList(bytes);
+
+// Deflating hundreds of MiB of photos must not block the UI isolate. On
+// native the entries only name files, so the spawn message stays small and
+// the worker reads each photo from disk while it zips.
+Future<({List<int> bytes, List<String> skipped})> _encodePlanExportZip(
+  List<_PlanExportZipEntry> entries,
+  PlanTransferCancellation? cancellation,
+) async {
+  // A small package zips faster than a worker spawns, so it stays inline.
+  // (Widget tests also run on a fake clock a real worker never wakes.)
+  var total = 0;
+  for (final entry in entries) {
+    total +=
+        entry.source.bytes?.length ??
+        exportZipSourceFileLength(entry.source.filePath!);
+  }
+  if (total < _inlineExportLimit) {
+    cancellation?.throwIfCancelled();
+    final result = _encodeZipEntries(entries);
+    cancellation?.throwIfCancelled();
+    return result;
+  }
+  return runPlanTransferTask(
+    () => _encodeZipEntries(entries),
+    cancellation: cancellation,
+  );
+}
+
+({List<int> bytes, List<String> skipped}) _encodeZipEntries(
+  List<_PlanExportZipEntry> entries,
+) {
+  // Size the output once: growing by doubling would briefly hold the ZIP two
+  // or three times over. Deflate barely shrinks photos and can grow
+  // incompressible data slightly, hence the per-entry slack.
+  var capacity = 64 * 1024;
+  for (final entry in entries) {
+    final size =
+        entry.source.bytes?.length ??
+        exportZipSourceFileLength(entry.source.filePath!);
+    capacity += size + (size >> 10) + 256 + 2 * utf8.encode(entry.name).length;
+  }
+  final output = OutputMemoryStream(size: capacity);
+  final encoder = ZipEncoder()..startEncode(output);
+  final skipped = <String>[];
+  for (final entry in entries) {
+    // Read one file at a time; its bytes are released after it is written.
+    final List<int> bytes;
+    try {
+      bytes =
+          entry.source.bytes ?? readExportZipSourceFile(entry.source.filePath!);
+    } on Object {
+      // Only a file deleted after it was collected is skipped; any other
+      // read failure (permissions, I/O) still fails the export loudly.
+      final path = entry.source.filePath;
+      if (path == null || exportZipSourceFileExists(path)) {
+        rethrow;
+      }
+      skipped.add(entry.name);
+      continue;
+    }
+    encoder.add(ArchiveFile.bytes(entry.name, bytes));
+  }
+  encoder.endEncode(comment: null);
+  return (bytes: output.getBytes(), skipped: skipped);
 }

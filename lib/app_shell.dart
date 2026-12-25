@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -19,6 +21,8 @@ import 'plan_transfer/import_export_screen.dart';
 import 'plan_transfer/incoming_plan_file.dart';
 import 'plan_transfer/plan_import_file_stub.dart'
     if (dart.library.io) 'plan_transfer/plan_import_file_io.dart';
+import 'plan_transfer/plan_export_spool_sweep_stub.dart'
+    if (dart.library.io) 'plan_transfer/plan_export_spool_sweep_io.dart';
 import 'plan_transfer/plan_import_preview_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'profile/profile_screen.dart';
@@ -146,6 +150,8 @@ class _AppShellState extends State<AppShell> {
   }
 
   Future<void> _initializeApp() async {
+    // Temp folders left by an export the app was killed in the middle of.
+    unawaited(sweepStaleExportSpools());
     await _loadActivePlan();
     await _loadInitialIncomingPlanFile();
   }

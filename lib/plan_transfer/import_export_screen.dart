@@ -18,8 +18,12 @@ import 'plan_export_delivery_result.dart';
 import 'plan_export_size_estimator.dart';
 import 'plan_export_v2.dart';
 import 'plan_share_summary.dart';
+import 'plan_import_file_stub.dart'
+    if (dart.library.io) 'plan_import_file_io.dart';
 import 'plan_import_package.dart';
 import 'plan_import_preview_screen.dart';
+import 'plan_import_stream.dart';
+import 'plan_transfer_background.dart';
 import 'plan_package.dart' show seichiPlanFileExtension, seichiPlanMimeType;
 
 class ImportExportScreen extends StatefulWidget {
@@ -48,6 +52,8 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
   var _estimatingSize = false;
   var _shareLoading = true;
   PlanShareSummary? _shareSummary;
+  PlanTransferCancellation? _importCancellation;
+  PlanTransferCancellation? _exportCancellation;
 
   bool get _usesExternalIosImport => isIosPlatform;
 
@@ -63,6 +69,8 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
     _exportGeneration++;
     _estimateGeneration++;
     _shareGeneration++;
+    _importCancellation?.cancel();
+    _exportCancellation?.cancel();
     super.dispose();
   }
 
@@ -186,8 +194,11 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
 
   void _handleBack() {
     final messenger = ScaffoldMessenger.of(context);
+    _importCancellation?.cancel();
     if (_exporting) {
       _exportGeneration++;
+      // Stop the ZIP worker too, instead of letting it run to the end.
+      _exportCancellation?.cancel();
       setState(() => _exporting = false);
       messenger.showReplacingSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.msgExportCancelled)));
     }
@@ -210,6 +221,8 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
     }
 
     final messenger = ScaffoldMessenger.of(context);
+    final cancellation = PlanTransferCancellation();
+    _importCancellation = cancellation;
     setState(() => _importing = true);
     try {
       final file = await file_selector.openFile(
@@ -233,11 +246,27 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
       if (file == null) {
         return;
       }
-      final importPackage = readPlanImportPackageFromBytes(
-        await file.readAsBytes(),
-        sourceName: file.name,
-      );
-      if (!mounted) {
+      final PlanImportPackage importPackage;
+      if (canReadPlanImportFromPath(file.path)) {
+        // Native pickers hand over a local file: the worker isolate reads it
+        // instead of receiving a copy of the whole package.
+        importPackage = await readPlanImportPackageFromPath(
+          file.path,
+          sourceName: file.name,
+          cancellation: cancellation,
+        );
+      } else {
+        final bytes = await readPlanImportStream(file.openRead());
+        if (!mounted || cancellation.isCancelled) {
+          return;
+        }
+        importPackage = await readPlanImportPackageInBackground(
+          bytes,
+          sourceName: file.name,
+          cancellation: cancellation,
+        );
+      }
+      if (!mounted || cancellation.isCancelled) {
         return;
       }
       final imported = await Navigator.of(context).push<bool>(
@@ -251,6 +280,8 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
       if (imported == true && mounted) {
         Navigator.of(context).pop(true);
       }
+    } on PlanTransferCancelledException {
+      return;
     } catch (_) {
       if (!mounted) {
         return;
@@ -259,6 +290,9 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
         SnackBar(content: Text(AppLocalizations.of(context)!.msgImportReadFailed)),
       );
     } finally {
+      if (identical(_importCancellation, cancellation)) {
+        _importCancellation = null;
+      }
       if (mounted) {
         setState(() => _importing = false);
       }
@@ -391,14 +425,31 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
       if (!_isCurrentExport(generation)) {
         throw const _ExportAbortedException();
       }
-      final package = await buildPlanExportV2Package(
-        context: context,
-        plan: widget.plan,
-        visitRecords: records,
-        options: options,
-        exportedAt: exportedAt,
-        routeLegs: await _cachedRouteLegs(),
-      );
+      final routeLegs = await _cachedRouteLegs();
+      if (!_isCurrentExport(generation) || !mounted) {
+        throw const _ExportAbortedException();
+      }
+      final cancellation = PlanTransferCancellation();
+      _exportCancellation?.cancel();
+      _exportCancellation = cancellation;
+      final PlanExportV2Result package;
+      try {
+        package = await buildPlanExportV2Package(
+          context: context,
+          plan: widget.plan,
+          visitRecords: records,
+          options: options,
+          exportedAt: exportedAt,
+          cancellation: cancellation,
+          routeLegs: routeLegs,
+        );
+      } on PlanTransferCancelledException {
+        throw const _ExportAbortedException();
+      } finally {
+        if (identical(_exportCancellation, cancellation)) {
+          _exportCancellation = null;
+        }
+      }
       if (!_isCurrentExport(generation)) {
         throw const _ExportAbortedException();
       }
