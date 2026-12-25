@@ -27,6 +27,8 @@ import 'camera_storage_stub.dart'
 import 'auto_comparison_gallery_backup.dart';
 import 'camera_zoom_capabilities.dart';
 import 'composition_guides.dart';
+import 'photo_location.dart';
+import 'photo_location_widgets.dart';
 import 'gallery_capture_time_stub.dart'
     if (dart.library.io) 'gallery_capture_time_io.dart';
 import 'reference_image_bytes_stub.dart'
@@ -227,15 +229,26 @@ class _CamerawesomeReferenceScreenState
       return;
     }
 
-    await _openConfirmation(path);
+    await _openConfirmation(path, fromCamera: true);
   }
 
   Future<void> _openConfirmation(
     String photoPath, {
     DateTime? capturedAtOverride,
+    bool fromCamera = false,
   }) async {
     if (!mounted) {
       return;
+    }
+
+    // Only photos taken here get the user's position; library picks keep
+    // whatever they already carry.
+    var locationStrategy = PhotoLocationStrategy.disabled;
+    if (fromCamera && !kIsWeb) {
+      locationStrategy = await photoLocationStrategyForCapture(context);
+      if (!mounted) {
+        return;
+      }
     }
 
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -253,6 +266,7 @@ class _CamerawesomeReferenceScreenState
               ? null
               : _remoteReferenceImageUrl,
           capturedAtOverride: capturedAtOverride,
+          photoLocationStrategy: locationStrategy,
           settings: widget.settings,
           saveVisitPhotoToGallery: shouldAutoSaveVisitPhotoToGallery(
             widget.settings,
@@ -357,7 +371,7 @@ class _CamerawesomeReferenceScreenState
                 }
                 final path = await _nativeCameraController.takePicture();
                 if (path != null) {
-                  await _openConfirmation(path);
+                  await _openConfirmation(path, fromCamera: true);
                 }
               },
               onPickReference: _pickReferenceImage,

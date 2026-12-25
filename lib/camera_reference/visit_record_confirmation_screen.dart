@@ -19,6 +19,10 @@ import '../widgets/reference_image_source_stub.dart'
 import '../widgets/reference_thumbnail_stub.dart'
     if (dart.library.io) '../widgets/reference_thumbnail_io.dart';
 import 'auto_comparison_gallery_backup.dart';
+import 'photo_location.dart';
+import 'photo_location_save_stub.dart'
+    if (dart.library.io) 'photo_location_save_io.dart';
+import 'photo_location_widgets.dart';
 import 'camera_storage_stub.dart'
     if (dart.library.io) 'camera_storage_io.dart'
     as camera_storage;
@@ -36,6 +40,9 @@ class VisitRecordConfirmationScreen extends StatefulWidget {
     this.settings = const AppSettings(),
     this.saveVisitPhotoToGallery = false,
     this.autoSaveComparisonToGallery = false,
+    this.photoLocationStrategy = PhotoLocationStrategy.disabled,
+    this.resolvePhotoLocation,
+    this.writePhotoLocation = writePhotoLocationToFile,
     super.key,
   });
 
@@ -51,6 +58,17 @@ class VisitRecordConfirmationScreen extends StatefulWidget {
   final bool saveVisitPhotoToGallery;
   final bool autoSaveComparisonToGallery;
 
+  /// How to put the user's position into the photo. Only for photos taken
+  /// in the app; [PhotoLocationStrategy.disabled] for library picks.
+  final PhotoLocationStrategy photoLocationStrategy;
+
+  /// Overrides how the position is found (tests).
+  final Future<PhotoLocationData> Function()? resolvePhotoLocation;
+
+  /// Writes the position into the photo file; false when it could not.
+  final Future<bool> Function(String path, PhotoLocationData location)
+  writePhotoLocation;
+
   @override
   State<VisitRecordConfirmationScreen> createState() =>
       _VisitRecordConfirmationScreenState();
@@ -60,6 +78,83 @@ class _VisitRecordConfirmationScreenState
     extends State<VisitRecordConfirmationScreen> {
   bool _saving = false;
   String? _savingStage;
+
+  _LocationState _locationState = _LocationState.none;
+  PhotoLocationData? _location;
+  PhotoLocationFailure? _locationFailure;
+  int _locateRun = 0;
+
+  bool get _locating => _locationState == _LocationState.locating;
+
+  @override
+  void initState() {
+    super.initState();
+    switch (widget.photoLocationStrategy) {
+      case PhotoLocationStrategy.useRecentLocation:
+      case PhotoLocationStrategy.waitOnConfirmation:
+        _locationState = _LocationState.locating;
+        _locate();
+      case PhotoLocationStrategy.disabled:
+      case PhotoLocationStrategy.askOnFirstCapture:
+        break;
+    }
+  }
+
+  Future<void> _locate() async {
+    final run = ++_locateRun;
+    if (!_locating) {
+      setState(() {
+        _locationState = _LocationState.locating;
+        _locationFailure = null;
+      });
+    }
+    PhotoLocationData? location;
+    PhotoLocationFailure? failure;
+    try {
+      final resolver = widget.resolvePhotoLocation;
+      location = await (resolver != null
+          ? resolver()
+          : widget.photoLocationStrategy ==
+                PhotoLocationStrategy.useRecentLocation
+          ? resolveRecentPhotoLocation()
+          : resolveFreshPhotoLocation());
+    } on PhotoLocationException catch (error) {
+      failure = error.failure;
+    } catch (_) {
+      failure = PhotoLocationFailure.failed;
+    }
+    // A skip (or a newer retry) while this one ran wins.
+    if (!mounted || run != _locateRun) return;
+    setState(() {
+      _location = location;
+      _locationFailure = failure;
+      _locationState = location != null
+          ? _LocationState.ready
+          : _LocationState.failed;
+    });
+  }
+
+  void _skipLocation() {
+    _locateRun++;
+    setState(() {
+      _location = null;
+      _locationState = _LocationState.skipped;
+    });
+  }
+
+  String _locationLabel(AppLocalizations l10n) => switch (_locationState) {
+    _LocationState.locating => l10n.photoLocationLocating,
+    _LocationState.ready => l10n.photoLocationReady(
+      _location!.accuracy.isFinite ? _location!.accuracy.round() : 0,
+    ),
+    _LocationState.skipped => l10n.photoLocationSkipped,
+    _LocationState.failed => switch (_locationFailure) {
+      PhotoLocationFailure.serviceOff => l10n.photoLocationServiceOff,
+      PhotoLocationFailure.denied => l10n.photoLocationDenied,
+      _ => l10n.photoLocationFailed,
+    },
+    _LocationState.none => '',
+  };
 
   Future<void> _save({required bool completePoint}) async {
     final l10n = AppLocalizations.of(context)!;
@@ -73,6 +168,16 @@ class _VisitRecordConfirmationScreenState
       _saving = true;
       _savingStage = l10n.savingRecordStage;
     });
+
+    // Into the file before the record and the album backup copy it.
+    var locationWriteFailed = false;
+    final location = _location;
+    if (location != null) {
+      locationWriteFailed = !await widget.writePhotoLocation(
+        widget.photoPath,
+        location,
+      );
+    }
 
     String? referenceImagePath;
     final referenceBytes = widget.referenceBytes;
@@ -142,13 +247,16 @@ class _VisitRecordConfirmationScreenState
       _saving = false;
       _savingStage = null;
     });
-    final message = _saveSuccessMessage(context,
+    final saved = _saveSuccessMessage(context,
       completePoint: completePoint,
       nextPointName: nextPointName,
       attemptedGalleryBackup: attemptedGalleryBackup,
       galleryBackupSucceeded: galleryBackupSucceeded,
       comparisonBackupResult: comparisonBackupResult,
     );
+    final message = locationWriteFailed
+        ? '$saved ${l10n.photoLocationWriteFailed}'
+        : saved;
     ScaffoldMessenger.of(
       context,
     ).showReplacingSnackBar(SnackBar(content: Text(message)));
@@ -203,13 +311,25 @@ class _VisitRecordConfirmationScreenState
             ),
             const SizedBox(height: 16),
             _InfoPanel(referenceMode: widget.referenceMode),
+            if (_locationState != _LocationState.none) ...[
+              const SizedBox(height: 12),
+              PhotoLocationStatusPanel(
+                label: _locationLabel(l10n),
+                loading: _locating,
+                onSkip: _locating && !_saving ? _skipLocation : null,
+                onRetry:
+                    _locationState == _LocationState.failed && !_saving
+                    ? _locate
+                    : null,
+              ),
+            ],
             if (_savingStage != null) ...[
               const SizedBox(height: 12),
               _SavingProgressPanel(label: _savingStage!),
             ],
             const SizedBox(height: 18),
             FilledButton.icon(
-              onPressed: _saving ? null : () => _save(completePoint: false),
+              onPressed: _saving || _locating ? null : () => _save(completePoint: false),
               icon: _saving
                   ? const SizedBox(
                       width: 18,
@@ -221,7 +341,7 @@ class _VisitRecordConfirmationScreenState
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
-              onPressed: _saving ? null : () => _save(completePoint: true),
+              onPressed: _saving || _locating ? null : () => _save(completePoint: true),
               icon: const Icon(Icons.check_circle_outline, size: 18),
               label: Text(l10n.saveAndMarkComplete),
             ),
@@ -236,6 +356,8 @@ class _VisitRecordConfirmationScreenState
     );
   }
 }
+
+enum _LocationState { none, locating, ready, skipped, failed }
 
 bool shouldAutoSaveVisitPhotoToGallery(AppSettings settings) {
   if (!settings.saveVisitPhotoToGallery || kIsWeb) {

@@ -22,6 +22,9 @@ class ExtraPrefs extends ChangeNotifier {
   /// Index into `CompositionGuideMode.values` (0 = off).
   int compositionGuide = 0;
 
+  /// Index into `PhotoLocationStrategy.values` (0 = ask on first capture).
+  int photoLocationStrategy = 0;
+
   /// Walking-route service; empty means [defaultValhallaBaseUrl].
   String valhallaBaseUrl = '';
 
@@ -35,6 +38,10 @@ class ExtraPrefs extends ChangeNotifier {
         if (json is Map) {
           final guide = json['compositionGuide'];
           if (guide is int && guide >= 0) compositionGuide = guide;
+          final location = json['photoLocationStrategy'];
+          if (location is int && location >= 0) {
+            photoLocationStrategy = location;
+          }
           final url = json['valhallaBaseUrl'];
           if (url is String) valhallaBaseUrl = url;
         }
@@ -50,6 +57,11 @@ class ExtraPrefs extends ChangeNotifier {
     return _changed();
   }
 
+  Future<void> setPhotoLocationStrategy(int value) {
+    photoLocationStrategy = value;
+    return _changed();
+  }
+
   /// Stores [value] trimmed; an empty value means the default service.
   Future<void> setValhallaBaseUrl(String value) {
     valhallaBaseUrl = value.trim();
@@ -61,6 +73,7 @@ class ExtraPrefs extends ChangeNotifier {
     final contents = jsonEncode({
       'compositionGuide': compositionGuide,
       'valhallaBaseUrl': valhallaBaseUrl,
+      'photoLocationStrategy': photoLocationStrategy,
     });
     final next = _writing.then((_) => _store.write(contents));
     _writing = next.catchError((Object error) {

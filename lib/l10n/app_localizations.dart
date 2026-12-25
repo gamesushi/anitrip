@@ -4979,7 +4979,7 @@ abstract class AppLocalizations {
   /// No description provided for @reference2.
   ///
   /// In zh, this message translates to:
-  /// **'Reference'**
+  /// **'参考图'**
   String get reference2;
 
   /// No description provided for @noReferenceImage2.
@@ -8754,6 +8754,126 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'网页版不能从链接导入，请下载后用「导入文件」'**
   String get planLinkErrUnavailable;
+
+  /// No description provided for @photoLocationChoiceTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'要在实拍照片里记录位置吗？'**
+  String get photoLocationChoiceTitle;
+
+  /// No description provided for @photoLocationChoiceHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'以后可以在「设置 -> 相机」里改。只写入你拍照时的真实位置，不会用点位坐标代替。'**
+  String get photoLocationChoiceHint;
+
+  /// No description provided for @photoLocationRecentTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'用最近一次定位'**
+  String get photoLocationRecentTitle;
+
+  /// No description provided for @photoLocationRecentDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'马上写入 15 分钟内的定位，没有时再定位一次。'**
+  String get photoLocationRecentDesc;
+
+  /// No description provided for @photoLocationConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'确认时重新定位'**
+  String get photoLocationConfirmTitle;
+
+  /// No description provided for @photoLocationConfirmDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'拍完后在确认页等一次新的定位，位置更准。'**
+  String get photoLocationConfirmDesc;
+
+  /// No description provided for @photoLocationRecommended.
+  ///
+  /// In zh, this message translates to:
+  /// **'推荐'**
+  String get photoLocationRecommended;
+
+  /// No description provided for @photoLocationOffTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'不记录位置'**
+  String get photoLocationOffTitle;
+
+  /// No description provided for @photoLocationAskTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'第一次拍照时询问'**
+  String get photoLocationAskTitle;
+
+  /// No description provided for @photoLocationSettingTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'照片位置'**
+  String get photoLocationSettingTitle;
+
+  /// No description provided for @photoLocationSettingDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'把拍照时的 GPS 位置写进实拍照片。只对 App 里拍的照片生效，从相册选的不改。'**
+  String get photoLocationSettingDesc;
+
+  /// No description provided for @photoLocationLocating.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在获取位置…'**
+  String get photoLocationLocating;
+
+  /// No description provided for @photoLocationReady.
+  ///
+  /// In zh, this message translates to:
+  /// **'已获取位置，误差约 {meters} 米'**
+  String photoLocationReady(int meters);
+
+  /// No description provided for @photoLocationSkipped.
+  ///
+  /// In zh, this message translates to:
+  /// **'这张照片不带位置'**
+  String get photoLocationSkipped;
+
+  /// No description provided for @photoLocationServiceOff.
+  ///
+  /// In zh, this message translates to:
+  /// **'定位服务没开，照片不带位置'**
+  String get photoLocationServiceOff;
+
+  /// No description provided for @photoLocationDenied.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有定位权限，照片不带位置'**
+  String get photoLocationDenied;
+
+  /// No description provided for @photoLocationFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'没能获取位置，照片不带位置'**
+  String get photoLocationFailed;
+
+  /// No description provided for @photoLocationSkip.
+  ///
+  /// In zh, this message translates to:
+  /// **'跳过'**
+  String get photoLocationSkip;
+
+  /// No description provided for @photoLocationRetry.
+  ///
+  /// In zh, this message translates to:
+  /// **'重试'**
+  String get photoLocationRetry;
+
+  /// No description provided for @photoLocationWriteFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'位置没能写进照片'**
+  String get photoLocationWriteFailed;
 }
 
 class _AppLocalizationsDelegate

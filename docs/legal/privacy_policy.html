@@ -89,6 +89,7 @@
       <li><strong>Nearest station names</strong>: the OpenStreetMap Overpass API.</li>
       <li><strong>Account (optional)</strong>: if you sign in, your email address and nickname are stored by our account service (Supabase). Your favorites are synced to it. Without an account, nothing is sent.</li>
       <li><strong>Submissions (optional)</strong>: a spot you submit (name, work, coordinates, notes and an optional photo) is sent with your account for review. Accepted spot details may be published under CC BY-NC-SA 4.0; photos are only used for review. You can delete your account in the app; this removes your account, synced favorites and unreviewed submissions.</li>
+      <li><strong>Photo location</strong>: if you turn on photo location, your GPS position at the moment you take a photo in the app is written into that photo's EXIF data on your device. It is never replaced by the spot's coordinates, and it is not uploaded. Anyone you share the original photo with can see where it was taken. You can turn this off in Settings -&gt; Camera.</li>
       <li><strong>Walking routes</strong>: only when you tap “Cache walking routes”, the coordinates of your plan's stops are sent to a Valhalla routing service (valhalla1.openstreetmap.de by default). The routes are stored on your device.</li>
       <li><strong>Map tiles</strong>: OpenFreeMap / OpenStreetMap tile sources by default; you can switch to a custom XYZ or MapLibre style URL in Settings.</li>
     </ul>
@@ -156,6 +157,7 @@
       <li><strong>最近车站名称</strong>：OpenStreetMap Overpass API（用于推断巡礼点最近车站）。</li>
       <li><strong>账号（可选）</strong>：登录后，你的邮箱和昵称保存在我们的账号服务（Supabase），收藏会同步到账号。不登录则不发送任何信息。</li>
       <li><strong>投稿（可选）</strong>：你投稿的地点（名称、作品、坐标、说明和可选的照片）会连同账号发送给我们审核。采纳的地点信息可能以 CC BY-NC-SA 4.0 公开，照片仅用于审核。你可以在 App 内注销账号，注销会删除账号、同步的收藏和未审核的投稿。</li>
+      <li><strong>照片位置</strong>：如果你开启了照片位置，在 App 内拍照时的 GPS 位置会写进这张照片的 EXIF 信息，只保存在你的设备上，不会用点位坐标代替，也不会上传。你把原图分享给别人时，对方能看到拍摄地点。可以在「设置 -&gt; 相机」里关闭。</li>
       <li><strong>步行路线</strong>：仅当你点击“缓存步行路线”时，计划中各站点的坐标会发送到 Valhalla 路线服务（默认 valhalla1.openstreetmap.de），路线保存在你的设备上。</li>
       <li><strong>地图瓦片</strong>：默认使用 OpenFreeMap / OpenStreetMap 系列瓦片源；你也可以在设置中切换为自定义 XYZ 或 MapLibre 样式源。</li>
     </ul>

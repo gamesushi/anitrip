@@ -5,6 +5,8 @@ import '../l10n/app_localizations.dart';
 import '../app_theme.dart';
 import '../data/valhalla_service_config.dart';
 import 'extra_prefs.dart';
+import '../camera_reference/photo_location.dart';
+import '../camera_reference/photo_location_widgets.dart';
 import '../app_version.dart';
 import '../camera_reference/camera_zoom_capabilities.dart';
 import '../data/pilgrimage_repository.dart';
@@ -1040,6 +1042,10 @@ class _CameraSettingsPageState extends State<_CameraSettingsPage> {
             ),
           ],
         ),
+        if (!kIsWeb) ...[
+          const SizedBox(height: 12),
+          const _PhotoLocationSection(),
+        ],
         if (_shouldShowMobileGallerySettings) ...[
           const SizedBox(height: 12),
           _SettingsSection(
@@ -1415,6 +1421,73 @@ class _MapSettingsPageState extends State<_MapSettingsPage> {
             const SizedBox(height: 8),
             Text(AppLocalizations.of(context)!.mapThumbnailThresholdZeroHint, style: _secondaryTextStyle),
           ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Whether photos taken in the app get the user's GPS position. Kept in
+/// [ExtraPrefs], not the settings table.
+class _PhotoLocationSection extends StatefulWidget {
+  const _PhotoLocationSection();
+
+  @override
+  State<_PhotoLocationSection> createState() => _PhotoLocationSectionState();
+}
+
+class _PhotoLocationSectionState extends State<_PhotoLocationSection> {
+  final _prefs = ExtraPrefs.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    _prefs.addListener(_changed);
+    _prefs.ensureLoaded();
+  }
+
+  @override
+  void dispose() {
+    _prefs.removeListener(_changed);
+    super.dispose();
+  }
+
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final current = photoLocationStrategyFromIndex(
+      _prefs.photoLocationStrategy,
+    );
+    return _SettingsSection(
+      title: l10n.photoLocationSettingTitle,
+      children: [
+        Text(l10n.photoLocationSettingDesc, style: _secondaryTextStyle),
+        const SizedBox(height: 8),
+        DropdownButtonFormField<PhotoLocationStrategy>(
+          // Keyed by value: the field keeps its first value otherwise, and the
+          // prefs may finish loading after the first build.
+          key: ValueKey('settings-photo-location-${current.index}'),
+          initialValue: current,
+          isExpanded: true,
+          decoration: const InputDecoration(
+            prefixIcon: Icon(Icons.location_on_outlined),
+            border: OutlineInputBorder(),
+            isDense: true,
+          ),
+          items: [
+            for (final strategy in PhotoLocationStrategy.values)
+              DropdownMenuItem(
+                value: strategy,
+                child: Text(photoLocationStrategyLabel(l10n, strategy)),
+              ),
+          ],
+          onChanged: (value) {
+            if (value != null) _prefs.setPhotoLocationStrategy(value.index);
+          },
         ),
       ],
     );

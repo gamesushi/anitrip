@@ -2631,7 +2631,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get autoMatchTone2 => 'Auto match tone';
 
   @override
-  String get reference2 => 'Reference';
+  String get reference2 => '参考图';
 
   @override
   String get noReferenceImage2 => 'No reference image';
@@ -4839,6 +4839,70 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get planLinkErrUnavailable => '网页版不能从链接导入，请下载后用「导入文件」';
+
+  @override
+  String get photoLocationChoiceTitle => '要在实拍照片里记录位置吗？';
+
+  @override
+  String get photoLocationChoiceHint =>
+      '以后可以在「设置 -> 相机」里改。只写入你拍照时的真实位置，不会用点位坐标代替。';
+
+  @override
+  String get photoLocationRecentTitle => '用最近一次定位';
+
+  @override
+  String get photoLocationRecentDesc => '马上写入 15 分钟内的定位，没有时再定位一次。';
+
+  @override
+  String get photoLocationConfirmTitle => '确认时重新定位';
+
+  @override
+  String get photoLocationConfirmDesc => '拍完后在确认页等一次新的定位，位置更准。';
+
+  @override
+  String get photoLocationRecommended => '推荐';
+
+  @override
+  String get photoLocationOffTitle => '不记录位置';
+
+  @override
+  String get photoLocationAskTitle => '第一次拍照时询问';
+
+  @override
+  String get photoLocationSettingTitle => '照片位置';
+
+  @override
+  String get photoLocationSettingDesc =>
+      '把拍照时的 GPS 位置写进实拍照片。只对 App 里拍的照片生效，从相册选的不改。';
+
+  @override
+  String get photoLocationLocating => '正在获取位置…';
+
+  @override
+  String photoLocationReady(int meters) {
+    return '已获取位置，误差约 $meters 米';
+  }
+
+  @override
+  String get photoLocationSkipped => '这张照片不带位置';
+
+  @override
+  String get photoLocationServiceOff => '定位服务没开，照片不带位置';
+
+  @override
+  String get photoLocationDenied => '没有定位权限，照片不带位置';
+
+  @override
+  String get photoLocationFailed => '没能获取位置，照片不带位置';
+
+  @override
+  String get photoLocationSkip => '跳过';
+
+  @override
+  String get photoLocationRetry => '重试';
+
+  @override
+  String get photoLocationWriteFailed => '位置没能写进照片';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -9652,4 +9716,68 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get planLinkErrUnavailable => '網頁版無法從連結匯入，請下載後用「匯入檔案」';
+
+  @override
+  String get photoLocationChoiceTitle => '要在實拍照片裡記錄位置嗎？';
+
+  @override
+  String get photoLocationChoiceHint =>
+      '之後可以在「設定 -> 相機」裡修改。只寫入你拍照時的真實位置，不會用點位座標代替。';
+
+  @override
+  String get photoLocationRecentTitle => '用最近一次定位';
+
+  @override
+  String get photoLocationRecentDesc => '馬上寫入 15 分鐘內的定位，沒有時再定位一次。';
+
+  @override
+  String get photoLocationConfirmTitle => '確認時重新定位';
+
+  @override
+  String get photoLocationConfirmDesc => '拍完後在確認頁等一次新的定位，位置更準。';
+
+  @override
+  String get photoLocationRecommended => '推薦';
+
+  @override
+  String get photoLocationOffTitle => '不記錄位置';
+
+  @override
+  String get photoLocationAskTitle => '第一次拍照時詢問';
+
+  @override
+  String get photoLocationSettingTitle => '照片位置';
+
+  @override
+  String get photoLocationSettingDesc =>
+      '把拍照時的 GPS 位置寫進實拍照片。只對 App 裡拍的照片生效，從相簿選的不改。';
+
+  @override
+  String get photoLocationLocating => '正在取得位置…';
+
+  @override
+  String photoLocationReady(int meters) {
+    return '已取得位置，誤差約 $meters 公尺';
+  }
+
+  @override
+  String get photoLocationSkipped => '這張照片不帶位置';
+
+  @override
+  String get photoLocationServiceOff => '定位服務沒開，照片不帶位置';
+
+  @override
+  String get photoLocationDenied => '沒有定位權限，照片不帶位置';
+
+  @override
+  String get photoLocationFailed => '沒能取得位置，照片不帶位置';
+
+  @override
+  String get photoLocationSkip => '跳過';
+
+  @override
+  String get photoLocationRetry => '重試';
+
+  @override
+  String get photoLocationWriteFailed => '位置沒能寫進照片';
 }

@@ -4985,4 +4985,75 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get planLinkErrUnavailable =>
       'The web version cannot import from links. Download the file and use Import file';
+
+  @override
+  String get photoLocationChoiceTitle =>
+      'Record your location in pilgrimage photos?';
+
+  @override
+  String get photoLocationChoiceHint =>
+      'You can change this later in Settings -> Camera. Only your real position is written, never the spot\'s coordinates.';
+
+  @override
+  String get photoLocationRecentTitle => 'Use my last location';
+
+  @override
+  String get photoLocationRecentDesc =>
+      'Uses a fix from the last 15 minutes right away, or gets one if there is none.';
+
+  @override
+  String get photoLocationConfirmTitle => 'Locate again when confirming';
+
+  @override
+  String get photoLocationConfirmDesc =>
+      'Waits for a fresh fix on the confirm page after the shot. More accurate.';
+
+  @override
+  String get photoLocationRecommended => 'Recommended';
+
+  @override
+  String get photoLocationOffTitle => 'Don\'t record location';
+
+  @override
+  String get photoLocationAskTitle => 'Ask on first photo';
+
+  @override
+  String get photoLocationSettingTitle => 'Photo location';
+
+  @override
+  String get photoLocationSettingDesc =>
+      'Writes your GPS position into photos taken in the app. Photos picked from the library are not changed.';
+
+  @override
+  String get photoLocationLocating => 'Getting your location…';
+
+  @override
+  String photoLocationReady(int meters) {
+    return 'Location ready, about $meters m accurate';
+  }
+
+  @override
+  String get photoLocationSkipped => 'This photo will have no location';
+
+  @override
+  String get photoLocationServiceOff =>
+      'Location services are off. No location for this photo';
+
+  @override
+  String get photoLocationDenied =>
+      'No location permission. No location for this photo';
+
+  @override
+  String get photoLocationFailed =>
+      'Could not get a location. No location for this photo';
+
+  @override
+  String get photoLocationSkip => 'Skip';
+
+  @override
+  String get photoLocationRetry => 'Retry';
+
+  @override
+  String get photoLocationWriteFailed =>
+      'The location could not be written into the photo';
 }

@@ -4876,4 +4876,68 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get planLinkErrUnavailable =>
       'Web 版ではリンクから取り込めません。ダウンロードして「ファイルを取り込む」を使ってください';
+
+  @override
+  String get photoLocationChoiceTitle => '撮影した写真に位置情報を記録しますか？';
+
+  @override
+  String get photoLocationChoiceHint =>
+      'あとで「設定 -> カメラ」で変更できます。撮影時の実際の位置だけを記録し、スポットの座標で代用しません。';
+
+  @override
+  String get photoLocationRecentTitle => '直近の位置を使う';
+
+  @override
+  String get photoLocationRecentDesc => '15 分以内の位置をすぐに使い、なければ一度測位します。';
+
+  @override
+  String get photoLocationConfirmTitle => '確認画面で測位する';
+
+  @override
+  String get photoLocationConfirmDesc => '撮影後の確認画面で新しく測位します。より正確です。';
+
+  @override
+  String get photoLocationRecommended => 'おすすめ';
+
+  @override
+  String get photoLocationOffTitle => '記録しない';
+
+  @override
+  String get photoLocationAskTitle => '最初の撮影時に確認';
+
+  @override
+  String get photoLocationSettingTitle => '写真の位置情報';
+
+  @override
+  String get photoLocationSettingDesc =>
+      'アプリで撮影した写真に GPS 位置を書き込みます。ライブラリから選んだ写真は変更しません。';
+
+  @override
+  String get photoLocationLocating => '位置を取得中…';
+
+  @override
+  String photoLocationReady(int meters) {
+    return '位置を取得しました（誤差 約 $meters m）';
+  }
+
+  @override
+  String get photoLocationSkipped => 'この写真には位置情報を付けません';
+
+  @override
+  String get photoLocationServiceOff => '位置情報サービスがオフです。位置は付きません';
+
+  @override
+  String get photoLocationDenied => '位置情報の許可がありません。位置は付きません';
+
+  @override
+  String get photoLocationFailed => '位置を取得できませんでした。位置は付きません';
+
+  @override
+  String get photoLocationSkip => 'スキップ';
+
+  @override
+  String get photoLocationRetry => '再試行';
+
+  @override
+  String get photoLocationWriteFailed => '位置情報を写真に書き込めませんでした';
 }

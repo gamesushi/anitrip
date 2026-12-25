@@ -38,8 +38,8 @@
 | P8 | 中 | 地图图层面板（开关会被记住） | DONE | `map/map_layers_panel.dart`、`map/map_style_store_*.dart` | `lib/map/` |
 | P9 | 中 | 点位聚合并显示完成进度 | DONE | `map/map_marker_clustering.dart`、`map/map_marker_scale.dart` | `lib/map/` |
 | P10 | 中 | 链接导入计划（GitHub release 直链） | DONE | `plan_transfer/plan_link*.dart` | `lib/plan_transfer/`；注意与 `plan_share_link.dart` 区分 |
-| P11 | 中 | 大计划包流式导入导出、后台执行 | TODO | `plan_transfer/plan_import_stream.dart`、`plan_transfer_background*.dart`、`plan_export_zip_source.dart` | `lib/plan_transfer/`（用户有未提交改动，先确认） |
-| P12 | 中 | 实拍照片位置选择与保存 | TODO | `camera_reference/photo_location*.dart` | `lib/camera_reference/` |
+| P11 | 中 | 大计划包流式导入导出、后台执行 | DONE | `plan_transfer/plan_import_stream.dart`、`plan_transfer_background*.dart`、`plan_export_zip_source.dart` | `lib/plan_transfer/`（用户有未提交改动，先确认） |
+| P12 | 中 | 实拍照片位置选择与保存 | DONE | `camera_reference/photo_location*.dart` | `lib/camera_reference/` |
 | P13 | 低 | 缓存清理页、应用文件回收 | TODO | `settings/reference_cache_cleanup_page.dart`、`data/app_file_reclamation*.dart`、`data/reference_cache_cleanup.dart` | `lib/settings/`、`lib/data/` |
 | P14 | 低 | 大图解码限制，防内存崩溃 | TODO | `data/bounded_image_decoder.dart`、`widgets/bounded_image.dart` | `lib/data/`、`lib/widgets/` |
 | P15 | 低 | Anitabi 地址远程配置 | TODO | `data/anitabi_endpoint_sync.dart`、`data/anitabi_remote_state.dart` | `lib/data/` |
@@ -79,6 +79,35 @@ P3、P5、P6、P7 互相依赖：P3 提供路线数据，P6 使用它，P5 打�
   OSM / OpenFreeMap 等第三方底图一律不下载。上游的 MapLibre 区域下载（`offline_map_regions` + registry）不移植。
 
 ## 4. 变更日志（新的写在最上面）
+
+- 2026-12-25：修复 l10n 键 `reference2` 未翻译（中文界面显示 "Reference"）。zh 改为「参考图」，与「巡礼图」对应；es/fr/it/ms/pt/ru/th/vi 也补了译文。用在确认页参考图标签、调色页、相机里的参考图按钮提示。
+
+- 2026-12-25：P12 模拟器实测（iPhone 17 / iOS 26.5）。模拟器没有相机，所以新增测试入口 `test_driver/photo_location_app.dart`：用一个按钮代替快门，生成一张 JPEG，之后走真实流程（首次询问、真实定位、确认页、保存）。驱动脚本 `test_driver/photo_location_smoke.dart`，5 步全部通过：
+  - 首次拍照弹出询问；选「确认时重新定位」后确认页显示「已获取位置，误差约 5 米」；
+  - 保存后从照片 EXIF 读回 34.8843, 135.8000，与 `simctl location` 设置的位置一致；第二次拍照不再询问；
+  - 「跳过」没测到：模拟器定位太快，按钮来不及出现（单元测试已覆盖）。
+  - 跑法：`xcrun simctl privacy <设备> grant location app.anitrip.anitrip`、`xcrun simctl location <设备> set 34.8843,135.8000`；用 xcodebuild 加 `FLUTTER_TARGET=test_driver/photo_location_app.dart` 编译安装；VM 地址从 `xcrun simctl spawn <设备> log show --predicate 'eventMessage CONTAINS "Dart VM service"'` 找；再 `VM_URL=... dart run test_driver/photo_location_smoke.dart`。
+  - 状态条文字加了 key `photo-location-label`，方便驱动读取。
+  - 顺带看到：中文界面下确认页参考图的标签显示英文 "Reference"，是之前就有的文案问题，未改。
+
+- 2026-12-25：P12 完成（实拍照片写入 GPS 位置）。
+  - `lib/camera_reference/photo_location.dart`：4 种策略（第一次拍照时询问 / 不记录 / 用最近一次定位 / 确认时重新定位）；最近定位要求 15 分钟内、误差 ≤ 250 米，否则重新定位；`addPhotoLocationToJpeg` 用 `image` 包只改 EXIF，不重新编码画面，保留方向等原有 EXIF。纬经度写成标准的度分秒有理数（上游 `image` 的 `setGpsLocation` 写成 double，苹果读不出，所以没用它），另写海拔、UTC 日期时间、水平误差。已用 macOS ImageIO 读回核对。
+  - 与上游的差别：上游通过原生代码（Swift/Kotlin 通道）写 EXIF；这里纯 Dart 实现，不改原生代码。上游复制一份再写，这里先写临时文件再原地替换（`photo_location_save_io.dart`），失败时原图不变。
+  - `lib/camera_reference/photo_location_widgets.dart`：首次拍照询问面板（选择会记住，关掉面板只算这张不记录）、确认页状态条（定位中可跳过、失败可重试）、策略名称。
+  - 确认页 `visit_record_confirmation_screen.dart`：定位中保存按钮不可用；保存时先写位置，再建记录、备份相册，所以相册里的照片也带位置。写入失败会在提示里说明。只对 App 内拍的照片生效，从相册选的不改。
+  - 设置：相机设置页新增「照片位置」下拉框，存进 `ExtraPrefs.photoLocationStrategy`（不改数据库）。
+  - 隐私：`docs/legal/privacy_policy.html` 中英文各加一条；`Info.plist` 和 en/zh-Hans/zh-Hant/ja 的 `InfoPlist.strings` 定位用途说明加上「写进照片」。其他 9 种语言的用途说明还是旧文案。
+  - 新增 l10n 键 `photoLocation*`（zh/zh_Hant/en/ja）。
+  - 测试 `test/photo_location_test.dart`（13 项：写入读回、南纬西经、方向和画面数据不变、非 JPEG 不动、最近定位三种情况、策略容错、确认页等待定位后写入、跳过、无权限提示、关闭时不显示、首次询问只问一次）。全量 445 通过，35 失败（改动前就有）。
+
+- 2026-12-25：P11 完成（大计划包后台导入导出）。
+  - `lib/plan_transfer/plan_transfer_background*.dart`：`runPlanTransferTask` 在 worker isolate 里跑解压/压缩；`PlanTransferCancellation` 取消时直接杀掉 isolate。网页版没有 isolate，原地执行。
+  - 导出：`plan_export_v2.dart` 先收集条目（`PlanExportZipSource`：内存字节或文件路径），再在 worker 里一次性压缩，输出缓冲按总大小预分配。下载来的图片和内置图片先落到临时文件夹（`PlanExportAssetSpool`，前缀 `anitrip_export_`），避免字节跨 isolate 复制；导出结束删除。
+  - 导入：本地文件由 worker 自己按路径读取（`readPlanImportPackageFromPath`）；链接导入下载后的字节用 `readPlanImportPackageInBackground`。导入导出页离开或返回时取消进行中的任务。
+  - 启动清扫：`app_shell.dart` 启动时删除 1 小时前遗留的 `anitrip_export_*` 临时文件夹（App 在导出中途被杀时留下）。
+  - 小包（< 4 MiB）不进 worker，原地处理：起 isolate 比直接解压还慢；同时修复了链接导入的界面测试卡死（widget 测试是假时钟，真 isolate 的回调永远等不到）。
+  - 与上游的差别：没有搬上游的分块流式 ZIP 读取，整个包仍一次读进内存（在 worker 里）。
+  - 测试 `test/plan_transfer_background_test.dart`（7 项：worker 返回值、错误传回、取消立即停止、已取消不启动、小包/大包读取、按路径读取、启动清扫只删旧文件夹）。全量 432 通过，35 失败（`anitabi_client_test`、`image_viewer_screen_test`、`widget_test` 里的 Anitabi 导入，改动前就有）。
 
 - 2026-12-25：P10 完成。
   - `lib/data/public_http.dart`：移植上游 `sendPublicGet` / `getPublic` / `isPublicWebUri` / `isLocalOrPrivateHost`（自己跟重定向，每一跳都拒绝本机、局域网、保留地址和各种数字 IP 写法）。
