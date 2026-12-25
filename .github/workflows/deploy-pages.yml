@@ -33,6 +33,7 @@ jobs:
         run: |
           cp web/_redirects build/web/
           cp web/_headers build/web/
+          cp web/plan.html build/web/
 
       - name: Verify Cloudflare secrets
         env:
