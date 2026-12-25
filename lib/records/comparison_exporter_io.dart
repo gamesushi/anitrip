@@ -31,16 +31,11 @@ class ComparisonExportImageResult {
   bool get isSuccess => path != null;
 }
 
-Future<ComparisonExportImageResult> exportComparisonImage({
+/// The reference image of a comparison: the local copy when there is one,
+/// else downloaded. Null when neither works.
+Future<Uint8List?> loadComparisonReferenceBytes({
   required String? referenceImagePath,
   required String? referenceImageUrl,
-  required String capturedPath,
-  required ComparisonExportConfig config,
-  required Map<ComparisonMetadataField, String> metadata,
-  required String? colorGradingSummary,
-  required String labelReference,
-  required String labelCaptured,
-  required String labelPilgrim,
 }) async {
   Uint8List? refBytes;
   if (referenceImagePath != null) {
@@ -68,6 +63,25 @@ Future<ComparisonExportImageResult> exportComparisonImage({
       }
     } catch (_) {}
   }
+
+  return refBytes;
+}
+
+Future<ComparisonExportImageResult> exportComparisonImage({
+  required String? referenceImagePath,
+  required String? referenceImageUrl,
+  required String capturedPath,
+  required ComparisonExportConfig config,
+  required Map<ComparisonMetadataField, String> metadata,
+  required String? colorGradingSummary,
+  required String labelReference,
+  required String labelCaptured,
+  required String labelPilgrim,
+}) async {
+  final refBytes = await loadComparisonReferenceBytes(
+    referenceImagePath: referenceImagePath,
+    referenceImageUrl: referenceImageUrl,
+  );
 
   if (refBytes == null) {
     return const ComparisonExportImageResult.failure(

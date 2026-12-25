@@ -11,8 +11,7 @@ const double kMapSpotMergeMeters = 30;
 
 /// Stable key identifying a work across plans. The same work imported into
 /// several plans collapses to one key (Bangumi id when known).
-String workKeyOf(PilgrimageWork work) =>
-    work.bangumiId?.toString() ?? work.id;
+String workKeyOf(PilgrimageWork work) => work.bangumiId?.toString() ?? work.id;
 
 /// One pilgrimage point together with the plan that owns it.
 class MapPointEntry {
@@ -170,7 +169,15 @@ Color mapColorForWorkKey(String workKey) {
 /// A fresh instance is published for every request so repeated taps on the
 /// same work still re-trigger.
 class MapFocusRequest {
-  const MapFocusRequest(this.workKey);
+  const MapFocusRequest(this.workKey) : pointId = null, position = null;
+
+  /// Centres the map on one spot (a favourite) instead of isolating a work.
+  const MapFocusRequest.spot({
+    required String this.pointId,
+    required LatLng this.position,
+  }) : workKey = '';
 
   final String workKey;
+  final String? pointId;
+  final LatLng? position;
 }

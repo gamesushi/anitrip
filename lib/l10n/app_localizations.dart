@@ -7638,6 +7638,1122 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'按直线距离 × 绕行系数 ÷ 平均速度估算，未含爬升、路况与营业时间，请自行留余量。'**
   String get tripPlannerNote;
+
+  /// No description provided for @recordCompareStacked.
+  ///
+  /// In zh, this message translates to:
+  /// **'上下对比'**
+  String get recordCompareStacked;
+
+  /// No description provided for @recordCompareSlider.
+  ///
+  /// In zh, this message translates to:
+  /// **'滑动对比'**
+  String get recordCompareSlider;
+
+  /// No description provided for @cameraGuidesTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'构图线（关/九宫格/加对角线）'**
+  String get cameraGuidesTooltip;
+
+  /// No description provided for @routeCacheTooltip.
+  ///
+  /// In zh, this message translates to:
+  /// **'缓存步行路线（离线可用）'**
+  String get routeCacheTooltip;
+
+  /// No description provided for @routeCacheConfirmTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'缓存步行路线'**
+  String get routeCacheConfirmTitle;
+
+  /// No description provided for @routeCacheConfirmBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'会把各站点的坐标发送到 {host} 来获取步行路线，只在你点“开始”时发送。路线存到本机，之后无网络也能显示。'**
+  String routeCacheConfirmBody(String host);
+
+  /// No description provided for @routeCacheConfirmAction.
+  ///
+  /// In zh, this message translates to:
+  /// **'开始'**
+  String get routeCacheConfirmAction;
+
+  /// No description provided for @routeCacheRunning.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在缓存步行路线…'**
+  String get routeCacheRunning;
+
+  /// No description provided for @routeCacheDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'已缓存 {cached}/{requested} 段步行路线'**
+  String routeCacheDone(int cached, int requested);
+
+  /// No description provided for @routeCachePartial.
+  ///
+  /// In zh, this message translates to:
+  /// **'只缓存了 {cached}/{requested} 段，可稍后重试'**
+  String routeCachePartial(int cached, int requested);
+
+  /// No description provided for @navSheetInApp.
+  ///
+  /// In zh, this message translates to:
+  /// **'App 内导航'**
+  String get navSheetInApp;
+
+  /// No description provided for @navSheetExternal.
+  ///
+  /// In zh, this message translates to:
+  /// **'用外部地图 App 导航'**
+  String get navSheetExternal;
+
+  /// No description provided for @navTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'导航到 {name}'**
+  String navTitle(String name);
+
+  /// No description provided for @navLocating.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在定位…'**
+  String get navLocating;
+
+  /// No description provided for @navRouting.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在规划路线…'**
+  String get navRouting;
+
+  /// No description provided for @navRouteFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法规划路线：{reason}'**
+  String navRouteFailed(String reason);
+
+  /// No description provided for @navRetry.
+  ///
+  /// In zh, this message translates to:
+  /// **'重试'**
+  String get navRetry;
+
+  /// No description provided for @navOfflineRoute.
+  ///
+  /// In zh, this message translates to:
+  /// **'离线路线（来自缓存）'**
+  String get navOfflineRoute;
+
+  /// No description provided for @navRemaining.
+  ///
+  /// In zh, this message translates to:
+  /// **'剩余 {distance}'**
+  String navRemaining(String distance);
+
+  /// No description provided for @navEta.
+  ///
+  /// In zh, this message translates to:
+  /// **'约 {minutes} 分钟'**
+  String navEta(String minutes);
+
+  /// No description provided for @navOffRoute.
+  ///
+  /// In zh, this message translates to:
+  /// **'偏离路线，正在重新规划…'**
+  String get navOffRoute;
+
+  /// No description provided for @navArrived.
+  ///
+  /// In zh, this message translates to:
+  /// **'已到达 {name}'**
+  String navArrived(String name);
+
+  /// No description provided for @navDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'完成'**
+  String get navDone;
+
+  /// No description provided for @navEnd.
+  ///
+  /// In zh, this message translates to:
+  /// **'结束导航'**
+  String get navEnd;
+
+  /// No description provided for @navExternal.
+  ///
+  /// In zh, this message translates to:
+  /// **'外部地图'**
+  String get navExternal;
+
+  /// No description provided for @navRecenter.
+  ///
+  /// In zh, this message translates to:
+  /// **'回到当前位置'**
+  String get navRecenter;
+
+  /// No description provided for @navDistanceM.
+  ///
+  /// In zh, this message translates to:
+  /// **'{meters} 米'**
+  String navDistanceM(String meters);
+
+  /// No description provided for @navDistanceKm.
+  ///
+  /// In zh, this message translates to:
+  /// **'{km} 公里'**
+  String navDistanceKm(String km);
+
+  /// No description provided for @navNoOfflineRoute.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有网络，也没有可用的缓存路线。'**
+  String get navNoOfflineRoute;
+
+  /// No description provided for @planOfflinePrep.
+  ///
+  /// In zh, this message translates to:
+  /// **'离线准备'**
+  String get planOfflinePrep;
+
+  /// No description provided for @offlinePrepTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'离线准备'**
+  String get offlinePrepTitle;
+
+  /// No description provided for @offlinePrepIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'按组下载参考大图和步行路线，出发后没网也能用。步行路线会把站点坐标发送到 {host}。'**
+  String offlinePrepIntro(String host);
+
+  /// No description provided for @offlinePrepNoGroups.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有分组。先把点位分组，再来准备离线。'**
+  String get offlinePrepNoGroups;
+
+  /// No description provided for @offlinePrepRefsReady.
+  ///
+  /// In zh, this message translates to:
+  /// **'参考图：已齐'**
+  String get offlinePrepRefsReady;
+
+  /// No description provided for @offlinePrepRefsMissing.
+  ///
+  /// In zh, this message translates to:
+  /// **'参考图：缺 {count} 张'**
+  String offlinePrepRefsMissing(int count);
+
+  /// No description provided for @offlinePrepRoutesUnsupported.
+  ///
+  /// In zh, this message translates to:
+  /// **'步行路线：此设备不支持保存'**
+  String get offlinePrepRoutesUnsupported;
+
+  /// No description provided for @offlinePrepRoutesNone.
+  ///
+  /// In zh, this message translates to:
+  /// **'步行路线：组内不足两个点'**
+  String get offlinePrepRoutesNone;
+
+  /// No description provided for @offlinePrepRoutesReady.
+  ///
+  /// In zh, this message translates to:
+  /// **'步行路线：已齐'**
+  String get offlinePrepRoutesReady;
+
+  /// No description provided for @offlinePrepRoutesMissing.
+  ///
+  /// In zh, this message translates to:
+  /// **'步行路线：缺 {missing}/{total} 段'**
+  String offlinePrepRoutesMissing(int missing, int total);
+
+  /// No description provided for @offlinePrepMapNotAllowed.
+  ///
+  /// In zh, this message translates to:
+  /// **'地图：当前底图不允许离线保存（可在设置里改用自有 XYZ 源并开启缓存）'**
+  String get offlinePrepMapNotAllowed;
+
+  /// No description provided for @offlinePrepMapTooLarge.
+  ///
+  /// In zh, this message translates to:
+  /// **'地图：范围太大，不下载'**
+  String get offlinePrepMapTooLarge;
+
+  /// No description provided for @offlinePrepMapTiles.
+  ///
+  /// In zh, this message translates to:
+  /// **'地图：约 {tiles} 张瓦片（{size}）'**
+  String offlinePrepMapTiles(int tiles, String size);
+
+  /// No description provided for @offlinePrepRun.
+  ///
+  /// In zh, this message translates to:
+  /// **'准备'**
+  String get offlinePrepRun;
+
+  /// No description provided for @offlinePrepStepRefs.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在下载参考图 {done}/{total}'**
+  String offlinePrepStepRefs(int done, int total);
+
+  /// No description provided for @offlinePrepStepRoutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在缓存步行路线…'**
+  String get offlinePrepStepRoutes;
+
+  /// No description provided for @offlinePrepStepMap.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在下载地图 {done}/{total}'**
+  String offlinePrepStepMap(int done, int total);
+
+  /// No description provided for @offlinePrepDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'这一组已可离线使用'**
+  String get offlinePrepDone;
+
+  /// No description provided for @offlinePrepPartial.
+  ///
+  /// In zh, this message translates to:
+  /// **'部分内容没下载成功，可再点一次「准备」'**
+  String get offlinePrepPartial;
+
+  /// No description provided for @mapLayersTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'图层'**
+  String get mapLayersTitle;
+
+  /// No description provided for @mapLayerThumbnails.
+  ///
+  /// In zh, this message translates to:
+  /// **'显示参考图缩略图'**
+  String get mapLayerThumbnails;
+
+  /// No description provided for @mapLayerRoutes.
+  ///
+  /// In zh, this message translates to:
+  /// **'显示行程路线'**
+  String get mapLayerRoutes;
+
+  /// No description provided for @mapLayerRoutesHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'只选中一个计划时显示'**
+  String get mapLayerRoutesHint;
+
+  /// No description provided for @mapLayerHideCompleted.
+  ///
+  /// In zh, this message translates to:
+  /// **'隐藏已完成的点位'**
+  String get mapLayerHideCompleted;
+
+  /// No description provided for @mapLayerGpsTrack.
+  ///
+  /// In zh, this message translates to:
+  /// **'显示 GPS 轨迹'**
+  String get mapLayerGpsTrack;
+
+  /// No description provided for @mapClusterSemantics.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个点位，其中 {done} 个已完成，点击放大'**
+  String mapClusterSemantics(int count, int done);
+
+  /// No description provided for @profileCitiesLit.
+  ///
+  /// In zh, this message translates to:
+  /// **'已点亮 {lit}/{total} 座城市'**
+  String profileCitiesLit(int lit, int total);
+
+  /// No description provided for @profileCityPoints.
+  ///
+  /// In zh, this message translates to:
+  /// **'{visited}/{total} 个点位'**
+  String profileCityPoints(int visited, int total);
+
+  /// No description provided for @backfillTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'从相册补打卡'**
+  String get backfillTitle;
+
+  /// No description provided for @backfillIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择以前在巡礼点拍的照片。照片里有位置信息时，会自动匹配 150 米内最近的点位；也可以点照片自己选点位。'**
+  String get backfillIntro;
+
+  /// No description provided for @backfillAddPhotos.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择照片'**
+  String get backfillAddPhotos;
+
+  /// No description provided for @backfillMarkComplete.
+  ///
+  /// In zh, this message translates to:
+  /// **'同时把点位标为已完成'**
+  String get backfillMarkComplete;
+
+  /// No description provided for @backfillChoosePoint.
+  ///
+  /// In zh, this message translates to:
+  /// **'选择点位'**
+  String get backfillChoosePoint;
+
+  /// No description provided for @backfillMatched.
+  ///
+  /// In zh, this message translates to:
+  /// **'按照片位置匹配，相距 {meters} 米'**
+  String backfillMatched(int meters);
+
+  /// No description provided for @backfillChosen.
+  ///
+  /// In zh, this message translates to:
+  /// **'手动选择的点位'**
+  String get backfillChosen;
+
+  /// No description provided for @backfillNoLocation.
+  ///
+  /// In zh, this message translates to:
+  /// **'照片没有位置信息，点这里选点位'**
+  String get backfillNoLocation;
+
+  /// No description provided for @backfillNoNearby.
+  ///
+  /// In zh, this message translates to:
+  /// **'附近 150 米内没有点位，点这里选点位'**
+  String get backfillNoNearby;
+
+  /// No description provided for @backfillSave.
+  ///
+  /// In zh, this message translates to:
+  /// **'补打卡 {count} 张'**
+  String backfillSave(int count);
+
+  /// No description provided for @backfillSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已补打卡 {saved}/{total} 张'**
+  String backfillSaved(int saved, int total);
+
+  /// No description provided for @favoriteAdd.
+  ///
+  /// In zh, this message translates to:
+  /// **'收藏'**
+  String get favoriteAdd;
+
+  /// No description provided for @favoriteRemove.
+  ///
+  /// In zh, this message translates to:
+  /// **'取消收藏'**
+  String get favoriteRemove;
+
+  /// No description provided for @favoriteAdded.
+  ///
+  /// In zh, this message translates to:
+  /// **'已收藏'**
+  String get favoriteAdded;
+
+  /// No description provided for @favoriteRemoved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已取消收藏'**
+  String get favoriteRemoved;
+
+  /// No description provided for @favoritesTabWorks.
+  ///
+  /// In zh, this message translates to:
+  /// **'作品 {count}'**
+  String favoritesTabWorks(int count);
+
+  /// No description provided for @favoritesTabPoints.
+  ///
+  /// In zh, this message translates to:
+  /// **'地点 {count}'**
+  String favoritesTabPoints(int count);
+
+  /// No description provided for @favoritesEmptyWorks.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有收藏作品。在探索页点作品封面上的 ♡ 收藏。'**
+  String get favoritesEmptyWorks;
+
+  /// No description provided for @favoritesEmptyPoints.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有收藏地点。在地图或点位详情里点 ♡ 收藏。'**
+  String get favoritesEmptyPoints;
+
+  /// No description provided for @favoritesSummary.
+  ///
+  /// In zh, this message translates to:
+  /// **'{works} 部作品 · {points} 个地点'**
+  String favoritesSummary(int works, int points);
+
+  /// No description provided for @exploreFeaturedLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'精选'**
+  String get exploreFeaturedLabel;
+
+  /// No description provided for @exploreFeaturedPoints.
+  ///
+  /// In zh, this message translates to:
+  /// **'{count} 个地点'**
+  String exploreFeaturedPoints(int count);
+
+  /// No description provided for @exploreTagline.
+  ///
+  /// In zh, this message translates to:
+  /// **'发现动画里的真实场景'**
+  String get exploreTagline;
+
+  /// No description provided for @exploreFavorites.
+  ///
+  /// In zh, this message translates to:
+  /// **'我的收藏'**
+  String get exploreFavorites;
+
+  /// No description provided for @profileSignInPrompt.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录后可同步收藏、投稿新地点'**
+  String get profileSignInPrompt;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号'**
+  String get accountTitle;
+
+  /// No description provided for @accountNotConfigured.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号服务还没有配置，暂时只能在本机使用。投稿会先保存在手机上，配置好后登录即可发送。'**
+  String get accountNotConfigured;
+
+  /// No description provided for @accountSignInIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'用邮箱登录，不需要密码。我们会把 6 位验证码发到你的邮箱。登录后可以同步收藏、投稿新的巡礼地点。'**
+  String get accountSignInIntro;
+
+  /// No description provided for @accountEmail.
+  ///
+  /// In zh, this message translates to:
+  /// **'邮箱'**
+  String get accountEmail;
+
+  /// No description provided for @accountCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码'**
+  String get accountCode;
+
+  /// No description provided for @accountSendCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'发送验证码'**
+  String get accountSendCode;
+
+  /// No description provided for @accountResend.
+  ///
+  /// In zh, this message translates to:
+  /// **'重新发送'**
+  String get accountResend;
+
+  /// No description provided for @accountSignIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录'**
+  String get accountSignIn;
+
+  /// No description provided for @accountInvalidEmail.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入正确的邮箱'**
+  String get accountInvalidEmail;
+
+  /// No description provided for @accountCodeSent.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码已发到 {email}'**
+  String accountCodeSent(String email);
+
+  /// No description provided for @accountSignedIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'已登录，收藏已同步'**
+  String get accountSignedIn;
+
+  /// No description provided for @accountOffline.
+  ///
+  /// In zh, this message translates to:
+  /// **'连不上服务器，请检查网络后再试'**
+  String get accountOffline;
+
+  /// No description provided for @accountError.
+  ///
+  /// In zh, this message translates to:
+  /// **'出错了：{message}'**
+  String accountError(String message);
+
+  /// No description provided for @accountNickname.
+  ///
+  /// In zh, this message translates to:
+  /// **'昵称'**
+  String get accountNickname;
+
+  /// No description provided for @accountNicknameHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'投稿时显示的名字'**
+  String get accountNicknameHint;
+
+  /// No description provided for @accountNoNickname.
+  ///
+  /// In zh, this message translates to:
+  /// **'未设置昵称'**
+  String get accountNoNickname;
+
+  /// No description provided for @accountSave.
+  ///
+  /// In zh, this message translates to:
+  /// **'保存'**
+  String get accountSave;
+
+  /// No description provided for @accountSyncFavorites.
+  ///
+  /// In zh, this message translates to:
+  /// **'同步收藏'**
+  String get accountSyncFavorites;
+
+  /// No description provided for @accountSyncHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'合并本机和账号里的收藏'**
+  String get accountSyncHint;
+
+  /// No description provided for @accountLastSynced.
+  ///
+  /// In zh, this message translates to:
+  /// **'上次同步 {time}'**
+  String accountLastSynced(String time);
+
+  /// No description provided for @accountSynced.
+  ///
+  /// In zh, this message translates to:
+  /// **'收藏已同步'**
+  String get accountSynced;
+
+  /// No description provided for @accountSignOut.
+  ///
+  /// In zh, this message translates to:
+  /// **'退出登录'**
+  String get accountSignOut;
+
+  /// No description provided for @accountDeleteTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'注销账号'**
+  String get accountDeleteTitle;
+
+  /// No description provided for @accountDeleteBody.
+  ///
+  /// In zh, this message translates to:
+  /// **'会删除服务器上的账号、同步的收藏和未审核的投稿。已采纳的投稿会匿名保留。本机的计划、收藏和打卡不受影响。此操作不能撤销。'**
+  String get accountDeleteBody;
+
+  /// No description provided for @accountDeleteConfirm.
+  ///
+  /// In zh, this message translates to:
+  /// **'注销'**
+  String get accountDeleteConfirm;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In zh, this message translates to:
+  /// **'账号已注销'**
+  String get accountDeleted;
+
+  /// No description provided for @submissionsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'我的投稿'**
+  String get submissionsTitle;
+
+  /// No description provided for @submissionsSubtitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'补充地图上还没有的巡礼地点'**
+  String get submissionsSubtitle;
+
+  /// No description provided for @submissionsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有投稿。发现地图上没有的巡礼地点？点右下角投稿。'**
+  String get submissionsEmpty;
+
+  /// No description provided for @submissionsNeedSignIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'有 {count} 条投稿在等待发送，登录后会自动发送'**
+  String submissionsNeedSignIn(int count);
+
+  /// No description provided for @submissionQueued.
+  ///
+  /// In zh, this message translates to:
+  /// **'待发送'**
+  String get submissionQueued;
+
+  /// No description provided for @submissionSent.
+  ///
+  /// In zh, this message translates to:
+  /// **'审核中'**
+  String get submissionSent;
+
+  /// No description provided for @submissionApproved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已采纳'**
+  String get submissionApproved;
+
+  /// No description provided for @submissionRejected.
+  ///
+  /// In zh, this message translates to:
+  /// **'未采纳'**
+  String get submissionRejected;
+
+  /// No description provided for @submitTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'投稿新地点'**
+  String get submitTitle;
+
+  /// No description provided for @submitIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'告诉我们一个还没收录的巡礼地点。审核通过后会加入公共地图。'**
+  String get submitIntro;
+
+  /// No description provided for @submitName.
+  ///
+  /// In zh, this message translates to:
+  /// **'地点名称'**
+  String get submitName;
+
+  /// No description provided for @submitWork.
+  ///
+  /// In zh, this message translates to:
+  /// **'作品名'**
+  String get submitWork;
+
+  /// No description provided for @submitLocation.
+  ///
+  /// In zh, this message translates to:
+  /// **'位置'**
+  String get submitLocation;
+
+  /// No description provided for @submitDragHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'拖动地图，让红色图钉对准地点。'**
+  String get submitDragHint;
+
+  /// No description provided for @submitEpisode.
+  ///
+  /// In zh, this message translates to:
+  /// **'出现的集数或时间（选填）'**
+  String get submitEpisode;
+
+  /// No description provided for @submitNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'补充说明（选填）'**
+  String get submitNote;
+
+  /// No description provided for @submitAddPhoto.
+  ///
+  /// In zh, this message translates to:
+  /// **'添加现场照片（选填）'**
+  String get submitAddPhoto;
+
+  /// No description provided for @submitChangePhoto.
+  ///
+  /// In zh, this message translates to:
+  /// **'更换照片'**
+  String get submitChangePhoto;
+
+  /// No description provided for @submitLicense.
+  ///
+  /// In zh, this message translates to:
+  /// **'提交即表示你同意地点信息以 CC BY-NC-SA 4.0 公开，照片仅用于审核。'**
+  String get submitLicense;
+
+  /// No description provided for @submitSend.
+  ///
+  /// In zh, this message translates to:
+  /// **'提交'**
+  String get submitSend;
+
+  /// No description provided for @submitRequired.
+  ///
+  /// In zh, this message translates to:
+  /// **'必填'**
+  String get submitRequired;
+
+  /// No description provided for @submitSent.
+  ///
+  /// In zh, this message translates to:
+  /// **'已提交，等待审核'**
+  String get submitSent;
+
+  /// No description provided for @submitQueued.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存，登录后会自动发送'**
+  String get submitQueued;
+
+  /// No description provided for @routingServiceTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'步行路线服务'**
+  String get routingServiceTitle;
+
+  /// No description provided for @routingServiceHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'留空使用默认的公共 Valhalla 服务。也可以填你自建的服务地址。'**
+  String get routingServiceHint;
+
+  /// No description provided for @routingServiceInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入以 http:// 或 https:// 开头的完整地址'**
+  String get routingServiceInvalid;
+
+  /// No description provided for @routingServiceSaved.
+  ///
+  /// In zh, this message translates to:
+  /// **'已保存路线服务地址'**
+  String get routingServiceSaved;
+
+  /// No description provided for @routingServiceReset.
+  ///
+  /// In zh, this message translates to:
+  /// **'恢复默认'**
+  String get routingServiceReset;
+
+  /// No description provided for @navNextStop.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一站：{name}'**
+  String navNextStop(String name);
+
+  /// No description provided for @navStopProgress.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {current}/{total} 站'**
+  String navStopProgress(int current, int total);
+
+  /// No description provided for @navSheetGroup.
+  ///
+  /// In zh, this message translates to:
+  /// **'按顺序导航本组（{count} 站）'**
+  String navSheetGroup(int count);
+
+  /// No description provided for @comparisonBorderColorWork.
+  ///
+  /// In zh, this message translates to:
+  /// **'作品色'**
+  String get comparisonBorderColorWork;
+
+  /// No description provided for @footprintMapTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'足迹地图'**
+  String get footprintMapTitle;
+
+  /// No description provided for @footprintMapEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有打卡记录。打卡后可以在这里按日期回顾走过的地方。'**
+  String get footprintMapEmpty;
+
+  /// No description provided for @footprintMapAll.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部 · {count} 次打卡'**
+  String footprintMapAll(int count);
+
+  /// No description provided for @footprintMapDay.
+  ///
+  /// In zh, this message translates to:
+  /// **'这一天 {count} 次打卡，按时间顺序编号'**
+  String footprintMapDay(int count);
+
+  /// No description provided for @footprintMapAllDays.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部'**
+  String get footprintMapAllDays;
+
+  /// No description provided for @favoriteImportTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'导入收藏'**
+  String get favoriteImportTitle;
+
+  /// No description provided for @favoriteImportIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'从 Bangumi 或 AniList 读取你公开的动画列表，加入收藏作品。只发送用户名，不需要登录。'**
+  String get favoriteImportIntro;
+
+  /// No description provided for @favoriteImportUser.
+  ///
+  /// In zh, this message translates to:
+  /// **'用户名或 ID'**
+  String get favoriteImportUser;
+
+  /// No description provided for @favoriteImportWish.
+  ///
+  /// In zh, this message translates to:
+  /// **'想看'**
+  String get favoriteImportWish;
+
+  /// No description provided for @favoriteImportWatching.
+  ///
+  /// In zh, this message translates to:
+  /// **'在看'**
+  String get favoriteImportWatching;
+
+  /// No description provided for @favoriteImportDoneList.
+  ///
+  /// In zh, this message translates to:
+  /// **'看过'**
+  String get favoriteImportDoneList;
+
+  /// No description provided for @favoriteImportRun.
+  ///
+  /// In zh, this message translates to:
+  /// **'导入'**
+  String get favoriteImportRun;
+
+  /// No description provided for @favoriteImportDone.
+  ///
+  /// In zh, this message translates to:
+  /// **'新增 {added} 部作品（共读取 {total} 部）'**
+  String favoriteImportDone(int added, int total);
+
+  /// No description provided for @favoriteImportNotFound.
+  ///
+  /// In zh, this message translates to:
+  /// **'找不到这个用户，或列表没有公开'**
+  String get favoriteImportNotFound;
+
+  /// No description provided for @favoriteImportFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'读取失败，请稍后再试'**
+  String get favoriteImportFailed;
+
+  /// No description provided for @favoriteImportAnilistNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'AniList 的作品没有 Bangumi 编号，只能在收藏里查看，暂时不能直接在地图上定位。'**
+  String get favoriteImportAnilistNote;
+
+  /// No description provided for @mapLayerCommunity.
+  ///
+  /// In zh, this message translates to:
+  /// **'社区投稿地点'**
+  String get mapLayerCommunity;
+
+  /// No description provided for @mapLayerCommunityHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'其他人投稿并通过审核的地点'**
+  String get mapLayerCommunityHint;
+
+  /// No description provided for @planLinkTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'从链接导入'**
+  String get planLinkTitle;
+
+  /// No description provided for @planLinkTileDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'粘贴计划文件或 GitHub 发布页的链接'**
+  String get planLinkTileDesc;
+
+  /// No description provided for @planLinkIntro.
+  ///
+  /// In zh, this message translates to:
+  /// **'粘贴一个 .sjhplan 计划文件的下载链接，或 GitHub 仓库、发布页的链接。下载后会先预览，确认后再导入。'**
+  String get planLinkIntro;
+
+  /// No description provided for @planLinkLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'链接'**
+  String get planLinkLabel;
+
+  /// No description provided for @planLinkPaste.
+  ///
+  /// In zh, this message translates to:
+  /// **'粘贴'**
+  String get planLinkPaste;
+
+  /// No description provided for @planLinkGo.
+  ///
+  /// In zh, this message translates to:
+  /// **'下一步'**
+  String get planLinkGo;
+
+  /// No description provided for @planLinkChecking.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在读取链接…'**
+  String get planLinkChecking;
+
+  /// No description provided for @planLinkReading.
+  ///
+  /// In zh, this message translates to:
+  /// **'正在读取计划…'**
+  String get planLinkReading;
+
+  /// No description provided for @planLinkDownloading.
+  ///
+  /// In zh, this message translates to:
+  /// **'已下载 {received}'**
+  String planLinkDownloading(String received);
+
+  /// No description provided for @planLinkDownloadingOf.
+  ///
+  /// In zh, this message translates to:
+  /// **'已下载 {received} / {total}'**
+  String planLinkDownloadingOf(String received, String total);
+
+  /// No description provided for @planLinkChooseAsset.
+  ///
+  /// In zh, this message translates to:
+  /// **'「{release}」有多个文件，选一个导入'**
+  String planLinkChooseAsset(String release);
+
+  /// No description provided for @planLinkChooseInner.
+  ///
+  /// In zh, this message translates to:
+  /// **'压缩包里有多个计划，选一个导入'**
+  String get planLinkChooseInner;
+
+  /// No description provided for @planLinkSupported.
+  ///
+  /// In zh, this message translates to:
+  /// **'支持：任意 https 下载链接；github.com/用户/仓库（最新发布）；发布页 /releases/tag/…；文件页 /blob/…。不支持本机或局域网地址。'**
+  String get planLinkSupported;
+
+  /// No description provided for @planLinkErrEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入链接'**
+  String get planLinkErrEmpty;
+
+  /// No description provided for @planLinkErrInvalid.
+  ///
+  /// In zh, this message translates to:
+  /// **'无法识别这个链接'**
+  String get planLinkErrInvalid;
+
+  /// No description provided for @planLinkErrNotHttps.
+  ///
+  /// In zh, this message translates to:
+  /// **'只支持 https:// 开头的链接'**
+  String get planLinkErrNotHttps;
+
+  /// No description provided for @planLinkErrNotPublic.
+  ///
+  /// In zh, this message translates to:
+  /// **'不支持本机或局域网地址'**
+  String get planLinkErrNotPublic;
+
+  /// No description provided for @planLinkErrNotFound.
+  ///
+  /// In zh, this message translates to:
+  /// **'链接指向的文件不存在（HTTP 404）'**
+  String get planLinkErrNotFound;
+
+  /// No description provided for @planLinkErrRefused.
+  ///
+  /// In zh, this message translates to:
+  /// **'服务器拒绝了下载（HTTP {code}），请稍后再试'**
+  String planLinkErrRefused(String code);
+
+  /// No description provided for @planLinkErrHttp.
+  ///
+  /// In zh, this message translates to:
+  /// **'下载失败（HTTP {code}）'**
+  String planLinkErrHttp(String code);
+
+  /// No description provided for @planLinkErrReleaseNotFound.
+  ///
+  /// In zh, this message translates to:
+  /// **'没有找到这个发布。仓库可能是私有的、还没有发布，或只有预发布（请粘贴具体发布页的链接）'**
+  String get planLinkErrReleaseNotFound;
+
+  /// No description provided for @planLinkErrRateLimited.
+  ///
+  /// In zh, this message translates to:
+  /// **'GitHub 请求太频繁，请稍后再试'**
+  String get planLinkErrRateLimited;
+
+  /// No description provided for @planLinkErrReleaseUnreadable.
+  ///
+  /// In zh, this message translates to:
+  /// **'GitHub 返回的发布信息无法读取'**
+  String get planLinkErrReleaseUnreadable;
+
+  /// No description provided for @planLinkErrNoPlanFiles.
+  ///
+  /// In zh, this message translates to:
+  /// **'这个发布里没有 .sjhplan 或 .zip 文件'**
+  String get planLinkErrNoPlanFiles;
+
+  /// No description provided for @planLinkErrTooLarge.
+  ///
+  /// In zh, this message translates to:
+  /// **'文件太大，超过 {max}'**
+  String planLinkErrTooLarge(String max);
+
+  /// No description provided for @planLinkErrNetwork.
+  ///
+  /// In zh, this message translates to:
+  /// **'下载失败，请检查网络后重试'**
+  String get planLinkErrNetwork;
+
+  /// No description provided for @planLinkErrNotAPlan.
+  ///
+  /// In zh, this message translates to:
+  /// **'下载的文件不是 anitrip 计划'**
+  String get planLinkErrNotAPlan;
+
+  /// No description provided for @planLinkErrUnavailable.
+  ///
+  /// In zh, this message translates to:
+  /// **'网页版不能从链接导入，请下载后用「导入文件」'**
+  String get planLinkErrUnavailable;
 }
 
 class _AppLocalizationsDelegate

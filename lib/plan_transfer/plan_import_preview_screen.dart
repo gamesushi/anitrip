@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../map/route_leg_cache.dart';
 import '../app_theme.dart';
 import '../data/pilgrimage_repository.dart';
 import 'plan_import_asset_restore.dart';
@@ -139,6 +140,15 @@ class _PlanImportPreviewScreenState extends State<PlanImportPreviewScreen> {
         plan: restored.plan,
         visitRecords: restored.visitRecords,
       );
+      // Walking legs the package brought, for navigating offline.
+      final legs = _package.routeLegs;
+      if (legs.isNotEmpty && RouteLegCache.instance.isSupported) {
+        try {
+          await RouteLegCache.instance.putAll(legs);
+        } catch (_) {
+          // The plan is imported; routes can be fetched again later.
+        }
+      }
       if (!mounted) {
         return;
       }

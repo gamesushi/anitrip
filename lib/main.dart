@@ -1,4 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+
+import 'camera_reference/composition_guides.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -17,6 +21,7 @@ import 'plan/pilgrimage_models.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  unawaited(restoreCompositionGuide());
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   final repository = await _createDefaultRepository();
   final settings = await repository.loadAppSettings();

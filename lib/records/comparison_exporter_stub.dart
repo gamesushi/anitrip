@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'comparison_export_config.dart';
 
 enum ComparisonExportFailureReason {
@@ -20,6 +22,11 @@ class ComparisonExportImageResult {
 
   bool get isSuccess => path != null;
 }
+
+Future<Uint8List?> loadComparisonReferenceBytes({
+  required String? referenceImagePath,
+  required String? referenceImageUrl,
+}) async => null;
 
 Future<ComparisonExportImageResult> exportComparisonImage({
   required String? referenceImagePath,

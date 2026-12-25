@@ -26,6 +26,7 @@ import 'camera_storage_stub.dart'
     as camera_storage;
 import 'auto_comparison_gallery_backup.dart';
 import 'camera_zoom_capabilities.dart';
+import 'composition_guides.dart';
 import 'gallery_capture_time_stub.dart'
     if (dart.library.io) 'gallery_capture_time_io.dart';
 import 'reference_image_bytes_stub.dart'
@@ -1035,7 +1036,13 @@ class _NativeCameraStage extends StatelessWidget {
                           height: frameHeight,
                           child: _AspectStageFrame(
                             aspectRatio: captureAspectRatio,
-                            child: _NativeCameraPreview(controller: controller),
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                _NativeCameraPreview(controller: controller),
+                                const CompositionGuideOverlay(),
+                              ],
+                            ),
                           ),
                         ),
                       ],
@@ -1057,6 +1064,7 @@ class _NativeCameraStage extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 _NativeCameraPreview(controller: controller),
+                const CompositionGuideOverlay(),
                 if (reference.hasImage)
                   IgnorePointer(
                     child: Opacity(
@@ -1279,7 +1287,16 @@ class _NativeCameraTopBar extends StatelessWidget {
             icon: Icons.image_outlined,
             onPressed: onPickReference,
           ),
-          SizedBox(width: 8),
+          const SizedBox(width: 8),
+          ValueListenableBuilder<CompositionGuideMode>(
+            valueListenable: compositionGuideMode,
+            builder: (context, mode, _) => _CameraCircleButton(
+              tooltip: l10n.cameraGuidesTooltip,
+              icon: _guideIcon(mode),
+              onPressed: () => compositionGuideMode.value = mode.next,
+            ),
+          ),
+          const SizedBox(width: 8),
           _NativeFlashButton(controller: controller, showTooltip: true),
           SizedBox(width: 8),
           _CameraCircleButton(
@@ -1473,6 +1490,12 @@ class _NativeLandscapeCameraLayout extends StatelessWidget {
   }
 }
 
+IconData _guideIcon(CompositionGuideMode mode) => switch (mode) {
+  CompositionGuideMode.off => Icons.grid_off,
+  CompositionGuideMode.grid => Icons.grid_on,
+  CompositionGuideMode.gridAndDiagonals => Icons.grid_4x4,
+};
+
 class _NativeLandscapeLeftRail extends StatelessWidget {
   const _NativeLandscapeLeftRail({
     required this.metrics,
@@ -1514,6 +1537,17 @@ class _NativeLandscapeLeftRail extends StatelessWidget {
                 tooltip: l10n.reference2,
                 icon: Icons.image_outlined,
                 onPressed: onPickReference,
+              ),
+              SizedBox(height: metrics.leftGap),
+              ValueListenableBuilder<CompositionGuideMode>(
+                valueListenable: compositionGuideMode,
+                builder: (context, guide, _) => _CameraCircleButton(
+                  size: metrics.controlButtonSize,
+                  iconSize: metrics.controlIconSize,
+                  tooltip: l10n.cameraGuidesTooltip,
+                  icon: _guideIcon(guide),
+                  onPressed: () => compositionGuideMode.value = guide.next,
+                ),
               ),
               SizedBox(height: metrics.leftGap + 2),
               _ModeColumnSelector(

@@ -21,6 +21,7 @@ import 'plan_completion_screen.dart';
 import 'trip_planner_screen.dart';
 import 'pilgrimage_models.dart';
 import 'pilgrimage_plan_controller.dart';
+import 'offline_prep_sheet.dart';
 import 'reference_full_cache_runner.dart';
 
 class PlanScreen extends StatefulWidget {
@@ -285,6 +286,13 @@ class _PlanScreenState extends State<PlanScreen> {
                   _openCompletion();
                 case _PlanMenuAction.tripPlanner:
                   _openTripPlanner();
+                case _PlanMenuAction.offlinePrep:
+                  OfflinePrepSheet.show(
+                    context,
+                    controller: controller,
+                    settings: settings,
+                    repository: widget.repository,
+                  );
               }
             },
             itemBuilder: (context) => [
@@ -321,6 +329,13 @@ class _PlanScreenState extends State<PlanScreen> {
                 child: ListTile(
                   leading: Icon(Icons.alt_route_outlined),
                   title: Text(AppLocalizations.of(context)!.tripPlannerTitle),
+                ),
+              ),
+              PopupMenuItem(
+                value: _PlanMenuAction.offlinePrep,
+                child: ListTile(
+                  leading: const Icon(Icons.offline_pin_outlined),
+                  title: Text(AppLocalizations.of(context)!.planOfflinePrep),
                 ),
               ),
             ],
@@ -472,6 +487,10 @@ class _PlanScreenState extends State<PlanScreen> {
       navigationApp: settings.navigationApp,
       repository: controller.repository,
       planId: controller.plan.id,
+      settings: settings,
+      plan: controller.plan.copyWith(
+        completedPointIds: controller.completedPointIds,
+      ),
     );
   }
 
@@ -613,6 +632,7 @@ enum _PlanMenuAction {
   memo,
   completion,
   tripPlanner,
+  offlinePrep,
 }
 
 class _ReferenceCacheIconButton extends StatelessWidget {

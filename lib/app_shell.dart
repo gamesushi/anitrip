@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'app_theme.dart';
+import 'favorites/favorites_store.dart';
 import 'data/anitabi_image_source_scope.dart';
 import 'data/pilgrimage_repository.dart';
 import 'explore/explore_screen.dart';
@@ -165,6 +166,22 @@ class _AppShellState extends State<AppShell> {
       // A fresh instance each time so re-tapping the same work re-triggers.
       _mapFocusRequest.value = MapFocusRequest(workKey);
     }
+    _openMap();
+  }
+
+  void _openFavoriteWork(FavoriteWork work) {
+    final key =
+        work.bangumiId?.toString() ??
+        (work.key.startsWith('work:') ? work.key.substring(5) : work.key);
+    _mapFocusRequest.value = MapFocusRequest(key);
+    _openMap();
+  }
+
+  void _openFavoritePoint(FavoritePoint point) {
+    _mapFocusRequest.value = MapFocusRequest.spot(
+      pointId: point.pointId,
+      position: point.position,
+    );
     _openMap();
   }
 
@@ -382,6 +399,8 @@ class _AppShellState extends State<AppShell> {
                         settings: _settings,
                         repository: widget.repository,
                         onSettingsChanged: _saveSettings,
+                        onOpenFavoriteWork: _openFavoriteWork,
+                        onOpenFavoritePoint: _openFavoritePoint,
                       ),
                     ],
                   ),

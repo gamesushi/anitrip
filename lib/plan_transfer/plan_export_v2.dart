@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../map/route_leg_cache.dart';
 import 'package:archive/archive.dart';
 
 import '../app_version.dart';
@@ -65,6 +66,9 @@ enum PlanExportWarningType {
   final String key;
 }
 
+/// Walking legs inside a package, in [encodeRouteLegs] format.
+const planPackageRouteLegsFile = 'route_legs.json';
+
 Future<PlanExportV2Result> buildPlanExportV2Package({
   required PilgrimagePlan plan,
   required List<PilgrimageVisitRecord> visitRecords,
@@ -72,6 +76,7 @@ Future<PlanExportV2Result> buildPlanExportV2Package({
   BuildContext? context,
   DateTime? exportedAt,
   ExportNetworkBytesReader? networkBytesReader,
+  List<CachedRouteLeg> routeLegs = const [],
 }) async {
   final exportTime = exportedAt ?? DateTime.now();
   final l10n = context == null
@@ -297,9 +302,15 @@ Future<PlanExportV2Result> buildPlanExportV2Package({
         warnings: warnings,
         warningCounts: warningCounts,
         assetCounts: assetCounts,
+        routeLegCount: routeLegs.length,
       ),
     ),
   );
+  if (routeLegs.isNotEmpty) {
+    // Walking paths between the plan's stops, so the importer can navigate
+    // offline without fetching them again.
+    addString(planPackageRouteLegsFile, encodeRouteLegs(routeLegs));
+  }
   addString(
     'plan.json',
     _prettyJson(
@@ -327,6 +338,25 @@ Future<PlanExportV2Result> buildPlanExportV2Package({
   );
 }
 
+/// 公开的、不含资源字节的 plan 投影，输出与 .sjhplan 里 `plan.json` 相同的结构。
+///
+/// 分享链接功能只需要计划结构（点位 / 分组 / 打卡进度），不需要任何打包进
+/// 来的图片字节，因此这里传入空的 asset 引用映射。返回结果等同于常规导出包
+/// 里的 `plan` 字段（去掉 `assets/*` 引用）。
+Map<String, Object?> buildPlanV2Json({
+  required PilgrimagePlan plan,
+  required List<PilgrimageVisitRecord> records,
+  required PlanExportV2Options options,
+}) {
+  return _planJson(
+    plan: plan,
+    records: records,
+    options: options,
+    pointAssetRefsById: const {},
+    recordAssetRefsById: const {},
+  );
+}
+
 String suggestPlanExportV2FileName({
   required PilgrimagePlan plan,
   required DateTime exportedAt,
@@ -342,6 +372,7 @@ Map<String, Object?> _manifestJson({
   required List<String> warnings,
   required Map<String, int> warningCounts,
   required Map<String, int> assetCounts,
+  int routeLegCount = 0,
 }) {
   return {
     'format': anitripExportPackageFormat,
@@ -367,12 +398,14 @@ Map<String, Object?> _manifestJson({
       'visitPhotos': options.includeRecords,
       'gradedPhotos': options.includeRecords,
       'colorGradingParams': options.includeRecords,
+      'routeLegs': routeLegCount > 0,
     },
     'counts': {
       'works': plan.works.length,
       'groups': plan.groups.length,
       'points': plan.points.length,
       'visitRecords': records.length,
+      'routeLegs': routeLegCount,
     },
     'assetCounts': assetCounts,
     'warningCounts': warningCounts,

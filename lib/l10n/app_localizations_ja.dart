@@ -4222,4 +4222,658 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get tripPlannerNote =>
       '直線距離 × 迂回係数 ÷ 平均速度で算出した目安です。勾配や道路状況、営業時間は含まれません。余裕を持って計画してください。';
+
+  @override
+  String get recordCompareStacked => '上下で比較';
+
+  @override
+  String get recordCompareSlider => 'スライドで比較';
+
+  @override
+  String get cameraGuidesTooltip => '構図ガイド（オフ／グリッド／グリッド＋対角線）';
+
+  @override
+  String get routeCacheTooltip => '徒歩ルートを保存（オフライン可）';
+
+  @override
+  String get routeCacheConfirmTitle => '徒歩ルートを保存';
+
+  @override
+  String routeCacheConfirmBody(String host) {
+    return '各スポットの座標を $host に送って徒歩ルートを取得します。「開始」を押したときだけ送信します。ルートは端末に保存され、ネットワークなしでも表示できます。';
+  }
+
+  @override
+  String get routeCacheConfirmAction => '開始';
+
+  @override
+  String get routeCacheRunning => '徒歩ルートを保存中…';
+
+  @override
+  String routeCacheDone(int cached, int requested) {
+    return '徒歩ルートを $cached/$requested 区間保存しました';
+  }
+
+  @override
+  String routeCachePartial(int cached, int requested) {
+    return '$cached/$requested 区間のみ保存。後でもう一度お試しください。';
+  }
+
+  @override
+  String get navSheetInApp => 'アプリ内でナビ';
+
+  @override
+  String get navSheetExternal => '他の地図アプリでナビ';
+
+  @override
+  String navTitle(String name) {
+    return '$name へ';
+  }
+
+  @override
+  String get navLocating => '現在地を取得中…';
+
+  @override
+  String get navRouting => 'ルートを検索中…';
+
+  @override
+  String navRouteFailed(String reason) {
+    return 'ルートを作れませんでした：$reason';
+  }
+
+  @override
+  String get navRetry => '再試行';
+
+  @override
+  String get navOfflineRoute => 'オフラインルート（保存済み）';
+
+  @override
+  String navRemaining(String distance) {
+    return '残り $distance';
+  }
+
+  @override
+  String navEta(String minutes) {
+    return '約 $minutes 分';
+  }
+
+  @override
+  String get navOffRoute => 'ルートから外れました。再検索中…';
+
+  @override
+  String navArrived(String name) {
+    return '$name に到着しました';
+  }
+
+  @override
+  String get navDone => '完了';
+
+  @override
+  String get navEnd => 'ナビを終了';
+
+  @override
+  String get navExternal => '他の地図アプリ';
+
+  @override
+  String get navRecenter => '現在地に戻る';
+
+  @override
+  String navDistanceM(String meters) {
+    return '$meters m';
+  }
+
+  @override
+  String navDistanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get navNoOfflineRoute => 'ネットワークも保存済みルートもありません。';
+
+  @override
+  String get planOfflinePrep => 'オフライン準備';
+
+  @override
+  String get offlinePrepTitle => 'オフライン準備';
+
+  @override
+  String offlinePrepIntro(String host) {
+    return 'グループごとに参考画像と徒歩ルートを保存し、圏外でも使えるようにします。徒歩ルートはスポットの座標を $host に送信します。';
+  }
+
+  @override
+  String get offlinePrepNoGroups => 'グループがありません。先にスポットをグループ分けしてください。';
+
+  @override
+  String get offlinePrepRefsReady => '参考画像：保存済み';
+
+  @override
+  String offlinePrepRefsMissing(int count) {
+    return '参考画像：$count 枚未保存';
+  }
+
+  @override
+  String get offlinePrepRoutesUnsupported => '徒歩ルート：この端末では保存できません';
+
+  @override
+  String get offlinePrepRoutesNone => '徒歩ルート：スポットが2つ未満';
+
+  @override
+  String get offlinePrepRoutesReady => '徒歩ルート：保存済み';
+
+  @override
+  String offlinePrepRoutesMissing(int missing, int total) {
+    return '徒歩ルート：$missing/$total 区間未保存';
+  }
+
+  @override
+  String get offlinePrepMapNotAllowed =>
+      '地図：このベースマップはオフライン保存できません（設定で自前の XYZ ソースとキャッシュを有効に）';
+
+  @override
+  String get offlinePrepMapTooLarge => '地図：範囲が広すぎるため保存しません';
+
+  @override
+  String offlinePrepMapTiles(int tiles, String size) {
+    return '地図：約 $tiles タイル（$size）';
+  }
+
+  @override
+  String get offlinePrepRun => '準備';
+
+  @override
+  String offlinePrepStepRefs(int done, int total) {
+    return '参考画像を保存中 $done/$total';
+  }
+
+  @override
+  String get offlinePrepStepRoutes => '徒歩ルートを保存中…';
+
+  @override
+  String offlinePrepStepMap(int done, int total) {
+    return '地図を保存中 $done/$total';
+  }
+
+  @override
+  String get offlinePrepDone => 'このグループはオフラインで使えます';
+
+  @override
+  String get offlinePrepPartial => '一部保存できませんでした。もう一度「準備」を押してください。';
+
+  @override
+  String get mapLayersTitle => 'レイヤー';
+
+  @override
+  String get mapLayerThumbnails => '参考画像のサムネイルを表示';
+
+  @override
+  String get mapLayerRoutes => '行程ルートを表示';
+
+  @override
+  String get mapLayerRoutesHint => '計画を1つだけ選んだときに表示';
+
+  @override
+  String get mapLayerHideCompleted => '訪問済みスポットを隠す';
+
+  @override
+  String get mapLayerGpsTrack => 'GPS 軌跡を表示';
+
+  @override
+  String mapClusterSemantics(int count, int done) {
+    return '$count スポット（訪問済み $done）。タップで拡大';
+  }
+
+  @override
+  String profileCitiesLit(int lit, int total) {
+    return '$lit/$total 都市を制覇';
+  }
+
+  @override
+  String profileCityPoints(int visited, int total) {
+    return '$visited/$total スポット';
+  }
+
+  @override
+  String get backfillTitle => '写真から後でチェックイン';
+
+  @override
+  String get backfillIntro =>
+      '以前に巡礼スポットで撮った写真を選びます。位置情報がある写真は 150 m 以内の最寄りスポットに自動で割り当てます。写真をタップして自分で選ぶこともできます。';
+
+  @override
+  String get backfillAddPhotos => '写真を選ぶ';
+
+  @override
+  String get backfillMarkComplete => 'スポットを訪問済みにする';
+
+  @override
+  String get backfillChoosePoint => 'スポットを選ぶ';
+
+  @override
+  String backfillMatched(int meters) {
+    return '写真の位置で一致（$meters m）';
+  }
+
+  @override
+  String get backfillChosen => '手動で選んだスポット';
+
+  @override
+  String get backfillNoLocation => '位置情報なし。タップしてスポットを選択';
+
+  @override
+  String get backfillNoNearby => '150 m 以内にスポットなし。タップして選択';
+
+  @override
+  String backfillSave(int count) {
+    return '$count 枚をチェックイン';
+  }
+
+  @override
+  String backfillSaved(int saved, int total) {
+    return '$total 枚中 $saved 枚をチェックインしました';
+  }
+
+  @override
+  String get favoriteAdd => 'お気に入りに追加';
+
+  @override
+  String get favoriteRemove => 'お気に入りから削除';
+
+  @override
+  String get favoriteAdded => 'お気に入りに追加しました';
+
+  @override
+  String get favoriteRemoved => 'お気に入りから削除しました';
+
+  @override
+  String favoritesTabWorks(int count) {
+    return '作品 $count';
+  }
+
+  @override
+  String favoritesTabPoints(int count) {
+    return 'スポット $count';
+  }
+
+  @override
+  String get favoritesEmptyWorks => 'お気に入りの作品はまだありません。探索の表紙の ♡ をタップ。';
+
+  @override
+  String get favoritesEmptyPoints => 'お気に入りのスポットはまだありません。地図や詳細の ♡ をタップ。';
+
+  @override
+  String favoritesSummary(int works, int points) {
+    return '$works 作品・$points スポット';
+  }
+
+  @override
+  String get exploreFeaturedLabel => 'ピックアップ';
+
+  @override
+  String exploreFeaturedPoints(int count) {
+    return '$count スポット';
+  }
+
+  @override
+  String get exploreTagline => '作品の舞台を見つけよう';
+
+  @override
+  String get exploreFavorites => 'お気に入り';
+
+  @override
+  String get profileSignInPrompt => 'ログインしてお気に入り同期・スポット投稿';
+
+  @override
+  String get accountTitle => 'アカウント';
+
+  @override
+  String get accountNotConfigured =>
+      'アカウントサービスはまだ設定されていません。データはこの端末にのみ保存されます。投稿は端末に保存され、ログイン後に送信されます。';
+
+  @override
+  String get accountSignInIntro =>
+      'メールアドレスでログインします。パスワードは不要です。6 桁のコードをメールで送ります。ログインするとお気に入りの同期とスポットの投稿ができます。';
+
+  @override
+  String get accountEmail => 'メールアドレス';
+
+  @override
+  String get accountCode => 'コード';
+
+  @override
+  String get accountSendCode => 'コードを送信';
+
+  @override
+  String get accountResend => '再送信';
+
+  @override
+  String get accountSignIn => 'ログイン';
+
+  @override
+  String get accountInvalidEmail => '正しいメールアドレスを入力してください';
+
+  @override
+  String accountCodeSent(String email) {
+    return '$email にコードを送信しました';
+  }
+
+  @override
+  String get accountSignedIn => 'ログインしました。お気に入りを同期しました';
+
+  @override
+  String get accountOffline => 'サーバーに接続できません。通信環境を確認してください';
+
+  @override
+  String accountError(String message) {
+    return 'エラー：$message';
+  }
+
+  @override
+  String get accountNickname => 'ニックネーム';
+
+  @override
+  String get accountNicknameHint => '投稿に表示される名前';
+
+  @override
+  String get accountNoNickname => 'ニックネーム未設定';
+
+  @override
+  String get accountSave => '保存';
+
+  @override
+  String get accountSyncFavorites => 'お気に入りを同期';
+
+  @override
+  String get accountSyncHint => '端末とアカウントのお気に入りを統合';
+
+  @override
+  String accountLastSynced(String time) {
+    return '最終同期 $time';
+  }
+
+  @override
+  String get accountSynced => 'お気に入りを同期しました';
+
+  @override
+  String get accountSignOut => 'ログアウト';
+
+  @override
+  String get accountDeleteTitle => 'アカウント削除';
+
+  @override
+  String get accountDeleteBody =>
+      'サーバー上のアカウント、同期したお気に入り、未審査の投稿を削除します。採用済みの投稿は匿名で残ります。端末の計画・お気に入り・チェックインは残ります。元に戻せません。';
+
+  @override
+  String get accountDeleteConfirm => '削除';
+
+  @override
+  String get accountDeleted => 'アカウントを削除しました';
+
+  @override
+  String get submissionsTitle => '自分の投稿';
+
+  @override
+  String get submissionsSubtitle => '地図にない巡礼スポットを追加';
+
+  @override
+  String get submissionsEmpty => 'まだ投稿はありません。地図にないスポットを見つけたら、右下のボタンから投稿。';
+
+  @override
+  String submissionsNeedSignIn(int count) {
+    return '$count 件の投稿が送信待ちです。ログインすると送信されます';
+  }
+
+  @override
+  String get submissionQueued => '送信待ち';
+
+  @override
+  String get submissionSent => '審査中';
+
+  @override
+  String get submissionApproved => '採用';
+
+  @override
+  String get submissionRejected => '不採用';
+
+  @override
+  String get submitTitle => 'スポットを投稿';
+
+  @override
+  String get submitIntro => 'まだ登録されていない巡礼スポットを教えてください。審査後に公開地図へ追加されます。';
+
+  @override
+  String get submitName => 'スポット名';
+
+  @override
+  String get submitWork => '作品名';
+
+  @override
+  String get submitLocation => '場所';
+
+  @override
+  String get submitDragHint => '地図を動かして赤いピンを場所に合わせてください。';
+
+  @override
+  String get submitEpisode => '登場話・時間（任意）';
+
+  @override
+  String get submitNote => '補足（任意）';
+
+  @override
+  String get submitAddPhoto => '現地の写真を追加（任意）';
+
+  @override
+  String get submitChangePhoto => '写真を変更';
+
+  @override
+  String get submitLicense =>
+      '送信すると、スポット情報が CC BY-NC-SA 4.0 で公開されることに同意したものとみなします。写真は審査にのみ使います。';
+
+  @override
+  String get submitSend => '送信';
+
+  @override
+  String get submitRequired => '必須';
+
+  @override
+  String get submitSent => '送信しました。審査をお待ちください';
+
+  @override
+  String get submitQueued => '保存しました。ログイン後に送信されます';
+
+  @override
+  String get routingServiceTitle => '徒歩ルートサービス';
+
+  @override
+  String get routingServiceHint => '空欄なら公開の Valhalla サーバーを使います。自前のサーバーも指定できます。';
+
+  @override
+  String get routingServiceInvalid => 'http:// または https:// で始まるアドレスを入力してください';
+
+  @override
+  String get routingServiceSaved => 'ルートサービスを保存しました';
+
+  @override
+  String get routingServiceReset => '初期値に戻す';
+
+  @override
+  String navNextStop(String name) {
+    return '次へ：$name';
+  }
+
+  @override
+  String navStopProgress(int current, int total) {
+    return '$total 中 $current 番目';
+  }
+
+  @override
+  String navSheetGroup(int count) {
+    return 'このグループを順番にナビ（$count か所）';
+  }
+
+  @override
+  String get comparisonBorderColorWork => '作品カラー';
+
+  @override
+  String get footprintMapTitle => '足あとマップ';
+
+  @override
+  String get footprintMapEmpty => 'まだチェックインがありません。チェックインすると、日付ごとに振り返れます。';
+
+  @override
+  String footprintMapAll(int count) {
+    return 'すべて・$count 回';
+  }
+
+  @override
+  String footprintMapDay(int count) {
+    return 'この日 $count 回のチェックイン（時刻順）';
+  }
+
+  @override
+  String get footprintMapAllDays => 'すべて';
+
+  @override
+  String get favoriteImportTitle => 'お気に入りを取り込む';
+
+  @override
+  String get favoriteImportIntro =>
+      'Bangumi または AniList の公開アニメリストを読み込み、お気に入り作品に追加します。送るのはユーザー名だけで、ログインは不要です。';
+
+  @override
+  String get favoriteImportUser => 'ユーザー名または ID';
+
+  @override
+  String get favoriteImportWish => '見たい';
+
+  @override
+  String get favoriteImportWatching => '視聴中';
+
+  @override
+  String get favoriteImportDoneList => '見た';
+
+  @override
+  String get favoriteImportRun => '取り込む';
+
+  @override
+  String favoriteImportDone(int added, int total) {
+    return '$added 作品を追加（$total 作品を読み込み）';
+  }
+
+  @override
+  String get favoriteImportNotFound => 'ユーザーが見つからないか、リストが非公開です';
+
+  @override
+  String get favoriteImportFailed => '読み込めませんでした。しばらくしてからお試しください';
+
+  @override
+  String get favoriteImportAnilistNote =>
+      'AniList の作品には Bangumi ID がないため、お気に入りには表示されますが地図ではまだ探せません。';
+
+  @override
+  String get mapLayerCommunity => 'みんなの投稿スポット';
+
+  @override
+  String get mapLayerCommunityHint => 'ほかのユーザーが投稿し、審査を通ったスポット';
+
+  @override
+  String get planLinkTitle => 'リンクから取り込む';
+
+  @override
+  String get planLinkTileDesc => '計画ファイルや GitHub リリースのリンクを貼り付け';
+
+  @override
+  String get planLinkIntro =>
+      '.sjhplan 計画ファイルのダウンロードリンク、または GitHub のリポジトリやリリースのリンクを貼り付けます。取り込む前にプレビューできます。';
+
+  @override
+  String get planLinkLabel => 'リンク';
+
+  @override
+  String get planLinkPaste => '貼り付け';
+
+  @override
+  String get planLinkGo => '次へ';
+
+  @override
+  String get planLinkChecking => 'リンクを確認中…';
+
+  @override
+  String get planLinkReading => '計画を読み込み中…';
+
+  @override
+  String planLinkDownloading(String received) {
+    return '$received ダウンロード済み';
+  }
+
+  @override
+  String planLinkDownloadingOf(String received, String total) {
+    return '$received / $total ダウンロード済み';
+  }
+
+  @override
+  String planLinkChooseAsset(String release) {
+    return '「$release」に複数のファイルがあります。取り込むものを選んでください';
+  }
+
+  @override
+  String get planLinkChooseInner => 'アーカイブに複数の計画があります。取り込むものを選んでください';
+
+  @override
+  String get planLinkSupported =>
+      '対応：任意の https ダウンロードリンク、github.com/ユーザー/リポジトリ（最新リリース）、/releases/tag/…、/blob/…。ローカルネットワークのアドレスは使えません。';
+
+  @override
+  String get planLinkErrEmpty => 'リンクを入力してください';
+
+  @override
+  String get planLinkErrInvalid => 'このリンクは認識できません';
+
+  @override
+  String get planLinkErrNotHttps => 'https:// で始まるリンクのみ対応しています';
+
+  @override
+  String get planLinkErrNotPublic => 'ローカルネットワークのアドレスは使えません';
+
+  @override
+  String get planLinkErrNotFound => 'ファイルが見つかりません（HTTP 404）';
+
+  @override
+  String planLinkErrRefused(String code) {
+    return 'サーバーがダウンロードを拒否しました（HTTP $code）。しばらくしてからお試しください';
+  }
+
+  @override
+  String planLinkErrHttp(String code) {
+    return 'ダウンロードに失敗しました（HTTP $code）';
+  }
+
+  @override
+  String get planLinkErrReleaseNotFound =>
+      'リリースが見つかりません。非公開、未リリース、またはプレリリースのみの可能性があります（リリースページのリンクを貼ってください）';
+
+  @override
+  String get planLinkErrRateLimited => 'GitHub へのリクエストが多すぎます。しばらくしてからお試しください';
+
+  @override
+  String get planLinkErrReleaseUnreadable => 'GitHub のリリース情報を読み込めません';
+
+  @override
+  String get planLinkErrNoPlanFiles => 'このリリースには .sjhplan または .zip ファイルがありません';
+
+  @override
+  String planLinkErrTooLarge(String max) {
+    return 'ファイルが $max を超えています';
+  }
+
+  @override
+  String get planLinkErrNetwork => 'ダウンロードに失敗しました。通信環境を確認してください';
+
+  @override
+  String get planLinkErrNotAPlan => 'ダウンロードしたファイルは anitrip の計画ではありません';
+
+  @override
+  String get planLinkErrUnavailable =>
+      'Web 版ではリンクから取り込めません。ダウンロードして「ファイルを取り込む」を使ってください';
 }

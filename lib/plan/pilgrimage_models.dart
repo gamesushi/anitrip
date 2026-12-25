@@ -492,6 +492,11 @@ class PilgrimagePoint {
   final String name;
   final String subtitle;
   final LatLng position;
+
+  /// Every point here has a position. Upstream MiriaGo can hold points still
+  /// waiting for one; the ported route code asks this, so it stays.
+  bool get hasCoordinate => true;
+
   final String episodeLabel;
   final String referenceLabel;
   final PointSource source;

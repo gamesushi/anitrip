@@ -7,6 +7,8 @@ import '../../data/anilist_title_service.dart';
 import '../../widgets/anitabi_network_image.dart';
 import '../../widgets/image_load_limiter.dart';
 import 'localized_title.dart';
+import '../../favorites/favorite_button.dart';
+import '../../favorites/favorites_store.dart';
 
 /// Single work card on the Explore tab: 2:3 poster area + title + a secondary
 /// line (point count, else city). When [ExploreWorkItem.imageUrl] is null the
@@ -55,10 +57,35 @@ class WorkCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
               child: AspectRatio(
                 aspectRatio: 2 / 3,
-                child: _Poster(
-                  item: item,
-                  posterResolver: posterResolver,
-                  imageLoadLimiter: imageLoadLimiter,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    WorkPoster(
+                      item: item,
+                      posterResolver: posterResolver,
+                      imageLoadLimiter: imageLoadLimiter,
+                    ),
+                    if (item.mapWorkKey != null)
+                      Positioned(
+                        top: 4,
+                        right: 4,
+                        child: FavoriteButton(
+                          size: 18,
+                          onDark: true,
+                          work: FavoriteWork(
+                            key: FavoriteWork.keyFor(
+                              bangumiId: item.bangumiId,
+                              workId: item.workId,
+                            ),
+                            title: item.title,
+                            bangumiId: item.bangumiId,
+                            imageUrl: item.imageUrl,
+                            city: item.city,
+                            addedAt: DateTime.now(),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ),
@@ -94,9 +121,10 @@ class WorkCard extends StatelessWidget {
   }
 }
 
-class _Poster extends StatelessWidget {
-  const _Poster({
+class WorkPoster extends StatelessWidget {
+  const WorkPoster({
     required this.item,
+    super.key,
     this.posterResolver,
     this.imageLoadLimiter,
   });
@@ -163,12 +191,12 @@ class _FallbackTile extends StatelessWidget {
     final localeName = Localizations.localeOf(context).languageCode;
     final title = localeName.startsWith('zh')
         ? ((item.titleZh?.isNotEmpty ?? false)
-            ? item.titleZh!
-            : (item.titleOriginal ?? ''))
+              ? item.titleZh!
+              : (item.titleOriginal ?? ''))
         : (AnilistTitleService.instance.peekEnglishTitle(
-                  item.bangumiId ?? -1,
-                ) ??
-                (item.titleOriginal ?? ''));
+                item.bangumiId ?? -1,
+              ) ??
+              (item.titleOriginal ?? ''));
     final glyph = title.runes.isEmpty
         ? '?'
         : String.fromCharCode(title.runes.first);

@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 
 import '../app_theme.dart';
+import '../data/valhalla_service_config.dart';
+import 'extra_prefs.dart';
 import '../app_version.dart';
 import '../camera_reference/camera_zoom_capabilities.dart';
 import '../data/pilgrimage_repository.dart';
@@ -1377,6 +1379,8 @@ class _MapSettingsPageState extends State<_MapSettingsPage> {
           ],
         ),
         const SizedBox(height: 12),
+        const _RoutingServiceSection(),
+        const SizedBox(height: 12),
         _SettingsSection(
           title: AppLocalizations.of(context)!.mapThumbnailSection,
           children: [
@@ -1410,6 +1414,92 @@ class _MapSettingsPageState extends State<_MapSettingsPage> {
             ),
             const SizedBox(height: 8),
             Text(AppLocalizations.of(context)!.mapThumbnailThresholdZeroHint, style: _secondaryTextStyle),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Where walking routes come from. Kept in [ExtraPrefs], not the settings
+/// table.
+class _RoutingServiceSection extends StatefulWidget {
+  const _RoutingServiceSection();
+
+  @override
+  State<_RoutingServiceSection> createState() => _RoutingServiceSectionState();
+}
+
+class _RoutingServiceSectionState extends State<_RoutingServiceSection> {
+  final _prefs = ExtraPrefs.instance;
+  final _input = TextEditingController();
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _prefs.ensureLoaded().then((_) {
+      if (mounted) setState(() => _input.text = _prefs.valhallaBaseUrl);
+    });
+  }
+
+  @override
+  void dispose() {
+    _input.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final l10n = AppLocalizations.of(context)!;
+    final value = _input.text.trim();
+    final error = value.isEmpty ? null : validateValhallaBaseUrl(value);
+    setState(() => _error = error == null ? null : l10n.routingServiceInvalid);
+    if (error != null) return;
+    await _prefs.setValhallaBaseUrl(value);
+    if (!mounted) return;
+    FocusScope.of(context).unfocus();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(l10n.routingServiceSaved)),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return _SettingsSection(
+      title: l10n.routingServiceTitle,
+      children: [
+        TextField(
+          key: const ValueKey('routing-service-url'),
+          controller: _input,
+          keyboardType: TextInputType.url,
+          autocorrect: false,
+          decoration: InputDecoration(
+            hintText: defaultValhallaBaseUrl,
+            errorText: _error,
+            border: const OutlineInputBorder(),
+            isDense: true,
+          ),
+          onSubmitted: (_) => _save(),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: Text(l10n.routingServiceHint, style: _secondaryTextStyle),
+            ),
+            TextButton(
+              onPressed: () {
+                _input.clear();
+                _save();
+              },
+              child: Text(l10n.routingServiceReset),
+            ),
+            FilledButton.tonal(
+              key: const ValueKey('routing-service-save'),
+              onPressed: _save,
+              child: Text(l10n.accountSave),
+            ),
           ],
         ),
       ],
@@ -1451,7 +1541,13 @@ class _OfflineTileCacheCardState extends State<_OfflineTileCacheCard> {
   }
 
   void _refreshSize() {
-    setState(() => _sizeFuture = offlineTileCacheSizeBytes());
+    // A block body: an arrow would hand the Future back to setState, which
+    // throws and breaks the whole page.
+    final future = offlineTileCacheSizeBytes();
+    if (!mounted) return;
+    setState(() {
+      _sizeFuture = future;
+    });
   }
 
   Future<void> _clear() async {

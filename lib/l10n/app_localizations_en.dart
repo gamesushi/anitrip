@@ -4309,4 +4309,680 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tripPlannerNote =>
       'Estimated from straight-line distance × detour factor ÷ average speed. Elevation, road conditions and opening hours are not included — keep some slack.';
+
+  @override
+  String get recordCompareStacked => 'Stacked';
+
+  @override
+  String get recordCompareSlider => 'Slide compare';
+
+  @override
+  String get cameraGuidesTooltip =>
+      'Composition guides (off / grid / grid + diagonals)';
+
+  @override
+  String get routeCacheTooltip => 'Cache walking routes (works offline)';
+
+  @override
+  String get routeCacheConfirmTitle => 'Cache walking routes';
+
+  @override
+  String routeCacheConfirmBody(String host) {
+    return 'The coordinates of each stop are sent to $host to get walking routes, only when you tap Start. Routes are saved on this device and show without a network.';
+  }
+
+  @override
+  String get routeCacheConfirmAction => 'Start';
+
+  @override
+  String get routeCacheRunning => 'Caching walking routes…';
+
+  @override
+  String routeCacheDone(int cached, int requested) {
+    return 'Cached $cached/$requested walking legs';
+  }
+
+  @override
+  String routeCachePartial(int cached, int requested) {
+    return 'Only $cached/$requested legs cached. Try again later.';
+  }
+
+  @override
+  String get navSheetInApp => 'Navigate in app';
+
+  @override
+  String get navSheetExternal => 'Navigate with another map app';
+
+  @override
+  String navTitle(String name) {
+    return 'To $name';
+  }
+
+  @override
+  String get navLocating => 'Locating…';
+
+  @override
+  String get navRouting => 'Planning the route…';
+
+  @override
+  String navRouteFailed(String reason) {
+    return 'Could not plan a route: $reason';
+  }
+
+  @override
+  String get navRetry => 'Retry';
+
+  @override
+  String get navOfflineRoute => 'Offline route (from cache)';
+
+  @override
+  String navRemaining(String distance) {
+    return '$distance left';
+  }
+
+  @override
+  String navEta(String minutes) {
+    return 'about $minutes min';
+  }
+
+  @override
+  String get navOffRoute => 'Off route, planning again…';
+
+  @override
+  String navArrived(String name) {
+    return 'Arrived at $name';
+  }
+
+  @override
+  String get navDone => 'Done';
+
+  @override
+  String get navEnd => 'End navigation';
+
+  @override
+  String get navExternal => 'Other map app';
+
+  @override
+  String get navRecenter => 'Back to my position';
+
+  @override
+  String navDistanceM(String meters) {
+    return '$meters m';
+  }
+
+  @override
+  String navDistanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get navNoOfflineRoute => 'No network and no cached route.';
+
+  @override
+  String get planOfflinePrep => 'Prepare offline';
+
+  @override
+  String get offlinePrepTitle => 'Prepare for offline';
+
+  @override
+  String offlinePrepIntro(String host) {
+    return 'Download full reference images and walking routes per group, so they work without a network. Walking routes send stop coordinates to $host.';
+  }
+
+  @override
+  String get offlinePrepNoGroups => 'No groups yet. Group your points first.';
+
+  @override
+  String get offlinePrepRefsReady => 'Reference images: all saved';
+
+  @override
+  String offlinePrepRefsMissing(int count) {
+    return 'Reference images: $count missing';
+  }
+
+  @override
+  String get offlinePrepRoutesUnsupported =>
+      'Walking routes: not supported on this device';
+
+  @override
+  String get offlinePrepRoutesNone => 'Walking routes: fewer than two points';
+
+  @override
+  String get offlinePrepRoutesReady => 'Walking routes: all saved';
+
+  @override
+  String offlinePrepRoutesMissing(int missing, int total) {
+    return 'Walking routes: $missing/$total legs missing';
+  }
+
+  @override
+  String get offlinePrepMapNotAllowed =>
+      'Map: this base map may not be stored offline (use your own XYZ source with caching on in Settings)';
+
+  @override
+  String get offlinePrepMapTooLarge => 'Map: area too large to download';
+
+  @override
+  String offlinePrepMapTiles(int tiles, String size) {
+    return 'Map: about $tiles tiles ($size)';
+  }
+
+  @override
+  String get offlinePrepRun => 'Prepare';
+
+  @override
+  String offlinePrepStepRefs(int done, int total) {
+    return 'Downloading images $done/$total';
+  }
+
+  @override
+  String get offlinePrepStepRoutes => 'Caching walking routes…';
+
+  @override
+  String offlinePrepStepMap(int done, int total) {
+    return 'Downloading map $done/$total';
+  }
+
+  @override
+  String get offlinePrepDone => 'This group is ready offline';
+
+  @override
+  String get offlinePrepPartial => 'Some items failed. Tap Prepare again.';
+
+  @override
+  String get mapLayersTitle => 'Layers';
+
+  @override
+  String get mapLayerThumbnails => 'Show reference thumbnails';
+
+  @override
+  String get mapLayerRoutes => 'Show itinerary routes';
+
+  @override
+  String get mapLayerRoutesHint => 'Shown when one plan is selected';
+
+  @override
+  String get mapLayerHideCompleted => 'Hide visited points';
+
+  @override
+  String get mapLayerGpsTrack => 'Show GPS track';
+
+  @override
+  String mapClusterSemantics(int count, int done) {
+    return '$count points, $done visited. Tap to zoom in';
+  }
+
+  @override
+  String profileCitiesLit(int lit, int total) {
+    return '$lit of $total cities lit';
+  }
+
+  @override
+  String profileCityPoints(int visited, int total) {
+    return '$visited/$total spots';
+  }
+
+  @override
+  String get backfillTitle => 'Check in from photos';
+
+  @override
+  String get backfillIntro =>
+      'Pick photos you took at pilgrimage spots before. Photos with a location are matched to the nearest spot within 150 m; tap a photo to choose the spot yourself.';
+
+  @override
+  String get backfillAddPhotos => 'Choose photos';
+
+  @override
+  String get backfillMarkComplete => 'Also mark the spots as visited';
+
+  @override
+  String get backfillChoosePoint => 'Choose a spot';
+
+  @override
+  String backfillMatched(int meters) {
+    return 'Matched by photo location, $meters m away';
+  }
+
+  @override
+  String get backfillChosen => 'Spot chosen by you';
+
+  @override
+  String get backfillNoLocation =>
+      'No location in this photo. Tap to choose a spot';
+
+  @override
+  String get backfillNoNearby => 'No spot within 150 m. Tap to choose one';
+
+  @override
+  String backfillSave(int count) {
+    return 'Check in $count photos';
+  }
+
+  @override
+  String backfillSaved(int saved, int total) {
+    return 'Checked in $saved of $total photos';
+  }
+
+  @override
+  String get favoriteAdd => 'Add to favorites';
+
+  @override
+  String get favoriteRemove => 'Remove from favorites';
+
+  @override
+  String get favoriteAdded => 'Added to favorites';
+
+  @override
+  String get favoriteRemoved => 'Removed from favorites';
+
+  @override
+  String favoritesTabWorks(int count) {
+    return 'Works $count';
+  }
+
+  @override
+  String favoritesTabPoints(int count) {
+    return 'Spots $count';
+  }
+
+  @override
+  String get favoritesEmptyWorks =>
+      'No favorite works yet. Tap ♡ on a cover in Explore.';
+
+  @override
+  String get favoritesEmptyPoints =>
+      'No favorite spots yet. Tap ♡ on the map or in a spot\'s details.';
+
+  @override
+  String favoritesSummary(int works, int points) {
+    return '$works works · $points spots';
+  }
+
+  @override
+  String get exploreFeaturedLabel => 'Featured';
+
+  @override
+  String exploreFeaturedPoints(int count) {
+    return '$count spots';
+  }
+
+  @override
+  String get exploreTagline => 'Find real places from your favorite stories';
+
+  @override
+  String get exploreFavorites => 'My favorites';
+
+  @override
+  String get profileSignInPrompt =>
+      'Sign in to sync favorites and submit spots';
+
+  @override
+  String get accountTitle => 'Account';
+
+  @override
+  String get accountNotConfigured =>
+      'The account service is not set up yet, so everything stays on this device. Submissions are saved here and sent once you sign in.';
+
+  @override
+  String get accountSignInIntro =>
+      'Sign in with your email, no password. We email you a 6-digit code. Signed in, you can sync favorites and submit new pilgrimage spots.';
+
+  @override
+  String get accountEmail => 'Email';
+
+  @override
+  String get accountCode => 'Code';
+
+  @override
+  String get accountSendCode => 'Send code';
+
+  @override
+  String get accountResend => 'Send again';
+
+  @override
+  String get accountSignIn => 'Sign in';
+
+  @override
+  String get accountInvalidEmail => 'Enter a valid email';
+
+  @override
+  String accountCodeSent(String email) {
+    return 'Code sent to $email';
+  }
+
+  @override
+  String get accountSignedIn => 'Signed in. Favorites synced';
+
+  @override
+  String get accountOffline =>
+      'Can\'t reach the server. Check your connection and try again';
+
+  @override
+  String accountError(String message) {
+    return 'Something went wrong: $message';
+  }
+
+  @override
+  String get accountNickname => 'Nickname';
+
+  @override
+  String get accountNicknameHint => 'Shown with your submissions';
+
+  @override
+  String get accountNoNickname => 'No nickname';
+
+  @override
+  String get accountSave => 'Save';
+
+  @override
+  String get accountSyncFavorites => 'Sync favorites';
+
+  @override
+  String get accountSyncHint =>
+      'Merge favorites on this device and in your account';
+
+  @override
+  String accountLastSynced(String time) {
+    return 'Last synced $time';
+  }
+
+  @override
+  String get accountSynced => 'Favorites synced';
+
+  @override
+  String get accountSignOut => 'Sign out';
+
+  @override
+  String get accountDeleteTitle => 'Delete account';
+
+  @override
+  String get accountDeleteBody =>
+      'This deletes your account, synced favorites and unreviewed submissions on the server. Accepted submissions stay, without your name. Plans, favorites and check-ins on this device are kept. This can\'t be undone.';
+
+  @override
+  String get accountDeleteConfirm => 'Delete';
+
+  @override
+  String get accountDeleted => 'Account deleted';
+
+  @override
+  String get submissionsTitle => 'My submissions';
+
+  @override
+  String get submissionsSubtitle =>
+      'Add pilgrimage spots the map doesn\'t have yet';
+
+  @override
+  String get submissionsEmpty =>
+      'No submissions yet. Found a spot that isn\'t on the map? Tap the button below.';
+
+  @override
+  String submissionsNeedSignIn(int count) {
+    return '$count submissions are waiting. They are sent when you sign in';
+  }
+
+  @override
+  String get submissionQueued => 'Waiting';
+
+  @override
+  String get submissionSent => 'In review';
+
+  @override
+  String get submissionApproved => 'Accepted';
+
+  @override
+  String get submissionRejected => 'Not accepted';
+
+  @override
+  String get submitTitle => 'Submit a spot';
+
+  @override
+  String get submitIntro =>
+      'Tell us about a pilgrimage spot that isn\'t listed. Once reviewed, it joins the public map.';
+
+  @override
+  String get submitName => 'Spot name';
+
+  @override
+  String get submitWork => 'Work title';
+
+  @override
+  String get submitLocation => 'Location';
+
+  @override
+  String get submitDragHint => 'Drag the map so the red pin is on the spot.';
+
+  @override
+  String get submitEpisode => 'Episode or time (optional)';
+
+  @override
+  String get submitNote => 'Notes (optional)';
+
+  @override
+  String get submitAddPhoto => 'Add a photo of the place (optional)';
+
+  @override
+  String get submitChangePhoto => 'Change photo';
+
+  @override
+  String get submitLicense =>
+      'By submitting you agree that the spot details are published under CC BY-NC-SA 4.0. Photos are only used for review.';
+
+  @override
+  String get submitSend => 'Submit';
+
+  @override
+  String get submitRequired => 'Required';
+
+  @override
+  String get submitSent => 'Submitted for review';
+
+  @override
+  String get submitQueued => 'Saved. It is sent when you sign in';
+
+  @override
+  String get routingServiceTitle => 'Walking-route service';
+
+  @override
+  String get routingServiceHint =>
+      'Leave empty to use the public Valhalla server, or enter your own.';
+
+  @override
+  String get routingServiceInvalid =>
+      'Enter a full address starting with http:// or https://';
+
+  @override
+  String get routingServiceSaved => 'Route service saved';
+
+  @override
+  String get routingServiceReset => 'Reset';
+
+  @override
+  String navNextStop(String name) {
+    return 'Next: $name';
+  }
+
+  @override
+  String navStopProgress(int current, int total) {
+    return 'Stop $current of $total';
+  }
+
+  @override
+  String navSheetGroup(int count) {
+    return 'Navigate this group in order ($count stops)';
+  }
+
+  @override
+  String get comparisonBorderColorWork => 'Work colour';
+
+  @override
+  String get footprintMapTitle => 'Footprint map';
+
+  @override
+  String get footprintMapEmpty =>
+      'No check-ins yet. After you check in, look back at the places by day here.';
+
+  @override
+  String footprintMapAll(int count) {
+    return 'All · $count check-ins';
+  }
+
+  @override
+  String footprintMapDay(int count) {
+    return '$count check-ins that day, numbered in order';
+  }
+
+  @override
+  String get footprintMapAllDays => 'All';
+
+  @override
+  String get favoriteImportTitle => 'Import favorites';
+
+  @override
+  String get favoriteImportIntro =>
+      'Read your public anime list from Bangumi or AniList and add it to your favorite works. Only the user name is sent; no sign-in.';
+
+  @override
+  String get favoriteImportUser => 'User name or ID';
+
+  @override
+  String get favoriteImportWish => 'Plan to watch';
+
+  @override
+  String get favoriteImportWatching => 'Watching';
+
+  @override
+  String get favoriteImportDoneList => 'Completed';
+
+  @override
+  String get favoriteImportRun => 'Import';
+
+  @override
+  String favoriteImportDone(int added, int total) {
+    return 'Added $added works ($total read)';
+  }
+
+  @override
+  String get favoriteImportNotFound => 'No such user, or the list is private';
+
+  @override
+  String get favoriteImportFailed => 'Could not read the list. Try again later';
+
+  @override
+  String get favoriteImportAnilistNote =>
+      'AniList works have no Bangumi id, so they show in favorites but cannot be found on the map yet.';
+
+  @override
+  String get mapLayerCommunity => 'Community spots';
+
+  @override
+  String get mapLayerCommunityHint =>
+      'Spots others submitted that passed review';
+
+  @override
+  String get planLinkTitle => 'Import from a link';
+
+  @override
+  String get planLinkTileDesc =>
+      'Paste a link to a plan file or a GitHub release';
+
+  @override
+  String get planLinkIntro =>
+      'Paste a download link to a .sjhplan plan file, or a link to a GitHub repository or release. You see a preview before anything is imported.';
+
+  @override
+  String get planLinkLabel => 'Link';
+
+  @override
+  String get planLinkPaste => 'Paste';
+
+  @override
+  String get planLinkGo => 'Next';
+
+  @override
+  String get planLinkChecking => 'Reading the link…';
+
+  @override
+  String get planLinkReading => 'Reading the plan…';
+
+  @override
+  String planLinkDownloading(String received) {
+    return 'Downloaded $received';
+  }
+
+  @override
+  String planLinkDownloadingOf(String received, String total) {
+    return 'Downloaded $received of $total';
+  }
+
+  @override
+  String planLinkChooseAsset(String release) {
+    return '\"$release\" has several files. Pick one to import';
+  }
+
+  @override
+  String get planLinkChooseInner =>
+      'The archive holds several plans. Pick one to import';
+
+  @override
+  String get planLinkSupported =>
+      'Works with: any https download link; github.com/owner/repo (latest release); release pages /releases/tag/…; file pages /blob/…. Local network addresses are not allowed.';
+
+  @override
+  String get planLinkErrEmpty => 'Enter a link';
+
+  @override
+  String get planLinkErrInvalid => 'This link cannot be read';
+
+  @override
+  String get planLinkErrNotHttps => 'Only links starting with https:// work';
+
+  @override
+  String get planLinkErrNotPublic => 'Local network addresses are not allowed';
+
+  @override
+  String get planLinkErrNotFound => 'The file does not exist (HTTP 404)';
+
+  @override
+  String planLinkErrRefused(String code) {
+    return 'The server refused the download (HTTP $code). Try again later';
+  }
+
+  @override
+  String planLinkErrHttp(String code) {
+    return 'Download failed (HTTP $code)';
+  }
+
+  @override
+  String get planLinkErrReleaseNotFound =>
+      'Release not found. The repository may be private, have no release yet, or only pre-releases (paste the release page link)';
+
+  @override
+  String get planLinkErrRateLimited =>
+      'Too many GitHub requests. Try again later';
+
+  @override
+  String get planLinkErrReleaseUnreadable =>
+      'The release information from GitHub cannot be read';
+
+  @override
+  String get planLinkErrNoPlanFiles =>
+      'This release has no .sjhplan or .zip file';
+
+  @override
+  String planLinkErrTooLarge(String max) {
+    return 'The file is larger than $max';
+  }
+
+  @override
+  String get planLinkErrNetwork =>
+      'Download failed. Check your connection and try again';
+
+  @override
+  String get planLinkErrNotAPlan =>
+      'The downloaded file is not an anitrip plan';
+
+  @override
+  String get planLinkErrUnavailable =>
+      'The web version cannot import from links. Download the file and use Import file';
 }

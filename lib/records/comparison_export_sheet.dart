@@ -7,6 +7,7 @@ import '../plan/pilgrimage_models.dart';
 import '../widgets/image_viewer_screen.dart';
 import 'comparison_export_config.dart';
 import 'comparison_export_config_editor.dart';
+import 'work_color.dart';
 import 'comparison_export_config_storage_stub.dart'
     if (dart.library.io) 'comparison_export_config_storage_io.dart';
 import 'comparison_exporter_stub.dart'
@@ -71,6 +72,7 @@ class _ComparisonExportSheetState extends State<ComparisonExportSheet> {
     _config = ComparisonExportConfig.lastUsed.withSettings(_settings);
     _pilgrimNameController = TextEditingController(text: _config.pilgrimName);
     _loadSavedConfig();
+    _loadWorkColor();
   }
 
   @override
@@ -142,6 +144,7 @@ class _ComparisonExportSheetState extends State<ComparisonExportSheet> {
                   config: _config,
                   pilgrimNameController: _pilgrimNameController,
                   onChanged: _updateConfig,
+                  workColor: _workColor,
                 ),
               ),
             ),
@@ -154,6 +157,23 @@ class _ComparisonExportSheetState extends State<ComparisonExportSheet> {
         ),
       ),
     );
+  }
+
+  Color? _workColor;
+
+  /// Reads the work's colour from the reference frame, for the border.
+  Future<void> _loadWorkColor() async {
+    try {
+      final bytes = await loadComparisonReferenceBytes(
+        referenceImagePath: widget.referenceImagePath,
+        referenceImageUrl: widget.referenceImageUrl,
+      );
+      if (bytes == null) return;
+      final color = await workColorFromImageAsync(bytes);
+      if (mounted && color != null) setState(() => _workColor = color);
+    } catch (_) {
+      // No work colour; the other border colours stay.
+    }
   }
 
   Future<void> _doExport() async {

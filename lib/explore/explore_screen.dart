@@ -21,6 +21,8 @@ import 'widgets/horizontal_work_list.dart';
 import 'widgets/localized_title.dart';
 import 'widgets/search_work_tile.dart';
 import 'widgets/work_section_header.dart';
+import 'widgets/featured_carousel.dart';
+import '../favorites/favorites_store.dart';
 
 /// Explore tab: search bar + "我的作品" (local) + "热门作品" (anitabi catalog by
 /// point count) + curated collections. See ANIMAP_REDESIGN_PLAN.md Phase 1.
@@ -688,15 +690,47 @@ class _ExploreScreenState extends State<ExploreScreen>
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                  child: Text(
-                    l10n.tabExplore,
-                    style: const TextStyle(
-                      color: AppColors.textPrimary,
-                      fontSize: 30,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0,
-                    ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.tabExplore,
+                        style: const TextStyle(
+                          color: AppColors.textPrimary,
+                          fontSize: 30,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 0,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        l10n.exploreTagline,
+                        style: const TextStyle(
+                          color: AppColors.textSecondary,
+                          fontSize: 14,
+                          letterSpacing: 0,
+                        ),
+                      ),
+                    ],
                   ),
+                ),
+              ),
+              SliverToBoxAdapter(
+                child: FutureBuilder<List<ExploreWorkItem>>(
+                  future: _catalogFuture,
+                  builder: (context, snapshot) {
+                    final featured = featuredWorks(snapshot.data ?? const []);
+                    if (featured.isEmpty) return const SizedBox.shrink();
+                    return Padding(
+                      padding: const EdgeInsets.only(top: 16),
+                      child: FeaturedCarousel(
+                        items: featured,
+                        posterResolver: _posterResolver,
+                        imageLoadLimiter: _posterLoadLimiter,
+                        onWorkTap: _onWorkTap,
+                      ),
+                    );
+                  },
                 ),
               ),
               if (localWorks.isNotEmpty) ...[
@@ -713,6 +747,39 @@ class _ExploreScreenState extends State<ExploreScreen>
                   ),
                 ),
               ],
+              SliverToBoxAdapter(
+                child: ListenableBuilder(
+                  listenable: FavoritesStore.instance,
+                  builder: (context, _) {
+                    final favorites = [
+                      for (final work in FavoritesStore.instance.works)
+                        ExploreWorkItem(
+                          title: work.title,
+                          bangumiId: work.bangumiId,
+                          imageUrl: work.imageUrl,
+                          city: work.city,
+                          workId: work.bangumiId == null &&
+                                  work.key.startsWith('work:')
+                              ? work.key.substring(5)
+                              : null,
+                        ),
+                    ];
+                    if (favorites.isEmpty) return const SizedBox.shrink();
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        WorkSectionHeader(title: l10n.exploreFavorites),
+                        HorizontalWorkList(
+                          items: favorites,
+                          posterResolver: _posterResolver,
+                          imageLoadLimiter: _posterLoadLimiter,
+                          onWorkTap: _onWorkTap,
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              ),
               SliverToBoxAdapter(
                 child: FutureBuilder<List<ExploreWorkItem>>(
                   future: _catalogFuture,
@@ -754,6 +821,15 @@ class _ExploreScreenState extends State<ExploreScreen>
       ),
     );
   }
+}
+
+/// The works with the most spots that have a cover, for the carousel.
+List<ExploreWorkItem> featuredWorks(List<ExploreWorkItem> catalog) {
+  final withCovers = [
+    for (final item in catalog)
+      if (item.imageUrl?.isNotEmpty == true) item,
+  ]..sort((a, b) => (b.pointCount ?? 0).compareTo(a.pointCount ?? 0));
+  return withCovers.take(5).toList(growable: false);
 }
 
 class _CatalogSections extends StatelessWidget {

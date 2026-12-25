@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'plan_link_import_screen.dart';
+import '../map/route_leg_cache.dart';
 import 'package:file_selector/file_selector.dart' as file_selector;
 
 import 'package:flutter/services.dart';
@@ -115,6 +117,14 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
                   ? _showExternalIosImportHelp
                   : _importFromFile,
             ),
+            const SizedBox(height: 10),
+            _ActionTile(
+              icon: Icons.link,
+              title: AppLocalizations.of(context)!.planLinkTitle,
+              subtitle: AppLocalizations.of(context)!.planLinkTileDesc,
+              enabled: !_exporting && !_importing,
+              onTap: _importFromLink,
+            ),
             const SizedBox(height: 20),
             _SectionTitle(
               icon: Icons.inventory_2_outlined,
@@ -182,6 +192,15 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
       messenger.showReplacingSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.msgExportCancelled)));
     }
     Navigator.of(context).pop();
+  }
+
+  Future<void> _importFromLink() async {
+    final imported = await Navigator.of(context).push<bool>(
+      MaterialPageRoute<bool>(
+        builder: (_) => PlanLinkImportScreen(repository: widget.repository),
+      ),
+    );
+    if (imported == true && mounted) Navigator.of(context).pop(true);
   }
 
   Future<void> _importFromFile() async {
@@ -326,6 +345,18 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
     await _exportV2(shareMessage: _shareMessage(context));
   }
 
+  /// Walking legs cached on this device for the plan, shared with it.
+  Future<List<CachedRouteLeg>> _cachedRouteLegs() async {
+    final cache = RouteLegCache.instance;
+    if (!cache.isSupported) return const [];
+    try {
+      await cache.ensureLoaded().timeout(const Duration(seconds: 3));
+    } on Object {
+      return const [];
+    }
+    return planRouteLegs(widget.plan, cache);
+  }
+
   Future<void> _exportV2({String? shareMessage}) async {
     await _runExport((generation) async {
       final exportedAt = DateTime.now();
@@ -366,6 +397,7 @@ class _ImportExportScreenState extends State<ImportExportScreen> {
         visitRecords: records,
         options: options,
         exportedAt: exportedAt,
+        routeLegs: await _cachedRouteLegs(),
       );
       if (!_isCurrentExport(generation)) {
         throw const _ExportAbortedException();

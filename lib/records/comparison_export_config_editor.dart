@@ -9,12 +9,17 @@ class ComparisonExportConfigEditor extends StatelessWidget {
     required this.config,
     required this.pilgrimNameController,
     required this.onChanged,
+    this.workColor,
     super.key,
   });
 
   final ComparisonExportConfig config;
   final TextEditingController pilgrimNameController;
   final ValueChanged<ComparisonExportConfig> onChanged;
+
+  /// The work's own colour (taken from its reference frame), offered as a
+  /// border colour when known.
+  final Color? workColor;
 
   static List<Color> get borderColorOptions => <Color>[
     Colors.white,
@@ -31,8 +36,14 @@ class ComparisonExportConfigEditor extends StatelessWidget {
       children: [
         ComparisonAppearanceSection(
           config: config,
-          borderColorOptions: borderColorOptions,
-          borderColorLabels: [AppLocalizations.of(context)!.comparisonBorderColorWhite, AppLocalizations.of(context)!.comparisonBorderColorBlack, AppLocalizations.of(context)!.comparisonBorderColorTheme],
+          borderColorOptions: [...borderColorOptions, ?workColor],
+          borderColorLabels: [
+            AppLocalizations.of(context)!.comparisonBorderColorWhite,
+            AppLocalizations.of(context)!.comparisonBorderColorBlack,
+            AppLocalizations.of(context)!.comparisonBorderColorTheme,
+            if (workColor != null)
+              AppLocalizations.of(context)!.comparisonBorderColorWork,
+          ],
           onChanged: onChanged,
         ),
         const SizedBox(height: 18),

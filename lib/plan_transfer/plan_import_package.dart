@@ -6,9 +6,11 @@ import 'package:latlong2/latlong.dart';
 import '../data/anitabi_image_url.dart';
 import '../data/image_bytes.dart';
 import '../data/reference_asset_paths.dart';
+import '../map/route_leg_cache.dart';
 import '../plan/pilgrimage_models.dart';
 import 'plan_export_v2.dart';
 import 'plan_package.dart';
+import 'plan_share_link.dart';
 import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 
@@ -29,6 +31,7 @@ class PlanImportPackage {
     required this.appVersion,
     required this.schemaVersion,
     required this.exportMode,
+    this.routeLegs = const [],
   });
 
   final PlanImportPackageKind kind;
@@ -44,6 +47,9 @@ class PlanImportPackage {
   final String? appVersion;
   final int? schemaVersion;
   final String? exportMode;
+
+  /// Walking legs the package carries (see [planPackageRouteLegsFile]).
+  final List<CachedRouteLeg> routeLegs;
 
   bool get isLegacyJson => kind == PlanImportPackageKind.legacyJson;
 
@@ -148,6 +154,40 @@ bool _looksLikeZip(List<int> bytes) {
       bytes[3] == 0x04;
 }
 
+/// 解析从分享链接 / deep link 传来的负载，还原成一个可导入的包。
+///
+/// 链接里只含计划结构（不含图片资源），因此解析出的包没有可恢复的资源，
+/// 仅保留计划本身与打卡进度。这与 .sjhplan 的 v2 结构同源，复用同一个
+/// `_planFromV2Json` 解析器。
+PlanImportPackage readPlanImportPackageFromShareLinkPayload(
+  String payload, {
+  required String sourceName,
+}) {
+  final envelope = decodePlanShareLinkPayload(payload);
+  if (envelope['format'] != anitripShareLinkFormat) {
+    throw const FormatException('Not an anitrip share link payload.');
+  }
+  final planRoot = _mapValue(envelope['plan']);
+  final plan = _planFromV2Json(_mapValue(planRoot['plan']));
+  final visitRecordJsons = _listMaps(planRoot['visitRecords']);
+  final records = visitRecordJsons.map(_visitRecordFromV2Json).toList();
+  return PlanImportPackage(
+    kind: PlanImportPackageKind.anitripZip,
+    package: PlanPackage(plan: plan, visitRecords: records),
+    sourceName: sourceName,
+    manifest: const {},
+    assetCounts: const {},
+    assetEntries: const {},
+    pointAssetRefsById: const {},
+    recordAssetRefsById: const {},
+    warnings: const [anitripShareLinkImportWarning],
+    exportedAt: null,
+    appVersion: null,
+    schemaVersion: anitripExportSchemaVersion,
+    exportMode: 'share_link',
+  );
+}
+
 PlanImportPackage _readV2ZipPackage(
   List<int> bytes, {
   required String sourceName,
@@ -179,7 +219,24 @@ PlanImportPackage _readV2ZipPackage(
     appVersion: manifest['appVersion'] as String?,
     schemaVersion: (manifest['schemaVersion'] as num?)?.toInt(),
     exportMode: manifest['exportMode'] as String?,
+    routeLegs: _routeLegsFor(plan, archive.findFile(planPackageRouteLegsFile)),
   );
+}
+
+/// The package's legs that join stops of [plan]; others are dropped, and
+/// each is checked like any leg from someone else ([importedRouteLeg]).
+List<CachedRouteLeg> _routeLegsFor(PilgrimagePlan plan, ArchiveFile? file) {
+  if (file == null) return const [];
+  try {
+    final source = utf8.decode(file.content as List<int>);
+    final keys = planRouteLegKeys(plan);
+    return [
+      for (final leg in decodeRouteLegs(source))
+        if (keys.contains(routeLegKey(leg.from, leg.to))) ?importedRouteLeg(leg),
+    ];
+  } catch (_) {
+    return const [];
+  }
 }
 
 RestoredPlanImportData applyRestoredAssetPaths({

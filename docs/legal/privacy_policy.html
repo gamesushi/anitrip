@@ -87,6 +87,9 @@
       <li><strong>Pilgrimage data / reference images</strong>: the public anitabi dataset and its image service.</li>
       <li><strong>Cover art and metadata</strong>: the public bangumi.tv API (only when a cover is missing).</li>
       <li><strong>Nearest station names</strong>: the OpenStreetMap Overpass API.</li>
+      <li><strong>Account (optional)</strong>: if you sign in, your email address and nickname are stored by our account service (Supabase). Your favorites are synced to it. Without an account, nothing is sent.</li>
+      <li><strong>Submissions (optional)</strong>: a spot you submit (name, work, coordinates, notes and an optional photo) is sent with your account for review. Accepted spot details may be published under CC BY-NC-SA 4.0; photos are only used for review. You can delete your account in the app; this removes your account, synced favorites and unreviewed submissions.</li>
+      <li><strong>Walking routes</strong>: only when you tap “Cache walking routes”, the coordinates of your plan's stops are sent to a Valhalla routing service (valhalla1.openstreetmap.de by default). The routes are stored on your device.</li>
       <li><strong>Map tiles</strong>: OpenFreeMap / OpenStreetMap tile sources by default; you can switch to a custom XYZ or MapLibre style URL in Settings.</li>
     </ul>
     <p>Each service is governed by its own privacy policy and terms. Once you switch map sources, tile requests go to the provider you configured.</p>
@@ -151,6 +154,9 @@
       <li><strong>圣地巡礼数据 / 参考图</strong>：依据 anitabi 公开数据集及其图片服务。</li>
       <li><strong>作品封面与元数据</strong>：bangumi.tv 公开 API（仅在封面缺失时用于解析封面图）。</li>
       <li><strong>最近车站名称</strong>：OpenStreetMap Overpass API（用于推断巡礼点最近车站）。</li>
+      <li><strong>账号（可选）</strong>：登录后，你的邮箱和昵称保存在我们的账号服务（Supabase），收藏会同步到账号。不登录则不发送任何信息。</li>
+      <li><strong>投稿（可选）</strong>：你投稿的地点（名称、作品、坐标、说明和可选的照片）会连同账号发送给我们审核。采纳的地点信息可能以 CC BY-NC-SA 4.0 公开，照片仅用于审核。你可以在 App 内注销账号，注销会删除账号、同步的收藏和未审核的投稿。</li>
+      <li><strong>步行路线</strong>：仅当你点击“缓存步行路线”时，计划中各站点的坐标会发送到 Valhalla 路线服务（默认 valhalla1.openstreetmap.de），路线保存在你的设备上。</li>
       <li><strong>地图瓦片</strong>：默认使用 OpenFreeMap / OpenStreetMap 系列瓦片源；你也可以在设置中切换为自定义 XYZ 或 MapLibre 样式源。</li>
     </ul>
     <p>上述服务各自适用其自身的隐私政策与服务条款。切换地图源后，瓦片请求将发往你所配置的服务商。</p>

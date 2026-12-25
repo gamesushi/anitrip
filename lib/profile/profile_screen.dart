@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
+import 'city_progress.dart';
+import '../account/account_controller.dart';
+import '../account/account_screen.dart';
+import '../favorites/favorites_screen.dart';
+import '../favorites/favorites_store.dart';
+import '../records/footprint_map_screen.dart';
+import '../records/photo_backfill_screen.dart';
 import '../data/pilgrimage_repository.dart';
 import '../l10n/app_localizations.dart';
 import '../plan/pilgrimage_models.dart';
@@ -21,8 +28,13 @@ class ProfileScreen extends StatelessWidget {
     required this.settings,
     required this.repository,
     required this.onSettingsChanged,
+    this.onOpenFavoriteWork,
+    this.onOpenFavoritePoint,
     super.key,
   });
+
+  final ValueChanged<FavoriteWork>? onOpenFavoriteWork;
+  final ValueChanged<FavoritePoint>? onOpenFavoritePoint;
 
   final PilgrimagePlanController controller;
   final AppSettings settings;
@@ -46,6 +58,54 @@ class ProfileScreen extends StatelessWidget {
       MaterialPageRoute<void>(
         builder: (_) =>
             RecordsScreen(controller: controller, settings: settings),
+      ),
+    );
+  }
+
+  void _openAccount(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            AccountScreen(controller: controller, settings: settings),
+      ),
+    );
+  }
+
+  void _openFavorites(BuildContext context) {
+    final navigator = Navigator.of(context);
+    navigator.push(
+      MaterialPageRoute<void>(
+        builder: (_) => FavoritesScreen(
+          onOpenWork: onOpenFavoriteWork == null
+              ? null
+              : (work) {
+                  navigator.pop();
+                  onOpenFavoriteWork!(work);
+                },
+          onOpenPoint: onOpenFavoritePoint == null
+              ? null
+              : (point) {
+                  navigator.pop();
+                  onOpenFavoritePoint!(point);
+                },
+        ),
+      ),
+    );
+  }
+
+  void _openFootprintMap(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            FootprintMapScreen(controller: controller, settings: settings),
+      ),
+    );
+  }
+
+  void _openBackfill(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<int>(
+        builder: (_) => PhotoBackfillScreen(controller: controller),
       ),
     );
   }
@@ -92,10 +152,11 @@ class ProfileScreen extends StatelessWidget {
                 works: workIds.length,
                 cities: cityCounts.length,
                 onOpenSettings: () => _openSettings(context),
+                onOpenAccount: () => _openAccount(context),
               ),
-              _FavoritesPlaceholderTile(
+              _FavoritesTile(
                 title: l10n.profileFavorites,
-                subtitle: l10n.profileFavoritesSoon,
+                onTap: () => _openFavorites(context),
               ),
               TabBar(
                 labelColor: AppColors.accent,
@@ -119,11 +180,19 @@ class ProfileScreen extends StatelessWidget {
                     _FootprintsTab(
                       records: records,
                       onManage: () => _openRecordsManager(context),
+                      onBackfill: () => _openBackfill(context),
+                      onOpenMap: () => _openFootprintMap(context),
                       onOpenRecord: (record) =>
                           _openRecordDetail(context, record),
                     ),
                     _WorksTab(records: records, worksById: worksById),
-                    _CitiesTab(cityCounts: cityCounts),
+                    _CitiesTab(
+                      cities: cityProgressFor(
+                        points: controller.points,
+                        records: records,
+                        worksById: worksById,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -152,12 +221,14 @@ class _ProfileHeader extends StatelessWidget {
     required this.works,
     required this.cities,
     required this.onOpenSettings,
+    required this.onOpenAccount,
   });
 
   final int checkins;
   final int works;
   final int cities;
   final VoidCallback onOpenSettings;
+  final VoidCallback onOpenAccount;
 
   @override
   Widget build(BuildContext context) {
@@ -177,13 +248,36 @@ class _ProfileHeader extends StatelessWidget {
           ),
           Row(
             children: [
-              CircleAvatar(
-                radius: 34,
-                backgroundColor: AppColors.surfaceMuted,
-                child: Icon(
-                  Icons.person_outline,
-                  size: 38,
-                  color: AppColors.textSecondary,
+              InkResponse(
+                key: const ValueKey('profile-account'),
+                onTap: onOpenAccount,
+                radius: 40,
+                child: ListenableBuilder(
+                  listenable: AccountController.instance,
+                  builder: (context, _) {
+                    final account = AccountController.instance;
+                    final name = account.nickname ?? account.email;
+                    return CircleAvatar(
+                      radius: 34,
+                      backgroundColor: account.isSignedIn
+                          ? AppColors.accent
+                          : AppColors.surfaceMuted,
+                      child: account.isSignedIn && name != null
+                          ? Text(
+                              name.characters.first.toUpperCase(),
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 26,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            )
+                          : Icon(
+                              Icons.person_outline,
+                              size: 38,
+                              color: AppColors.textSecondary,
+                            ),
+                    );
+                  },
                 ),
               ),
               const SizedBox(width: 16),
@@ -191,12 +285,40 @@ class _ProfileHeader extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      l10n.profileTitle,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0,
+                    InkWell(
+                      onTap: onOpenAccount,
+                      child: ListenableBuilder(
+                        listenable: AccountController.instance,
+                        builder: (context, _) {
+                          final account = AccountController.instance;
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                account.isSignedIn
+                                    ? (account.nickname ?? l10n.profileTitle)
+                                    : l10n.profileTitle,
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w800,
+                                  letterSpacing: 0,
+                                ),
+                              ),
+                              Text(
+                                account.isSignedIn
+                                    ? (account.email ?? '')
+                                    : l10n.profileSignInPrompt,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: account.isSignedIn
+                                      ? AppColors.textSecondary
+                                      : AppColors.accent,
+                                  letterSpacing: 0,
+                                ),
+                              ),
+                            ],
+                          );
+                        },
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -268,45 +390,82 @@ class _StatDivider extends StatelessWidget {
   }
 }
 
-class _FavoritesPlaceholderTile extends StatelessWidget {
-  const _FavoritesPlaceholderTile({required this.title, required this.subtitle});
+class _FavoritesTile extends StatefulWidget {
+  const _FavoritesTile({required this.title, required this.onTap});
 
   final String title;
-  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  State<_FavoritesTile> createState() => _FavoritesTileState();
+}
+
+class _FavoritesTileState extends State<_FavoritesTile> {
+  final _store = FavoritesStore.instance;
+
+  @override
+  void initState() {
+    super.initState();
+    _store.addListener(_changed);
+    _store.ensureLoaded();
+  }
+
+  @override
+  void dispose() {
+    _store.removeListener(_changed);
+    super.dispose();
+  }
+
+  void _changed() {
+    if (mounted) setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
+      child: Material(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(10),
+        child: InkWell(
+          key: const ValueKey('profile-favorites'),
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Row(
-          children: [
-            Icon(Icons.favorite_border, color: AppColors.accent, size: 20),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                title,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0,
+          onTap: widget.onTap,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: Row(
+              children: [
+                Icon(Icons.favorite, color: AppColors.accent, size: 20),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    widget.title,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0,
+                    ),
+                  ),
                 ),
-              ),
+                Text(
+                  l10n.favoritesSummary(
+                    _store.works.length,
+                    _store.points.length,
+                  ),
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 12,
+                    letterSpacing: 0,
+                  ),
+                ),
+                const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+              ],
             ),
-            Text(
-              subtitle,
-              style: const TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 12,
-                letterSpacing: 0,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -317,20 +476,37 @@ class _FootprintsTab extends StatelessWidget {
   const _FootprintsTab({
     required this.records,
     required this.onManage,
+    required this.onBackfill,
+    required this.onOpenMap,
     required this.onOpenRecord,
   });
 
   final List<PilgrimageVisitRecord> records;
   final VoidCallback onManage;
+  final VoidCallback onBackfill;
+  final VoidCallback onOpenMap;
   final ValueChanged<PilgrimageVisitRecord> onOpenRecord;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final backfill = TextButton.icon(
+      key: const ValueKey('profile-backfill'),
+      onPressed: onBackfill,
+      icon: const Icon(Icons.add_photo_alternate_outlined, size: 18),
+      label: Text(l10n.backfillTitle),
+    );
     if (records.isEmpty) {
-      return _EmptyState(
-        icon: Icons.directions_walk,
-        message: l10n.profileEmptyFootprints,
+      return Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          _EmptyState(
+            icon: Icons.directions_walk,
+            message: l10n.profileEmptyFootprints,
+          ),
+          const SizedBox(height: 12),
+          backfill,
+        ],
       );
     }
     return ListView.separated(
@@ -339,20 +515,26 @@ class _FootprintsTab extends StatelessWidget {
       separatorBuilder: (context, index) => const SizedBox(height: 10),
       itemBuilder: (context, index) {
         if (index == 0) {
-          return Align(
-            alignment: Alignment.centerRight,
-            child: TextButton.icon(
-              onPressed: onManage,
-              icon: const Icon(Icons.tune, size: 18),
-              label: Text(l10n.profileManageRecords),
-            ),
+          return Wrap(
+            alignment: WrapAlignment.end,
+            children: [
+              TextButton.icon(
+                key: const ValueKey('profile-footprint-map'),
+                onPressed: onOpenMap,
+                icon: const Icon(Icons.map_outlined, size: 18),
+                label: Text(l10n.footprintMapTitle),
+              ),
+              backfill,
+              TextButton.icon(
+                onPressed: onManage,
+                icon: const Icon(Icons.tune, size: 18),
+                label: Text(l10n.profileManageRecords),
+              ),
+            ],
           );
         }
         final record = records[index - 1];
-        return _RecordRow(
-          record: record,
-          onTap: () => onOpenRecord(record),
-        );
+        return _RecordRow(record: record, onTap: () => onOpenRecord(record));
       },
     );
   }
@@ -475,33 +657,116 @@ class _WorksTab extends StatelessWidget {
 }
 
 class _CitiesTab extends StatelessWidget {
-  const _CitiesTab({required this.cityCounts});
+  const _CitiesTab({required this.cities});
 
-  final Map<String, int> cityCounts;
+  final List<CityProgress> cities;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    if (cityCounts.isEmpty) {
+    if (cities.isEmpty) {
       return _EmptyState(
         icon: Icons.location_city_outlined,
         message: l10n.profileEmptyCities,
       );
     }
-    final entries = cityCounts.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
-    return ListView.separated(
+    final lit = cities.where((c) => c.lit).length;
+    return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
-      itemCount: entries.length,
-      separatorBuilder: (context, index) => const SizedBox(height: 8),
-      itemBuilder: (context, index) {
-        final entry = entries[index];
-        return _CountRow(
-          icon: Icons.location_city_outlined,
-          title: entry.key,
-          countLabel: l10n.profileCheckinTimes(entry.value),
-        );
-      },
+      children: [
+        Text(
+          l10n.profileCitiesLit(lit, cities.length),
+          key: const ValueKey('profile-cities-lit'),
+          style: const TextStyle(
+            color: AppColors.textSecondary,
+            fontSize: 13,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0,
+          ),
+        ),
+        const SizedBox(height: 8),
+        for (final city in cities) ...[
+          _CityProgressRow(city: city),
+          const SizedBox(height: 8),
+        ],
+      ],
+    );
+  }
+}
+
+class _CityProgressRow extends StatelessWidget {
+  const _CityProgressRow({required this.city});
+
+  final CityProgress city;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final color = city.lit ? AppColors.accent : AppColors.textSecondary;
+    return Container(
+      key: ValueKey('profile-city-${city.city}'),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(
+                city.lit ? Icons.location_city : Icons.location_city_outlined,
+                size: 20,
+                color: color,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  city.city,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0,
+                    color: city.lit ? null : AppColors.textSecondary,
+                  ),
+                ),
+              ),
+              Text(
+                l10n.profileCityPoints(city.visited, city.total),
+                style: const TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 13,
+                  letterSpacing: 0,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: city.fraction,
+              minHeight: 6,
+              color: AppColors.accent,
+              backgroundColor: AppColors.border,
+            ),
+          ),
+          if (city.checkins > 0) ...[
+            const SizedBox(height: 6),
+            Text(
+              l10n.profileCheckinTimes(city.checkins),
+              style: const TextStyle(
+                color: AppColors.textSecondary,
+                fontSize: 12,
+                letterSpacing: 0,
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }

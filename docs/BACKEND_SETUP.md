@@ -1,0 +1,129 @@
+# 账号、收藏同步与投稿：后端配置
+
+App 端已经写好，用的是 [Supabase](https://supabase.com) 的 REST 接口（邮箱验证码登录、Postgres、Storage），没有引入 SDK。
+没配置时，账号页显示「账号服务还没有配置」，收藏和投稿都只存在本机，其他功能不受影响。
+
+## 1. 建项目
+
+1. 在 Supabase 新建项目（免费档够用：5 万月活、500 MB 数据库、1 GB 文件）。
+2. **Authentication → Providers → Email**：打开 Email，关闭「Confirm email」以外不用改。
+3. **Authentication → Email Templates → Magic Link**：把正文改成显示验证码，例如：
+   `你的 anitrip 登录验证码是 {{ .Token }}，10 分钟内有效。`
+   （App 用 6 位验证码登录，不用点链接。）
+4. 正式上线前在 **Authentication → SMTP Settings** 配自己的发信服务；Supabase 自带的发信每小时只有几封。
+
+## 2. 建表（SQL Editor 里整段执行）
+
+```sql
+-- 收藏：每个用户一行，整份 JSON
+create table public.favorites (
+  user_id uuid primary key references auth.users on delete cascade,
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.favorites enable row level security;
+create policy "own favorites" on public.favorites
+  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- 投稿
+create table public.submissions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users on delete set null,
+  client_id text not null,
+  name text not null check (char_length(name) between 1 and 60),
+  work_title text not null check (char_length(work_title) between 1 and 80),
+  bangumi_id bigint,
+  lat double precision not null check (lat between -90 and 90),
+  lng double precision not null check (lng between -180 and 180),
+  episode text check (char_length(episode) <= 40),
+  note text check (char_length(note) <= 300),
+  photo_path text,
+  status text not null default 'pending'
+    check (status in ('pending', 'approved', 'rejected')),
+  created_at timestamptz not null default now(),
+  unique (user_id, client_id)
+);
+alter table public.submissions enable row level security;
+-- 只能看自己的、只能以自己的身份新建、新建时只能是 pending
+create policy "read own submissions" on public.submissions
+  for select using (auth.uid() = user_id);
+create policy "insert own submissions" on public.submissions
+  for insert with check (auth.uid() = user_id and status = 'pending');
+-- 没有 update / delete 策略：用户不能改审核结果。审核在后台用 service role 做。
+
+-- 注销账号：删掉 auth 用户；收藏随之删除，投稿的 user_id 置空（匿名保留），
+-- 未审核的投稿一起删除。
+create or replace function public.delete_my_account()
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  delete from public.submissions
+    where user_id = auth.uid() and status = 'pending';
+  delete from storage.objects
+    where bucket_id = 'submission-photos'
+      and (storage.foldername(name))[1] = auth.uid()::text;
+  delete from auth.users where id = auth.uid();
+end;
+$$;
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;
+```
+
+### 采纳的投稿给所有人看（地图「社区投稿地点」图层）
+
+```sql
+-- 只露出地点信息，不露出投稿人和照片路径
+create view public.public_spots as
+  select id, name, work_title, bangumi_id, lat, lng, episode, note
+  from public.submissions
+  where status = 'approved';
+grant select on public.public_spots to anon, authenticated;
+```
+
+App 每 6 小时最多读一次，读到的结果存在本机，离线也能显示。
+
+## 3. 照片桶
+
+**Storage → New bucket**：名字 `submission-photos`，**不公开**，大小上限 5 MB，类型 `image/jpeg`。然后执行：
+
+```sql
+create policy "upload own photos" on storage.objects
+  for insert to authenticated
+  with check (
+    bucket_id = 'submission-photos'
+    and (storage.foldername(name))[1] = auth.uid()::text
+  );
+create policy "overwrite own photos" on storage.objects
+  for update to authenticated
+  using (
+    bucket_id = 'submission-photos'
+    and (storage.foldername(name))[1] = auth.uid()::text
+  );
+```
+
+## 4. 打包时填入地址
+
+在 **Project Settings → API** 复制 Project URL 和 `anon` public key（这个 key 本来就是公开的，权限靠上面的 RLS 控制；**不要**用 `service_role` key）。
+
+```bash
+flutter build ipa \
+  --dart-define=ANITRIP_SUPABASE_URL=https://xxxx.supabase.co \
+  --dart-define=ANITRIP_SUPABASE_ANON_KEY=eyJ...
+```
+
+Xcode 直接运行时，在 Scheme → Run → Arguments 里加同样的 `--dart-define`，或用 `flutter run` 带上。
+
+## 5. 审核投稿
+
+在 **Table Editor → submissions** 里把 `status` 改成 `approved` 或 `rejected`，App 下次打开「我的投稿」就会显示结果。
+照片在 Storage 里按 `用户id/本地id.jpg` 存放。改成 `approved` 的投稿会通过 `public_spots` 视图出现在所有人的地图上（紫色圆点，图层面板可关）。
+
+## 6. 上架前要处理的
+
+- **App Store 5.1.1(v)**：App 内能注册，就必须能在 App 内注销 —— 已做（账号页「注销账号」，调用 `delete_my_account`）。
+- **隐私说明**：`docs/legal/privacy_policy.html` 已加邮箱、收藏、投稿三项；App Store Connect 的「App 隐私」问卷要同步勾选「电子邮件地址」「用户内容（照片）」「精确位置（投稿坐标）」，用途为「App 功能」，关联用户身份。
+- **登录凭证**存放在 App 沙盒内的 JSON 文件（与其他数据同级），没有放进 Keychain。要更安全可以加 `flutter_secure_storage`。
+- 只做了邮箱验证码登录。若以后加微信、Google 等第三方登录，App Store 要求同时提供「通过 Apple 登录」。

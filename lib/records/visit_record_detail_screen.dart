@@ -19,6 +19,7 @@ import '../widgets/reference_image_source_stub.dart'
     if (dart.library.io) '../widgets/reference_image_source_io.dart';
 import 'comparison_export_config.dart';
 import 'comparison_export_sheet.dart';
+import 'photo_compare_slider.dart';
 import 'point_visit_records_screen.dart';
 import 'visit_record_file_ops_stub.dart'
     if (dart.library.io) 'visit_record_file_ops_io.dart';
@@ -125,7 +126,7 @@ class _VisitRecordDetailScreenState extends State<VisitRecordDetailScreen> {
             children: [
               _DetailRow(
                 icon: Icons.schedule,
-                  label: l10n.comparisonMetaCapturedAt,
+                label: l10n.comparisonMetaCapturedAt,
                 value: _formatDateTime(_record.capturedAt),
               ),
               if (resolvedPoint != null) ...[
@@ -298,9 +299,9 @@ class _VisitRecordDetailScreenState extends State<VisitRecordDetailScreen> {
     final l10n = AppLocalizations.of(context)!;
     final capturedPath = resolveVisitRecordDisplayPhotoPath(_record);
     if (capturedPath == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.comparisonErrCapturedUnavailable)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.comparisonErrCapturedUnavailable)),
+      );
       return;
     }
 
@@ -328,9 +329,9 @@ class _VisitRecordDetailScreenState extends State<VisitRecordDetailScreen> {
 
     final repository = widget.controller.repository;
     if (repository == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(l10n.recordDetailExportPrefUnsupported)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.recordDetailExportPrefUnsupported)),
+      );
       return;
     }
 
@@ -422,26 +423,70 @@ class _VisitRecordDetailScreenState extends State<VisitRecordDetailScreen> {
         }
       }
 
-      addZeroBased(l10n.gradingBrightness, params.brightness, defaults.brightness);
+      addZeroBased(
+        l10n.gradingBrightness,
+        params.brightness,
+        defaults.brightness,
+      );
       addZeroBased(l10n.gradingExposure, params.exposure, defaults.exposure);
       addZeroBased(l10n.gradingContrast, params.contrast, defaults.contrast);
-      addZeroBased(l10n.gradingSaturation, params.saturation, defaults.saturation);
-      addZeroBased(l10n.gradingTemperature, params.temperature, defaults.temperature);
+      addZeroBased(
+        l10n.gradingSaturation,
+        params.saturation,
+        defaults.saturation,
+      );
+      addZeroBased(
+        l10n.gradingTemperature,
+        params.temperature,
+        defaults.temperature,
+      );
       addZeroBased(l10n.gradingTint, params.tint, defaults.tint);
-      addZeroBased(l10n.gradingHighlights, params.highlights, defaults.highlights);
+      addZeroBased(
+        l10n.gradingHighlights,
+        params.highlights,
+        defaults.highlights,
+      );
       addZeroBased(l10n.gradingShadows, params.shadows, defaults.shadows);
-      addZeroBased(l10n.gradingRedShadow, params.redShadowCurve, defaults.redShadowCurve);
-      addZeroBased(l10n.gradingRedMid, params.redMidCurve, defaults.redMidCurve);
-      addZeroBased(l10n.gradingRedHighlight, params.redHighlightCurve, defaults.redHighlightCurve);
-      addZeroBased(l10n.gradingGreenShadow, params.greenShadowCurve, defaults.greenShadowCurve);
-      addZeroBased(l10n.gradingGreenMid, params.greenMidCurve, defaults.greenMidCurve);
+      addZeroBased(
+        l10n.gradingRedShadow,
+        params.redShadowCurve,
+        defaults.redShadowCurve,
+      );
+      addZeroBased(
+        l10n.gradingRedMid,
+        params.redMidCurve,
+        defaults.redMidCurve,
+      );
+      addZeroBased(
+        l10n.gradingRedHighlight,
+        params.redHighlightCurve,
+        defaults.redHighlightCurve,
+      );
+      addZeroBased(
+        l10n.gradingGreenShadow,
+        params.greenShadowCurve,
+        defaults.greenShadowCurve,
+      );
+      addZeroBased(
+        l10n.gradingGreenMid,
+        params.greenMidCurve,
+        defaults.greenMidCurve,
+      );
       addZeroBased(
         l10n.gradingGreenHighlight,
         params.greenHighlightCurve,
         defaults.greenHighlightCurve,
       );
-      addZeroBased(l10n.gradingBlueShadow, params.blueShadowCurve, defaults.blueShadowCurve);
-      addZeroBased(l10n.gradingBlueMid, params.blueMidCurve, defaults.blueMidCurve);
+      addZeroBased(
+        l10n.gradingBlueShadow,
+        params.blueShadowCurve,
+        defaults.blueShadowCurve,
+      );
+      addZeroBased(
+        l10n.gradingBlueMid,
+        params.blueMidCurve,
+        defaults.blueMidCurve,
+      );
       addZeroBased(
         l10n.gradingBlueHighlight,
         params.blueHighlightCurve,
@@ -458,7 +503,7 @@ class _VisitRecordDetailScreenState extends State<VisitRecordDetailScreen> {
   }
 }
 
-class _RecordComparisonPanel extends StatelessWidget {
+class _RecordComparisonPanel extends StatefulWidget {
   const _RecordComparisonPanel({
     required this.record,
     required this.referenceImagePath,
@@ -470,30 +515,75 @@ class _RecordComparisonPanel extends StatelessWidget {
   final String? referenceImageUrl;
 
   @override
+  State<_RecordComparisonPanel> createState() => _RecordComparisonPanelState();
+}
+
+class _RecordComparisonPanelState extends State<_RecordComparisonPanel> {
+  var _slider = false;
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final photoPath = resolveVisitRecordDisplayPhotoPath(record);
+    final photoPath = resolveVisitRecordDisplayPhotoPath(widget.record);
+    void openReference() => ImageViewerScreen.show(
+      context,
+      filePath: widget.referenceImagePath,
+      imageUrl: widget.referenceImageUrl,
+    );
+    void openPhoto() => ImageViewerScreen.show(context, filePath: photoPath);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _RecordImageTile(
-          label: l10n.labelReference,
-          child: _RecordReferencePhoto(
-            path: referenceImagePath,
-            url: referenceImageUrl,
-          ),
-          onTap: () => ImageViewerScreen.show(
-            context,
-            filePath: referenceImagePath,
-            imageUrl: referenceImageUrl,
-          ),
+        SegmentedButton<bool>(
+          key: const ValueKey('record-compare-mode'),
+          showSelectedIcon: false,
+          segments: [
+            ButtonSegment(
+              value: false,
+              icon: const Icon(Icons.view_agenda_outlined, size: 16),
+              label: Text(l10n.recordCompareStacked),
+            ),
+            ButtonSegment(
+              value: true,
+              icon: const Icon(Icons.compare, size: 16),
+              label: Text(l10n.recordCompareSlider),
+            ),
+          ],
+          selected: {_slider},
+          onSelectionChanged: (value) => setState(() => _slider = value.single),
         ),
         const SizedBox(height: 12),
-        _RecordImageTile(
-          label: l10n.recordDetailCapturedPhoto,
-          child: VisitRecordPhoto(path: photoPath, fit: BoxFit.contain),
-          onTap: () => ImageViewerScreen.show(context, filePath: photoPath),
-        ),
+        if (_slider)
+          PhotoCompareSlider(
+            key: const ValueKey('record-compare-slider'),
+            referenceLabel: l10n.labelReference,
+            photoLabel: l10n.recordDetailCapturedPhoto,
+            semanticsLabel: l10n.recordCompareSlider,
+            reference: _RecordReferencePhoto(
+              path: widget.referenceImagePath,
+              url: widget.referenceImageUrl,
+              fit: BoxFit.cover,
+            ),
+            photo: VisitRecordPhoto(path: photoPath, fit: BoxFit.cover),
+            onTapReference: openReference,
+            onTapPhoto: openPhoto,
+          )
+        else ...[
+          _RecordImageTile(
+            label: l10n.labelReference,
+            onTap: openReference,
+            child: _RecordReferencePhoto(
+              path: widget.referenceImagePath,
+              url: widget.referenceImageUrl,
+            ),
+          ),
+          const SizedBox(height: 12),
+          _RecordImageTile(
+            label: l10n.recordDetailCapturedPhoto,
+            onTap: openPhoto,
+            child: VisitRecordPhoto(path: photoPath, fit: BoxFit.contain),
+          ),
+        ],
       ],
     );
   }
@@ -543,16 +633,21 @@ class _RecordImageTile extends StatelessWidget {
 }
 
 class _RecordReferencePhoto extends StatelessWidget {
-  const _RecordReferencePhoto({required this.path, required this.url});
+  const _RecordReferencePhoto({
+    required this.path,
+    required this.url,
+    this.fit = BoxFit.contain,
+  });
 
   final String? path;
   final String? url;
+  final BoxFit fit;
 
   @override
   Widget build(BuildContext context) {
     final localPath = path;
     if (referenceImageLocalPathCanDisplay(localPath)) {
-      return VisitRecordPhoto(path: localPath!, fit: BoxFit.contain);
+      return VisitRecordPhoto(path: localPath!, fit: fit);
     }
 
     final imageUrl = url;
@@ -560,7 +655,7 @@ class _RecordReferencePhoto extends StatelessWidget {
       return AnitabiNetworkImage(
         url: imageUrl,
         imageSource: AnitabiImageSourceScope.of(context),
-        fit: BoxFit.contain,
+        fit: fit,
         loadingBuilder: (_) {
           return const _RecordReferencePlaceholder(
             state: ReferenceImagePlaceholderState.loading,

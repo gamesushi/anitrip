@@ -106,6 +106,11 @@ AniTrip（以下简称「本应用」）由独立开发者 BilyHurington 开发�
 - **最近车站名称**：OpenStreetMap Overpass API（用于推断巡礼点最近车站）。
 - **地图瓦片**：默认使用 OpenFreeMap / OpenStreetMap 系列瓦片源；你也可以在设置中
   切换为自定义 XYZ 或 MapLibre 样式源。
+- **步行路线**：仅当你点击「缓存步行路线」或使用 App 内导航时，站点和你的位置坐标会发送到
+  Valhalla 路线服务（默认 valhalla1.openstreetmap.de）。
+- **账号（可选）**：登录后，邮箱、昵称和收藏保存在我们的账号服务（Supabase）。不登录则不发送。
+- **投稿（可选）**：投稿的地点名称、作品、坐标、说明和可选照片会连同账号发送给我们审核；
+  采纳的地点信息可能以 CC BY-NC-SA 4.0 公开，照片仅用于审核。可在 App 内注销账号。
 
 上述服务各自适用其自身的隐私政策与服务条款。切换地图源后，瓦片请求将发往你所配置的服务商。
 
@@ -253,6 +258,15 @@ your approximate region from it. Nothing else identifying you is sent.
 - **Nearest station names**: the OpenStreetMap Overpass API.
 - **Map tiles**: OpenFreeMap / OpenStreetMap tile sources by default; you can switch
   to a custom XYZ or MapLibre style URL in Settings.
+- **Walking routes**: only when you cache walking routes or navigate in the app, the
+  coordinates of the stops and your position are sent to a Valhalla routing service
+  (valhalla1.openstreetmap.de by default).
+- **Account (optional)**: when signed in, your email, nickname and favorites are stored
+  by our account service (Supabase). Nothing is sent without an account.
+- **Submissions (optional)**: a submitted spot (name, work, coordinates, notes, optional
+  photo) is sent with your account for review; accepted spot details may be published
+  under CC BY-NC-SA 4.0, photos are only used for review. You can delete your account
+  in the app.
 
 Each service is governed by its own privacy policy and terms. Once you switch map
 sources, tile requests go to the provider you configured.

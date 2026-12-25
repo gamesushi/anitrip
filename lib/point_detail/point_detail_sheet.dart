@@ -8,7 +8,10 @@ import '../data/user_reference_image_stub.dart'
     if (dart.library.io) '../data/user_reference_image_io.dart';
 import '../widgets/snackbar_helper.dart';
 import 'anchor_correction_sheet.dart';
+import '../favorites/favorite_button.dart';
+import '../favorites/favorites_store.dart';
 import '../map/map_navigation_launcher.dart';
+import '../map/navigation_chooser.dart';
 import '../plan/pilgrimage_models.dart';
 import '../plan/plan_group_utils.dart';
 import '../records/visit_record_photo_stub.dart'
@@ -40,8 +43,16 @@ class PointDetailSheet extends StatelessWidget {
     this.navigationLauncher = const MapNavigationLauncher(),
     this.repository,
     this.planId,
+    this.settings,
+    this.plan,
     super.key,
   });
+
+  /// When given, "navigate" also offers navigation inside the app.
+  final AppSettings? settings;
+
+  /// The point's plan, so a whole group can be navigated in order.
+  final PilgrimagePlan? plan;
 
   final PilgrimagePoint point;
   final VisitStatus status;
@@ -89,6 +100,8 @@ class PointDetailSheet extends StatelessWidget {
     NavigationApp navigationApp = NavigationApp.googleMaps,
     PilgrimageRepository? repository,
     String? planId,
+    AppSettings? settings,
+    PilgrimagePlan? plan,
   }) {
     return showModalBottomSheet<void>(
       context: context,
@@ -113,6 +126,8 @@ class PointDetailSheet extends StatelessWidget {
           navigationApp: navigationApp,
           repository: repository,
           planId: planId,
+          settings: settings,
+          plan: plan,
         );
       },
     );
@@ -152,6 +167,21 @@ class PointDetailSheet extends StatelessWidget {
   }
 
   Future<void> _openNavigation(BuildContext context) async {
+    final appSettings = settings;
+    if (appSettings != null) {
+      await chooseNavigation(
+        context,
+        point: point,
+        settings: appSettings,
+        plan: plan,
+        openExternal: () => _openExternalNavigation(context),
+      );
+      return;
+    }
+    await _openExternalNavigation(context);
+  }
+
+  Future<void> _openExternalNavigation(BuildContext context) async {
     final opened = await navigationLauncher.openWalking(point, navigationApp);
     if (!opened && context.mounted) {
       ScaffoldMessenger.of(context).showReplacingSnackBar(
@@ -244,8 +274,19 @@ class PointDetailSheet extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _StatusBadge(status: status),
-                          const SizedBox(height: 8),
+                          Row(
+                            children: [
+                              _StatusBadge(status: status),
+                              const Spacer(),
+                              FavoriteButton(
+                                point: FavoritePoint.fromPoint(
+                                  point,
+                                  planId: planId,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 4),
                           CopyableText(
                             text: point.name,
                             copyLabel: AppLocalizations.of(context)!.copyLabelPointName,

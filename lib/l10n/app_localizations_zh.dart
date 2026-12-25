@@ -4188,6 +4188,657 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get tripPlannerNote => '按直线距离 × 绕行系数 ÷ 平均速度估算，未含爬升、路况与营业时间，请自行留余量。';
+
+  @override
+  String get recordCompareStacked => '上下对比';
+
+  @override
+  String get recordCompareSlider => '滑动对比';
+
+  @override
+  String get cameraGuidesTooltip => '构图线（关/九宫格/加对角线）';
+
+  @override
+  String get routeCacheTooltip => '缓存步行路线（离线可用）';
+
+  @override
+  String get routeCacheConfirmTitle => '缓存步行路线';
+
+  @override
+  String routeCacheConfirmBody(String host) {
+    return '会把各站点的坐标发送到 $host 来获取步行路线，只在你点“开始”时发送。路线存到本机，之后无网络也能显示。';
+  }
+
+  @override
+  String get routeCacheConfirmAction => '开始';
+
+  @override
+  String get routeCacheRunning => '正在缓存步行路线…';
+
+  @override
+  String routeCacheDone(int cached, int requested) {
+    return '已缓存 $cached/$requested 段步行路线';
+  }
+
+  @override
+  String routeCachePartial(int cached, int requested) {
+    return '只缓存了 $cached/$requested 段，可稍后重试';
+  }
+
+  @override
+  String get navSheetInApp => 'App 内导航';
+
+  @override
+  String get navSheetExternal => '用外部地图 App 导航';
+
+  @override
+  String navTitle(String name) {
+    return '导航到 $name';
+  }
+
+  @override
+  String get navLocating => '正在定位…';
+
+  @override
+  String get navRouting => '正在规划路线…';
+
+  @override
+  String navRouteFailed(String reason) {
+    return '无法规划路线：$reason';
+  }
+
+  @override
+  String get navRetry => '重试';
+
+  @override
+  String get navOfflineRoute => '离线路线（来自缓存）';
+
+  @override
+  String navRemaining(String distance) {
+    return '剩余 $distance';
+  }
+
+  @override
+  String navEta(String minutes) {
+    return '约 $minutes 分钟';
+  }
+
+  @override
+  String get navOffRoute => '偏离路线，正在重新规划…';
+
+  @override
+  String navArrived(String name) {
+    return '已到达 $name';
+  }
+
+  @override
+  String get navDone => '完成';
+
+  @override
+  String get navEnd => '结束导航';
+
+  @override
+  String get navExternal => '外部地图';
+
+  @override
+  String get navRecenter => '回到当前位置';
+
+  @override
+  String navDistanceM(String meters) {
+    return '$meters 米';
+  }
+
+  @override
+  String navDistanceKm(String km) {
+    return '$km 公里';
+  }
+
+  @override
+  String get navNoOfflineRoute => '没有网络，也没有可用的缓存路线。';
+
+  @override
+  String get planOfflinePrep => '离线准备';
+
+  @override
+  String get offlinePrepTitle => '离线准备';
+
+  @override
+  String offlinePrepIntro(String host) {
+    return '按组下载参考大图和步行路线，出发后没网也能用。步行路线会把站点坐标发送到 $host。';
+  }
+
+  @override
+  String get offlinePrepNoGroups => '还没有分组。先把点位分组，再来准备离线。';
+
+  @override
+  String get offlinePrepRefsReady => '参考图：已齐';
+
+  @override
+  String offlinePrepRefsMissing(int count) {
+    return '参考图：缺 $count 张';
+  }
+
+  @override
+  String get offlinePrepRoutesUnsupported => '步行路线：此设备不支持保存';
+
+  @override
+  String get offlinePrepRoutesNone => '步行路线：组内不足两个点';
+
+  @override
+  String get offlinePrepRoutesReady => '步行路线：已齐';
+
+  @override
+  String offlinePrepRoutesMissing(int missing, int total) {
+    return '步行路线：缺 $missing/$total 段';
+  }
+
+  @override
+  String get offlinePrepMapNotAllowed => '地图：当前底图不允许离线保存（可在设置里改用自有 XYZ 源并开启缓存）';
+
+  @override
+  String get offlinePrepMapTooLarge => '地图：范围太大，不下载';
+
+  @override
+  String offlinePrepMapTiles(int tiles, String size) {
+    return '地图：约 $tiles 张瓦片（$size）';
+  }
+
+  @override
+  String get offlinePrepRun => '准备';
+
+  @override
+  String offlinePrepStepRefs(int done, int total) {
+    return '正在下载参考图 $done/$total';
+  }
+
+  @override
+  String get offlinePrepStepRoutes => '正在缓存步行路线…';
+
+  @override
+  String offlinePrepStepMap(int done, int total) {
+    return '正在下载地图 $done/$total';
+  }
+
+  @override
+  String get offlinePrepDone => '这一组已可离线使用';
+
+  @override
+  String get offlinePrepPartial => '部分内容没下载成功，可再点一次「准备」';
+
+  @override
+  String get mapLayersTitle => '图层';
+
+  @override
+  String get mapLayerThumbnails => '显示参考图缩略图';
+
+  @override
+  String get mapLayerRoutes => '显示行程路线';
+
+  @override
+  String get mapLayerRoutesHint => '只选中一个计划时显示';
+
+  @override
+  String get mapLayerHideCompleted => '隐藏已完成的点位';
+
+  @override
+  String get mapLayerGpsTrack => '显示 GPS 轨迹';
+
+  @override
+  String mapClusterSemantics(int count, int done) {
+    return '$count 个点位，其中 $done 个已完成，点击放大';
+  }
+
+  @override
+  String profileCitiesLit(int lit, int total) {
+    return '已点亮 $lit/$total 座城市';
+  }
+
+  @override
+  String profileCityPoints(int visited, int total) {
+    return '$visited/$total 个点位';
+  }
+
+  @override
+  String get backfillTitle => '从相册补打卡';
+
+  @override
+  String get backfillIntro =>
+      '选择以前在巡礼点拍的照片。照片里有位置信息时，会自动匹配 150 米内最近的点位；也可以点照片自己选点位。';
+
+  @override
+  String get backfillAddPhotos => '选择照片';
+
+  @override
+  String get backfillMarkComplete => '同时把点位标为已完成';
+
+  @override
+  String get backfillChoosePoint => '选择点位';
+
+  @override
+  String backfillMatched(int meters) {
+    return '按照片位置匹配，相距 $meters 米';
+  }
+
+  @override
+  String get backfillChosen => '手动选择的点位';
+
+  @override
+  String get backfillNoLocation => '照片没有位置信息，点这里选点位';
+
+  @override
+  String get backfillNoNearby => '附近 150 米内没有点位，点这里选点位';
+
+  @override
+  String backfillSave(int count) {
+    return '补打卡 $count 张';
+  }
+
+  @override
+  String backfillSaved(int saved, int total) {
+    return '已补打卡 $saved/$total 张';
+  }
+
+  @override
+  String get favoriteAdd => '收藏';
+
+  @override
+  String get favoriteRemove => '取消收藏';
+
+  @override
+  String get favoriteAdded => '已收藏';
+
+  @override
+  String get favoriteRemoved => '已取消收藏';
+
+  @override
+  String favoritesTabWorks(int count) {
+    return '作品 $count';
+  }
+
+  @override
+  String favoritesTabPoints(int count) {
+    return '地点 $count';
+  }
+
+  @override
+  String get favoritesEmptyWorks => '还没有收藏作品。在探索页点作品封面上的 ♡ 收藏。';
+
+  @override
+  String get favoritesEmptyPoints => '还没有收藏地点。在地图或点位详情里点 ♡ 收藏。';
+
+  @override
+  String favoritesSummary(int works, int points) {
+    return '$works 部作品 · $points 个地点';
+  }
+
+  @override
+  String get exploreFeaturedLabel => '精选';
+
+  @override
+  String exploreFeaturedPoints(int count) {
+    return '$count 个地点';
+  }
+
+  @override
+  String get exploreTagline => '发现动画里的真实场景';
+
+  @override
+  String get exploreFavorites => '我的收藏';
+
+  @override
+  String get profileSignInPrompt => '登录后可同步收藏、投稿新地点';
+
+  @override
+  String get accountTitle => '账号';
+
+  @override
+  String get accountNotConfigured =>
+      '账号服务还没有配置，暂时只能在本机使用。投稿会先保存在手机上，配置好后登录即可发送。';
+
+  @override
+  String get accountSignInIntro =>
+      '用邮箱登录，不需要密码。我们会把 6 位验证码发到你的邮箱。登录后可以同步收藏、投稿新的巡礼地点。';
+
+  @override
+  String get accountEmail => '邮箱';
+
+  @override
+  String get accountCode => '验证码';
+
+  @override
+  String get accountSendCode => '发送验证码';
+
+  @override
+  String get accountResend => '重新发送';
+
+  @override
+  String get accountSignIn => '登录';
+
+  @override
+  String get accountInvalidEmail => '请输入正确的邮箱';
+
+  @override
+  String accountCodeSent(String email) {
+    return '验证码已发到 $email';
+  }
+
+  @override
+  String get accountSignedIn => '已登录，收藏已同步';
+
+  @override
+  String get accountOffline => '连不上服务器，请检查网络后再试';
+
+  @override
+  String accountError(String message) {
+    return '出错了：$message';
+  }
+
+  @override
+  String get accountNickname => '昵称';
+
+  @override
+  String get accountNicknameHint => '投稿时显示的名字';
+
+  @override
+  String get accountNoNickname => '未设置昵称';
+
+  @override
+  String get accountSave => '保存';
+
+  @override
+  String get accountSyncFavorites => '同步收藏';
+
+  @override
+  String get accountSyncHint => '合并本机和账号里的收藏';
+
+  @override
+  String accountLastSynced(String time) {
+    return '上次同步 $time';
+  }
+
+  @override
+  String get accountSynced => '收藏已同步';
+
+  @override
+  String get accountSignOut => '退出登录';
+
+  @override
+  String get accountDeleteTitle => '注销账号';
+
+  @override
+  String get accountDeleteBody =>
+      '会删除服务器上的账号、同步的收藏和未审核的投稿。已采纳的投稿会匿名保留。本机的计划、收藏和打卡不受影响。此操作不能撤销。';
+
+  @override
+  String get accountDeleteConfirm => '注销';
+
+  @override
+  String get accountDeleted => '账号已注销';
+
+  @override
+  String get submissionsTitle => '我的投稿';
+
+  @override
+  String get submissionsSubtitle => '补充地图上还没有的巡礼地点';
+
+  @override
+  String get submissionsEmpty => '还没有投稿。发现地图上没有的巡礼地点？点右下角投稿。';
+
+  @override
+  String submissionsNeedSignIn(int count) {
+    return '有 $count 条投稿在等待发送，登录后会自动发送';
+  }
+
+  @override
+  String get submissionQueued => '待发送';
+
+  @override
+  String get submissionSent => '审核中';
+
+  @override
+  String get submissionApproved => '已采纳';
+
+  @override
+  String get submissionRejected => '未采纳';
+
+  @override
+  String get submitTitle => '投稿新地点';
+
+  @override
+  String get submitIntro => '告诉我们一个还没收录的巡礼地点。审核通过后会加入公共地图。';
+
+  @override
+  String get submitName => '地点名称';
+
+  @override
+  String get submitWork => '作品名';
+
+  @override
+  String get submitLocation => '位置';
+
+  @override
+  String get submitDragHint => '拖动地图，让红色图钉对准地点。';
+
+  @override
+  String get submitEpisode => '出现的集数或时间（选填）';
+
+  @override
+  String get submitNote => '补充说明（选填）';
+
+  @override
+  String get submitAddPhoto => '添加现场照片（选填）';
+
+  @override
+  String get submitChangePhoto => '更换照片';
+
+  @override
+  String get submitLicense => '提交即表示你同意地点信息以 CC BY-NC-SA 4.0 公开，照片仅用于审核。';
+
+  @override
+  String get submitSend => '提交';
+
+  @override
+  String get submitRequired => '必填';
+
+  @override
+  String get submitSent => '已提交，等待审核';
+
+  @override
+  String get submitQueued => '已保存，登录后会自动发送';
+
+  @override
+  String get routingServiceTitle => '步行路线服务';
+
+  @override
+  String get routingServiceHint => '留空使用默认的公共 Valhalla 服务。也可以填你自建的服务地址。';
+
+  @override
+  String get routingServiceInvalid => '请输入以 http:// 或 https:// 开头的完整地址';
+
+  @override
+  String get routingServiceSaved => '已保存路线服务地址';
+
+  @override
+  String get routingServiceReset => '恢复默认';
+
+  @override
+  String navNextStop(String name) {
+    return '下一站：$name';
+  }
+
+  @override
+  String navStopProgress(int current, int total) {
+    return '第 $current/$total 站';
+  }
+
+  @override
+  String navSheetGroup(int count) {
+    return '按顺序导航本组（$count 站）';
+  }
+
+  @override
+  String get comparisonBorderColorWork => '作品色';
+
+  @override
+  String get footprintMapTitle => '足迹地图';
+
+  @override
+  String get footprintMapEmpty => '还没有打卡记录。打卡后可以在这里按日期回顾走过的地方。';
+
+  @override
+  String footprintMapAll(int count) {
+    return '全部 · $count 次打卡';
+  }
+
+  @override
+  String footprintMapDay(int count) {
+    return '这一天 $count 次打卡，按时间顺序编号';
+  }
+
+  @override
+  String get footprintMapAllDays => '全部';
+
+  @override
+  String get favoriteImportTitle => '导入收藏';
+
+  @override
+  String get favoriteImportIntro =>
+      '从 Bangumi 或 AniList 读取你公开的动画列表，加入收藏作品。只发送用户名，不需要登录。';
+
+  @override
+  String get favoriteImportUser => '用户名或 ID';
+
+  @override
+  String get favoriteImportWish => '想看';
+
+  @override
+  String get favoriteImportWatching => '在看';
+
+  @override
+  String get favoriteImportDoneList => '看过';
+
+  @override
+  String get favoriteImportRun => '导入';
+
+  @override
+  String favoriteImportDone(int added, int total) {
+    return '新增 $added 部作品（共读取 $total 部）';
+  }
+
+  @override
+  String get favoriteImportNotFound => '找不到这个用户，或列表没有公开';
+
+  @override
+  String get favoriteImportFailed => '读取失败，请稍后再试';
+
+  @override
+  String get favoriteImportAnilistNote =>
+      'AniList 的作品没有 Bangumi 编号，只能在收藏里查看，暂时不能直接在地图上定位。';
+
+  @override
+  String get mapLayerCommunity => '社区投稿地点';
+
+  @override
+  String get mapLayerCommunityHint => '其他人投稿并通过审核的地点';
+
+  @override
+  String get planLinkTitle => '从链接导入';
+
+  @override
+  String get planLinkTileDesc => '粘贴计划文件或 GitHub 发布页的链接';
+
+  @override
+  String get planLinkIntro =>
+      '粘贴一个 .sjhplan 计划文件的下载链接，或 GitHub 仓库、发布页的链接。下载后会先预览，确认后再导入。';
+
+  @override
+  String get planLinkLabel => '链接';
+
+  @override
+  String get planLinkPaste => '粘贴';
+
+  @override
+  String get planLinkGo => '下一步';
+
+  @override
+  String get planLinkChecking => '正在读取链接…';
+
+  @override
+  String get planLinkReading => '正在读取计划…';
+
+  @override
+  String planLinkDownloading(String received) {
+    return '已下载 $received';
+  }
+
+  @override
+  String planLinkDownloadingOf(String received, String total) {
+    return '已下载 $received / $total';
+  }
+
+  @override
+  String planLinkChooseAsset(String release) {
+    return '「$release」有多个文件，选一个导入';
+  }
+
+  @override
+  String get planLinkChooseInner => '压缩包里有多个计划，选一个导入';
+
+  @override
+  String get planLinkSupported =>
+      '支持：任意 https 下载链接；github.com/用户/仓库（最新发布）；发布页 /releases/tag/…；文件页 /blob/…。不支持本机或局域网地址。';
+
+  @override
+  String get planLinkErrEmpty => '请输入链接';
+
+  @override
+  String get planLinkErrInvalid => '无法识别这个链接';
+
+  @override
+  String get planLinkErrNotHttps => '只支持 https:// 开头的链接';
+
+  @override
+  String get planLinkErrNotPublic => '不支持本机或局域网地址';
+
+  @override
+  String get planLinkErrNotFound => '链接指向的文件不存在（HTTP 404）';
+
+  @override
+  String planLinkErrRefused(String code) {
+    return '服务器拒绝了下载（HTTP $code），请稍后再试';
+  }
+
+  @override
+  String planLinkErrHttp(String code) {
+    return '下载失败（HTTP $code）';
+  }
+
+  @override
+  String get planLinkErrReleaseNotFound =>
+      '没有找到这个发布。仓库可能是私有的、还没有发布，或只有预发布（请粘贴具体发布页的链接）';
+
+  @override
+  String get planLinkErrRateLimited => 'GitHub 请求太频繁，请稍后再试';
+
+  @override
+  String get planLinkErrReleaseUnreadable => 'GitHub 返回的发布信息无法读取';
+
+  @override
+  String get planLinkErrNoPlanFiles => '这个发布里没有 .sjhplan 或 .zip 文件';
+
+  @override
+  String planLinkErrTooLarge(String max) {
+    return '文件太大，超过 $max';
+  }
+
+  @override
+  String get planLinkErrNetwork => '下载失败，请检查网络后重试';
+
+  @override
+  String get planLinkErrNotAPlan => '下载的文件不是 anitrip 计划';
+
+  @override
+  String get planLinkErrUnavailable => '网页版不能从链接导入，请下载后用「导入文件」';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -8351,4 +9002,654 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get tripPlannerNote => '依直線距離 × 繞行係數 ÷ 平均速度估算，未含爬升、路況與營業時間，請自行保留彈性。';
+
+  @override
+  String get recordCompareStacked => '上下對比';
+
+  @override
+  String get recordCompareSlider => '滑動對比';
+
+  @override
+  String get cameraGuidesTooltip => '構圖線（關/九宮格/加對角線）';
+
+  @override
+  String get routeCacheTooltip => '快取步行路線（離線可用）';
+
+  @override
+  String get routeCacheConfirmTitle => '快取步行路線';
+
+  @override
+  String routeCacheConfirmBody(String host) {
+    return '會把各站點的座標傳送到 $host 來取得步行路線，只在你按「開始」時傳送。路線存在本機，之後沒有網路也能顯示。';
+  }
+
+  @override
+  String get routeCacheConfirmAction => '開始';
+
+  @override
+  String get routeCacheRunning => '正在快取步行路線…';
+
+  @override
+  String routeCacheDone(int cached, int requested) {
+    return '已快取 $cached/$requested 段步行路線';
+  }
+
+  @override
+  String routeCachePartial(int cached, int requested) {
+    return '只快取了 $cached/$requested 段，可稍後重試';
+  }
+
+  @override
+  String get navSheetInApp => 'App 內導航';
+
+  @override
+  String get navSheetExternal => '用外部地圖 App 導航';
+
+  @override
+  String navTitle(String name) {
+    return '導航到 $name';
+  }
+
+  @override
+  String get navLocating => '正在定位…';
+
+  @override
+  String get navRouting => '正在規劃路線…';
+
+  @override
+  String navRouteFailed(String reason) {
+    return '無法規劃路線：$reason';
+  }
+
+  @override
+  String get navRetry => '重試';
+
+  @override
+  String get navOfflineRoute => '離線路線（來自快取）';
+
+  @override
+  String navRemaining(String distance) {
+    return '剩餘 $distance';
+  }
+
+  @override
+  String navEta(String minutes) {
+    return '約 $minutes 分鐘';
+  }
+
+  @override
+  String get navOffRoute => '偏離路線，正在重新規劃…';
+
+  @override
+  String navArrived(String name) {
+    return '已到達 $name';
+  }
+
+  @override
+  String get navDone => '完成';
+
+  @override
+  String get navEnd => '結束導航';
+
+  @override
+  String get navExternal => '外部地圖';
+
+  @override
+  String get navRecenter => '回到目前位置';
+
+  @override
+  String navDistanceM(String meters) {
+    return '$meters 公尺';
+  }
+
+  @override
+  String navDistanceKm(String km) {
+    return '$km 公里';
+  }
+
+  @override
+  String get navNoOfflineRoute => '沒有網路，也沒有可用的快取路線。';
+
+  @override
+  String get planOfflinePrep => '離線準備';
+
+  @override
+  String get offlinePrepTitle => '離線準備';
+
+  @override
+  String offlinePrepIntro(String host) {
+    return '按組下載參考大圖和步行路線，出發後沒有網路也能用。步行路線會把站點座標傳送到 $host。';
+  }
+
+  @override
+  String get offlinePrepNoGroups => '還沒有分組。先把點位分組，再來準備離線。';
+
+  @override
+  String get offlinePrepRefsReady => '參考圖：已齊';
+
+  @override
+  String offlinePrepRefsMissing(int count) {
+    return '參考圖：缺 $count 張';
+  }
+
+  @override
+  String get offlinePrepRoutesUnsupported => '步行路線：此裝置不支援儲存';
+
+  @override
+  String get offlinePrepRoutesNone => '步行路線：組內不足兩個點';
+
+  @override
+  String get offlinePrepRoutesReady => '步行路線：已齊';
+
+  @override
+  String offlinePrepRoutesMissing(int missing, int total) {
+    return '步行路線：缺 $missing/$total 段';
+  }
+
+  @override
+  String get offlinePrepMapNotAllowed => '地圖：目前底圖不允許離線儲存（可在設定改用自有 XYZ 來源並開啟快取）';
+
+  @override
+  String get offlinePrepMapTooLarge => '地圖：範圍太大，不下載';
+
+  @override
+  String offlinePrepMapTiles(int tiles, String size) {
+    return '地圖：約 $tiles 張圖磚（$size）';
+  }
+
+  @override
+  String get offlinePrepRun => '準備';
+
+  @override
+  String offlinePrepStepRefs(int done, int total) {
+    return '正在下載參考圖 $done/$total';
+  }
+
+  @override
+  String get offlinePrepStepRoutes => '正在快取步行路線…';
+
+  @override
+  String offlinePrepStepMap(int done, int total) {
+    return '正在下載地圖 $done/$total';
+  }
+
+  @override
+  String get offlinePrepDone => '這一組已可離線使用';
+
+  @override
+  String get offlinePrepPartial => '部分內容沒有下載成功，可再按一次「準備」';
+
+  @override
+  String get mapLayersTitle => '圖層';
+
+  @override
+  String get mapLayerThumbnails => '顯示參考圖縮圖';
+
+  @override
+  String get mapLayerRoutes => '顯示行程路線';
+
+  @override
+  String get mapLayerRoutesHint => '只選取一個計畫時顯示';
+
+  @override
+  String get mapLayerHideCompleted => '隱藏已完成的點位';
+
+  @override
+  String get mapLayerGpsTrack => '顯示 GPS 軌跡';
+
+  @override
+  String mapClusterSemantics(int count, int done) {
+    return '$count 個點位，其中 $done 個已完成，點擊放大';
+  }
+
+  @override
+  String profileCitiesLit(int lit, int total) {
+    return '已點亮 $lit/$total 座城市';
+  }
+
+  @override
+  String profileCityPoints(int visited, int total) {
+    return '$visited/$total 個點位';
+  }
+
+  @override
+  String get backfillTitle => '從相簿補打卡';
+
+  @override
+  String get backfillIntro =>
+      '選擇以前在巡禮點拍的照片。照片有位置資訊時，會自動配對 150 公尺內最近的點位；也可以點照片自己選點位。';
+
+  @override
+  String get backfillAddPhotos => '選擇照片';
+
+  @override
+  String get backfillMarkComplete => '同時把點位標為已完成';
+
+  @override
+  String get backfillChoosePoint => '選擇點位';
+
+  @override
+  String backfillMatched(int meters) {
+    return '依照片位置配對，相距 $meters 公尺';
+  }
+
+  @override
+  String get backfillChosen => '手動選擇的點位';
+
+  @override
+  String get backfillNoLocation => '照片沒有位置資訊，點這裡選點位';
+
+  @override
+  String get backfillNoNearby => '附近 150 公尺內沒有點位，點這裡選點位';
+
+  @override
+  String backfillSave(int count) {
+    return '補打卡 $count 張';
+  }
+
+  @override
+  String backfillSaved(int saved, int total) {
+    return '已補打卡 $saved/$total 張';
+  }
+
+  @override
+  String get favoriteAdd => '收藏';
+
+  @override
+  String get favoriteRemove => '取消收藏';
+
+  @override
+  String get favoriteAdded => '已收藏';
+
+  @override
+  String get favoriteRemoved => '已取消收藏';
+
+  @override
+  String favoritesTabWorks(int count) {
+    return '作品 $count';
+  }
+
+  @override
+  String favoritesTabPoints(int count) {
+    return '地點 $count';
+  }
+
+  @override
+  String get favoritesEmptyWorks => '還沒有收藏作品。在探索頁點作品封面上的 ♡ 收藏。';
+
+  @override
+  String get favoritesEmptyPoints => '還沒有收藏地點。在地圖或點位詳情裡點 ♡ 收藏。';
+
+  @override
+  String favoritesSummary(int works, int points) {
+    return '$works 部作品 · $points 個地點';
+  }
+
+  @override
+  String get exploreFeaturedLabel => '精選';
+
+  @override
+  String exploreFeaturedPoints(int count) {
+    return '$count 個地點';
+  }
+
+  @override
+  String get exploreTagline => '發現動畫裡的真實場景';
+
+  @override
+  String get exploreFavorites => '我的收藏';
+
+  @override
+  String get profileSignInPrompt => '登入後可同步收藏、投稿新地點';
+
+  @override
+  String get accountTitle => '帳號';
+
+  @override
+  String get accountNotConfigured => '帳號服務尚未設定，目前只能在本機使用。投稿會先存在手機上，設定好後登入即可送出。';
+
+  @override
+  String get accountSignInIntro =>
+      '用電子郵件登入，不需要密碼。我們會把 6 位數驗證碼寄到你的信箱。登入後可以同步收藏、投稿新的巡禮地點。';
+
+  @override
+  String get accountEmail => '電子郵件';
+
+  @override
+  String get accountCode => '驗證碼';
+
+  @override
+  String get accountSendCode => '寄送驗證碼';
+
+  @override
+  String get accountResend => '重新寄送';
+
+  @override
+  String get accountSignIn => '登入';
+
+  @override
+  String get accountInvalidEmail => '請輸入正確的電子郵件';
+
+  @override
+  String accountCodeSent(String email) {
+    return '驗證碼已寄到 $email';
+  }
+
+  @override
+  String get accountSignedIn => '已登入，收藏已同步';
+
+  @override
+  String get accountOffline => '連不上伺服器，請檢查網路後再試';
+
+  @override
+  String accountError(String message) {
+    return '發生錯誤：$message';
+  }
+
+  @override
+  String get accountNickname => '暱稱';
+
+  @override
+  String get accountNicknameHint => '投稿時顯示的名字';
+
+  @override
+  String get accountNoNickname => '尚未設定暱稱';
+
+  @override
+  String get accountSave => '儲存';
+
+  @override
+  String get accountSyncFavorites => '同步收藏';
+
+  @override
+  String get accountSyncHint => '合併本機和帳號裡的收藏';
+
+  @override
+  String accountLastSynced(String time) {
+    return '上次同步 $time';
+  }
+
+  @override
+  String get accountSynced => '收藏已同步';
+
+  @override
+  String get accountSignOut => '登出';
+
+  @override
+  String get accountDeleteTitle => '刪除帳號';
+
+  @override
+  String get accountDeleteBody =>
+      '會刪除伺服器上的帳號、同步的收藏和未審核的投稿。已採納的投稿會匿名保留。本機的計畫、收藏和打卡不受影響。此操作無法復原。';
+
+  @override
+  String get accountDeleteConfirm => '刪除';
+
+  @override
+  String get accountDeleted => '帳號已刪除';
+
+  @override
+  String get submissionsTitle => '我的投稿';
+
+  @override
+  String get submissionsSubtitle => '補充地圖上還沒有的巡禮地點';
+
+  @override
+  String get submissionsEmpty => '還沒有投稿。發現地圖上沒有的巡禮地點？點右下角投稿。';
+
+  @override
+  String submissionsNeedSignIn(int count) {
+    return '有 $count 則投稿等待送出，登入後會自動送出';
+  }
+
+  @override
+  String get submissionQueued => '待送出';
+
+  @override
+  String get submissionSent => '審核中';
+
+  @override
+  String get submissionApproved => '已採納';
+
+  @override
+  String get submissionRejected => '未採納';
+
+  @override
+  String get submitTitle => '投稿新地點';
+
+  @override
+  String get submitIntro => '告訴我們一個還沒收錄的巡禮地點。審核通過後會加入公開地圖。';
+
+  @override
+  String get submitName => '地點名稱';
+
+  @override
+  String get submitWork => '作品名';
+
+  @override
+  String get submitLocation => '位置';
+
+  @override
+  String get submitDragHint => '拖動地圖，讓紅色圖釘對準地點。';
+
+  @override
+  String get submitEpisode => '出現的集數或時間（選填）';
+
+  @override
+  String get submitNote => '補充說明（選填）';
+
+  @override
+  String get submitAddPhoto => '加入現場照片（選填）';
+
+  @override
+  String get submitChangePhoto => '更換照片';
+
+  @override
+  String get submitLicense => '送出即表示你同意地點資訊以 CC BY-NC-SA 4.0 公開，照片僅用於審核。';
+
+  @override
+  String get submitSend => '送出';
+
+  @override
+  String get submitRequired => '必填';
+
+  @override
+  String get submitSent => '已送出，等待審核';
+
+  @override
+  String get submitQueued => '已儲存，登入後會自動送出';
+
+  @override
+  String get routingServiceTitle => '步行路線服務';
+
+  @override
+  String get routingServiceHint => '留空使用預設的公共 Valhalla 服務，也可以填你自建的服務位址。';
+
+  @override
+  String get routingServiceInvalid => '請輸入以 http:// 或 https:// 開頭的完整位址';
+
+  @override
+  String get routingServiceSaved => '已儲存路線服務位址';
+
+  @override
+  String get routingServiceReset => '恢復預設';
+
+  @override
+  String navNextStop(String name) {
+    return '下一站：$name';
+  }
+
+  @override
+  String navStopProgress(int current, int total) {
+    return '第 $current/$total 站';
+  }
+
+  @override
+  String navSheetGroup(int count) {
+    return '依序導航本組（$count 站）';
+  }
+
+  @override
+  String get comparisonBorderColorWork => '作品色';
+
+  @override
+  String get footprintMapTitle => '足跡地圖';
+
+  @override
+  String get footprintMapEmpty => '還沒有打卡紀錄。打卡後可以在這裡依日期回顧走過的地方。';
+
+  @override
+  String footprintMapAll(int count) {
+    return '全部 · $count 次打卡';
+  }
+
+  @override
+  String footprintMapDay(int count) {
+    return '這一天 $count 次打卡，依時間順序編號';
+  }
+
+  @override
+  String get footprintMapAllDays => '全部';
+
+  @override
+  String get favoriteImportTitle => '匯入收藏';
+
+  @override
+  String get favoriteImportIntro =>
+      '從 Bangumi 或 AniList 讀取你公開的動畫清單，加入收藏作品。只傳送使用者名稱，不需要登入。';
+
+  @override
+  String get favoriteImportUser => '使用者名稱或 ID';
+
+  @override
+  String get favoriteImportWish => '想看';
+
+  @override
+  String get favoriteImportWatching => '在看';
+
+  @override
+  String get favoriteImportDoneList => '看過';
+
+  @override
+  String get favoriteImportRun => '匯入';
+
+  @override
+  String favoriteImportDone(int added, int total) {
+    return '新增 $added 部作品（共讀取 $total 部）';
+  }
+
+  @override
+  String get favoriteImportNotFound => '找不到這個使用者，或清單未公開';
+
+  @override
+  String get favoriteImportFailed => '讀取失敗，請稍後再試';
+
+  @override
+  String get favoriteImportAnilistNote =>
+      'AniList 的作品沒有 Bangumi 編號，只能在收藏裡查看，暫時無法直接在地圖上定位。';
+
+  @override
+  String get mapLayerCommunity => '社群投稿地點';
+
+  @override
+  String get mapLayerCommunityHint => '其他人投稿並通過審核的地點';
+
+  @override
+  String get planLinkTitle => '從連結匯入';
+
+  @override
+  String get planLinkTileDesc => '貼上計畫檔或 GitHub 發布頁的連結';
+
+  @override
+  String get planLinkIntro =>
+      '貼上 .sjhplan 計畫檔的下載連結，或 GitHub 儲存庫、發布頁的連結。下載後會先預覽，確認後再匯入。';
+
+  @override
+  String get planLinkLabel => '連結';
+
+  @override
+  String get planLinkPaste => '貼上';
+
+  @override
+  String get planLinkGo => '下一步';
+
+  @override
+  String get planLinkChecking => '正在讀取連結…';
+
+  @override
+  String get planLinkReading => '正在讀取計畫…';
+
+  @override
+  String planLinkDownloading(String received) {
+    return '已下載 $received';
+  }
+
+  @override
+  String planLinkDownloadingOf(String received, String total) {
+    return '已下載 $received / $total';
+  }
+
+  @override
+  String planLinkChooseAsset(String release) {
+    return '「$release」有多個檔案，選一個匯入';
+  }
+
+  @override
+  String get planLinkChooseInner => '壓縮檔裡有多個計畫，選一個匯入';
+
+  @override
+  String get planLinkSupported =>
+      '支援：任意 https 下載連結；github.com/使用者/儲存庫（最新發布）；發布頁 /releases/tag/…；檔案頁 /blob/…。不支援本機或區域網路位址。';
+
+  @override
+  String get planLinkErrEmpty => '請輸入連結';
+
+  @override
+  String get planLinkErrInvalid => '無法辨識這個連結';
+
+  @override
+  String get planLinkErrNotHttps => '只支援 https:// 開頭的連結';
+
+  @override
+  String get planLinkErrNotPublic => '不支援本機或區域網路位址';
+
+  @override
+  String get planLinkErrNotFound => '連結指向的檔案不存在（HTTP 404）';
+
+  @override
+  String planLinkErrRefused(String code) {
+    return '伺服器拒絕了下載（HTTP $code），請稍後再試';
+  }
+
+  @override
+  String planLinkErrHttp(String code) {
+    return '下載失敗（HTTP $code）';
+  }
+
+  @override
+  String get planLinkErrReleaseNotFound =>
+      '找不到這個發布。儲存庫可能是私有的、還沒有發布，或只有預先發布（請貼上具體發布頁的連結）';
+
+  @override
+  String get planLinkErrRateLimited => 'GitHub 請求太頻繁，請稍後再試';
+
+  @override
+  String get planLinkErrReleaseUnreadable => '無法讀取 GitHub 回傳的發布資訊';
+
+  @override
+  String get planLinkErrNoPlanFiles => '這個發布裡沒有 .sjhplan 或 .zip 檔案';
+
+  @override
+  String planLinkErrTooLarge(String max) {
+    return '檔案太大，超過 $max';
+  }
+
+  @override
+  String get planLinkErrNetwork => '下載失敗，請檢查網路後重試';
+
+  @override
+  String get planLinkErrNotAPlan => '下載的檔案不是 anitrip 計畫';
+
+  @override
+  String get planLinkErrUnavailable => '網頁版無法從連結匯入，請下載後用「匯入檔案」';
 }

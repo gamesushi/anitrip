@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../settings/extra_prefs.dart';
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -37,7 +38,20 @@ import 'gps_track.dart';
 import 'gps_track_recorder.dart';
 import '../data/local/gps_track_repository.dart';
 import '../data/local/sqlite_pilgrimage_repository.dart';
+import 'current_location_marker.dart';
+import 'navigation_chooser.dart';
+import '../favorites/favorite_button.dart';
+import '../favorites/favorites_store.dart';
+import '../submissions/community_spots.dart';
+import 'map_layer_prefs.dart';
+import 'map_layers_panel.dart';
+import 'map_location_follower.dart';
+import 'map_marker_clustering.dart';
+import 'map_scale_bar.dart';
 import 'map_tile_config.dart';
+import 'plan_route_layer.dart';
+import 'route_leg_cache.dart';
+import 'valhalla_route_client.dart';
 import 'map_work_widgets.dart';
 import 'nearby_radar_service.dart';
 import 'nearby_radar_widgets.dart';
@@ -92,9 +106,24 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
       const MapNavigationLauncher();
 
   LatLng? _currentLocation;
+  double? _heading;
+
+  /// Keeps the position fresh after the user has located themselves once.
+  final MapLocationFollower _follower = MapLocationFollower();
+  bool _followLocation = false;
   bool _isLocating = false;
-  bool _showThumbnailMarkers = false;
-  bool _showRecommendedRoutes = false;
+  MapLayerPrefs _layers = const MapLayerPrefs();
+  final CommunitySpotStore _community = CommunitySpotStore.instance;
+
+  /// Zoom in quarter steps; spots are re-clustered only when it changes.
+  final ValueNotifier<int> _clusterZoomStep = ValueNotifier(-1);
+  bool get _showThumbnailMarkers => _layers.thumbnails;
+  bool get _showRecommendedRoutes => _layers.routes;
+  final RouteLegCache _routeLegs = RouteLegCache.instance;
+  late final ValhallaRouteClient _routeClient = ValhallaRouteClient(
+    language: valhallaLanguageFor(Localizations.localeOf(context)),
+  );
+  bool _cachingRoutes = false;
   int _selectedGroupIndex = 0;
   final ValueNotifier<MapThumbnailViewport?> _visibleBoundsNotifier =
       ValueNotifier(null);
@@ -161,6 +190,15 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
   void initState() {
     super.initState();
     _lastCenteredPlanId = _controller.plan.id;
+    _routeLegs.ensureLoaded();
+    _follower.addListener(_handleFollowerChanged);
+    _community.addListener(_handleCommunityChanged);
+    unawaited(_community.refresh());
+    unawaited(
+      loadMapLayerPrefs().then((prefs) {
+        if (mounted) _applyLayers(prefs, save: false);
+      }),
+    );
     _controller.addListener(_handleControllerChanged);
     widget.focusRequest?.addListener(_handleFocusRequest);
     _gpsRecorder = GpsTrackRecorder(
@@ -200,19 +238,209 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
       _selectedGroupIndex = 0;
       unawaited(_loadSnapshot());
     }
+    if (widget.isActive != oldWidget.isActive) _syncFollower(widget.isActive);
     if (widget.isActive && !oldWidget.isActive) {
       // Other plans may have changed (import / edit) while the tab was hidden.
       unawaited(_loadSnapshot());
     }
   }
 
+  /// Nearby spots as one badge below [mapClusterMaxZoom]. Thumbnails and
+  /// the selected spot always stand alone.
+  List<MapMarkerCluster<_DisplaySpot>> _clusterSpots(List<_DisplaySpot> spots) {
+    MapCamera? camera;
+    try {
+      camera = _mapController.camera;
+    } catch (_) {
+      camera = null;
+    }
+    if (camera == null ||
+        _showThumbnailMarkers ||
+        camera.zoom >= mapClusterMaxZoom ||
+        spots.length < 2) {
+      return [
+        for (final spot in spots)
+          MapMarkerCluster(items: [spot], position: spot.spot.center),
+      ];
+    }
+    final clusters = clusterMapMarkers<_DisplaySpot>(
+      items: spots,
+      positionOf: (spot) => spot.spot.center,
+      camera: camera,
+      radiusPixels: mapClusterRadiusPixels,
+      keepSeparate: (spot) =>
+          spot.spot.entries.any((entry) => entry.point.id == _selectedPointId),
+    );
+    // The selected spot comes back last (kept separate), so it stays on top.
+    return clusters;
+  }
+
+  void _applyLayers(MapLayerPrefs next, {bool save = true}) {
+    final thumbnailsChanged = next.thumbnails != _layers.thumbnails;
+    setState(() {
+      _layers = next;
+      if (thumbnailsChanged) {
+        if (!next.thumbnails) {
+          _thumbnailBoundsDebounce?.cancel();
+          _visibleBoundsNotifier.value = null;
+        } else {
+          try {
+            final camera = _mapController.camera;
+            _visibleBoundsNotifier.value = MapThumbnailViewport(
+              bounds: camera.visibleBounds,
+              center: camera.center,
+            );
+          } catch (_) {
+            _visibleBoundsNotifier.value = null;
+          }
+        }
+      }
+    });
+    if (save) unawaited(saveMapLayerPrefs(next));
+  }
+
+  void _openLayersPanel() {
+    final l10n = AppLocalizations.of(context)!;
+    showMapLayersPanel(
+      context,
+      title: l10n.mapLayersTitle,
+      buildToggles: () => [
+        MapLayerToggle(
+          id: 'thumbnails',
+          label: l10n.mapLayerThumbnails,
+          icon: Icons.image_outlined,
+          value: _layers.thumbnails,
+          onChanged: (v) => _applyLayers(_layers.copyWith(thumbnails: v)),
+        ),
+        MapLayerToggle(
+          id: 'routes',
+          label: l10n.mapLayerRoutes,
+          description: l10n.mapLayerRoutesHint,
+          icon: Icons.route_outlined,
+          value: _layers.routes,
+          onChanged: (v) => _applyLayers(_layers.copyWith(routes: v)),
+        ),
+        MapLayerToggle(
+          id: 'hide-completed',
+          label: l10n.mapLayerHideCompleted,
+          icon: Icons.check_circle_outline,
+          value: _layers.hideCompleted,
+          onChanged: (v) => _applyLayers(_layers.copyWith(hideCompleted: v)),
+        ),
+        if (_community.isConfigured)
+          MapLayerToggle(
+            id: 'community-spots',
+            label: l10n.mapLayerCommunity,
+            description: l10n.mapLayerCommunityHint,
+            icon: Icons.people_outline,
+            value: _layers.communitySpots,
+            onChanged: (v) {
+              _applyLayers(_layers.copyWith(communitySpots: v));
+              if (v) unawaited(_community.refresh());
+            },
+          ),
+        if (widget.settings.gpsTrackEnabled)
+          MapLayerToggle(
+            id: 'gps-track',
+            label: l10n.mapLayerGpsTrack,
+            icon: Icons.timeline,
+            value: _layers.gpsTrack,
+            onChanged: (v) => _applyLayers(_layers.copyWith(gpsTrack: v)),
+          ),
+      ],
+    );
+  }
+
+  void _handleCommunityChanged() {
+    if (mounted) setState(() {});
+  }
+
+  void _showCommunitySpot(CommunitySpot spot) {
+    final l10n = AppLocalizations.of(context)!;
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.people_outline, size: 18),
+                  const SizedBox(width: 6),
+                  Text(
+                    l10n.mapLayerCommunity,
+                    style: const TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 12,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                spot.name,
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              Text(
+                [spot.workTitle, ?spot.episode].join(' · '),
+                style: const TextStyle(color: AppColors.textSecondary),
+              ),
+              if (spot.note != null && spot.note!.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(spot.note!),
+              ],
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                  _openNavigation(spot.toPoint());
+                },
+                icon: const Icon(Icons.directions_walk),
+                label: Text(l10n.btnNavigate),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _handleFollowerChanged() {
+    final position = _follower.position;
+    if (!mounted || position == null) return;
+    setState(() {
+      _currentLocation = position;
+      _heading = _follower.heading;
+    });
+  }
+
+  /// Follows only while the map tab is visible and the app is in front.
+  void _syncFollower(bool visible) {
+    if (visible && _followLocation) {
+      _follower.start();
+    } else {
+      unawaited(_follower.stop());
+    }
+  }
+
   @override
   void dispose() {
+    _follower.removeListener(_handleFollowerChanged);
+    _community.removeListener(_handleCommunityChanged);
+    _follower.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _controller.removeListener(_handleControllerChanged);
     widget.focusRequest?.removeListener(_handleFocusRequest);
     _thumbnailBoundsDebounce?.cancel();
     _visibleBoundsNotifier.dispose();
+    _clusterZoomStep.dispose();
     _gpsTicker?.cancel();
     _gpsRecorder.dispose();
     super.dispose();
@@ -230,6 +458,7 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     super.didChangeAppLifecycleState(state);
+    _syncFollower(state == AppLifecycleState.resumed && widget.isActive);
     // 仅前台记录：切到后台时暂停定位，回到前台再自动续上。
     if (state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden) {
@@ -399,6 +628,19 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
     if (request == null) {
       return;
     }
+    final spot = request.position;
+    if (spot != null) {
+      setState(() {
+        _deselectedWorkKeys = <String>{};
+        _selectedPointId = request.pointId;
+      });
+      try {
+        _mapController.move(spot, 17);
+      } catch (_) {
+        // The map is not laid out yet; it opens on its own centre.
+      }
+      return;
+    }
     _rebuildAggregateIfNeeded();
     final workKeys = {for (final entry in _entries) entry.workKey};
     if (!workKeys.contains(request.workKey)) {
@@ -536,26 +778,67 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
 
   /// Builds one polyline per non-ungrouped group, connecting its points in
   /// [PilgrimagePoint.groupOrderIndex] order. Used to visualise a recommended
-  /// (or manually arranged) route when [_showRecommendedRoutes] is on.
-  List<Polyline> _routePolylines(List<PlanGroupBucket> groups) {
-    final polylines = <Polyline>[];
-    for (var index = 0; index < groups.length; index += 1) {
-      final group = groups[index];
-      if (group.isUngrouped || group.points.length < 2) {
-        continue;
-      }
-      final ordered = sortPointsByPlanOrder(group.points);
-      polylines.add(
-        Polyline(
-          points: ordered.map((point) => point.position).toList(growable: false),
-          color: planGroupMapColorAt(index).withValues(alpha: 0.9),
-          strokeWidth: 3.5,
-          borderColor: Colors.white.withValues(alpha: 0.85),
-          borderStrokeWidth: 1,
+
+  Future<void> _cacheWalkingRoutes(List<PlanGroupBucket> groups) async {
+    if (_cachingRoutes || groups.isEmpty) return;
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.routeCacheConfirmTitle),
+        content: Text(
+          l10n.routeCacheConfirmBody(
+            Uri.parse(ExtraPrefs.instance.valhallaUrlOrDefault).host,
+          ),
         ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.routeCacheConfirmAction),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    setState(() => _cachingRoutes = true);
+    messenger.showReplacingSnackBar(
+      SnackBar(content: Text(l10n.routeCacheRunning)),
+    );
+    var requested = 0;
+    var cached = 0;
+    Object? error;
+    for (var index = 0; index < groups.length && mounted; index += 1) {
+      final result = await cacheGroupRouteLegs(
+        groups: groups,
+        groupIndex: index,
+        client: _routeClient,
+        baseUrl: ExtraPrefs.instance.valhallaUrlOrDefault,
+        isCancelled: () => !mounted,
       );
+      requested += result.requested;
+      cached += result.cached;
+      error ??= result.error;
+      if (result.error is ValhallaRouteException &&
+          (result.error as ValhallaRouteException).unreachable) {
+        break;
+      }
     }
-    return polylines;
+    if (!mounted) return;
+    setState(() => _cachingRoutes = false);
+    messenger.showReplacingSnackBar(
+      SnackBar(
+        content: Text(
+          error == null
+              ? l10n.routeCacheDone(cached, requested)
+              : l10n.routeCachePartial(cached, requested),
+        ),
+      ),
+    );
   }
 
   /// Maps each point id to its 1-based position within its group's ordered
@@ -614,6 +897,9 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
       setState(() {
         _currentLocation = location;
       });
+      _follower.seed(location);
+      _followLocation = true;
+      _syncFollower(widget.isActive);
       _mapController.move(location, 16);
     } on TimeoutException {
       if (!mounted) return;
@@ -631,11 +917,34 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
   }
 
   Future<void> _openNavigation(PilgrimagePoint point) async {
+    PilgrimagePlan? owner;
+    for (final plan in _plans) {
+      if (plan.points.any((p) => p.id == point.id)) {
+        owner = plan.id == _controller.plan.id
+            ? _controller.plan.copyWith(
+                completedPointIds: _controller.completedPointIds,
+              )
+            : plan;
+        break;
+      }
+    }
+    await chooseNavigation(
+      context,
+      point: point,
+      settings: widget.settings,
+      plan: owner,
+      openExternal: () => _openExternalNavigation(point),
+    );
+  }
+
+  Future<void> _openExternalNavigation(PilgrimagePoint point) async {
     final app = widget.settings.navigationApp;
     final opened = await _navigationLauncher.openWalking(point, app);
     if (!opened) {
       if (!mounted) return;
-      _showSnackBar(AppLocalizations.of(context)!.msgCannotOpenMapApp(app.label));
+      _showSnackBar(
+        AppLocalizations.of(context)!.msgCannotOpenMapApp(app.label),
+      );
     }
   }
 
@@ -705,6 +1014,7 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
   }
 
   void _handleMapEvent(MapEvent event) {
+    _clusterZoomStep.value = (event.camera.zoom * 4).floor();
     if (_radarActive && _lastRadarScanCenter != null) {
       if (event is MapEventMoveEnd ||
           event is MapEventFlingAnimationEnd ||
@@ -887,6 +1197,10 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
       navigationApp: widget.settings.navigationApp,
       repository: _controller.repository,
       planId: _controller.plan.id,
+      settings: widget.settings,
+      plan: _controller.plan.copyWith(
+        completedPointIds: _controller.completedPointIds,
+      ),
     );
   }
 
@@ -1121,7 +1435,18 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
         for (final entry in spot.entries)
           if (_isWorkSelected(entry.workKey)) entry,
       ];
-      final visible = _hideUnselected ? selectedEntries : spot.entries;
+      final shown = _layers.hideCompleted
+          ? [
+              for (final entry in spot.entries)
+                if (_statusOf(entry) != VisitStatus.completed) entry,
+            ]
+          : spot.entries;
+      final visible = _hideUnselected
+          ? [
+              for (final entry in selectedEntries)
+                if (shown.contains(entry)) entry,
+            ]
+          : shown;
       final containsSelection =
           _selectedPointId != null &&
           spot.entries.any((entry) => entry.point.id == _selectedPointId);
@@ -1133,7 +1458,8 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
           spot: spot,
           visible: visible,
           highlighted: selectedEntries.isNotEmpty,
-          representative: selectedEntries.firstOrNull ??
+          representative:
+              selectedEntries.firstOrNull ??
               visible.firstOrNull ??
               spot.entries.first,
         ),
@@ -1224,14 +1550,23 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
                 ),
               ),
               if (_showRecommendedRoutes)
-                PolylineLayer(
-                  polylines: _routePolylines(groups),
+                ListenableBuilder(
+                  listenable: _routeLegs,
+                  builder: (context, _) => PlanRouteLayer(
+                    route: buildPlanRoute(
+                      groups,
+                      completedPointIds: groupPlan == null
+                          ? const {}
+                          : _completedIdsOf(groupPlan),
+                      legLookup: _routeLegs.path,
+                    ),
+                  ),
                 ),
               ListenableBuilder(
                 listenable: _gpsRecorder,
                 builder: (context, _) {
                   final samples = _gpsRecorder.samples;
-                  if (samples.length < 2) {
+                  if (!_layers.gpsTrack || samples.length < 2) {
                     return const SizedBox.shrink();
                   }
                   return PolylineLayer(
@@ -1248,9 +1583,13 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
                   );
                 },
               ),
-              ValueListenableBuilder<MapThumbnailViewport?>(
-                valueListenable: _visibleBoundsNotifier,
-                builder: (context, visibleBounds, _) {
+              ListenableBuilder(
+                listenable: Listenable.merge([
+                  _visibleBoundsNotifier,
+                  _clusterZoomStep,
+                ]),
+                builder: (context, _) {
+                  final visibleBounds = _visibleBoundsNotifier.value;
                   final thumbnailPointIds = _thumbnailPointIdsForCurrentView(
                     displayedSpots.map((spot) => spot.representative.point),
                     visibleBounds,
@@ -1258,98 +1597,160 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
                   final sequenceByPointId = _showRecommendedRoutes
                       ? _routeSequenceByPointId(groups)
                       : const <String, int>{};
+                  Marker spotMarker(_DisplaySpot displaySpot) {
+                    final entry = displaySpot.representative;
+                    final point = entry.point;
+                    final isSelected = displaySpot.spot.entries.any(
+                      (candidate) => candidate.point.id == _selectedPointId,
+                    );
+                    final showThumbnail =
+                        _showThumbnailMarkers &&
+                        (isSelected || thumbnailPointIds.contains(point.id));
+                    final status = _spotStatus(displaySpot.markerEntries);
+                    final markerColor = _markerColorFor(
+                      entry,
+                      groups,
+                      groupPlanId: groupPlan?.id,
+                    );
+                    final marker = _showThumbnailMarkers
+                        ? MapThumbnailMarker(
+                            key: ValueKey(
+                              'plan-map-thumbnail-marker-${point.id}',
+                            ),
+                            selected: isSelected,
+                            imported: status == VisitStatus.completed,
+                            showThumbnail: showThumbnail,
+                            markerColor: markerColor,
+                            imageLoadLimiter: _thumbnailLoadLimiter,
+                            localPath: point.referenceThumbnailPath,
+                            imageUrl: hasRemoteReferenceImage(point)
+                                ? point.referenceImageUrl
+                                : null,
+                            imageSource: widget.settings.anitabiImageSource,
+                            onTap: () => _selectSpot(displaySpot.markerEntries),
+                          )
+                        : _PointMarker(
+                            selected: isSelected,
+                            status: status,
+                            sequenceNumber: sequenceByPointId[point.id],
+                            color: markerColor,
+                            onTap: () => _selectSpot(displaySpot.markerEntries),
+                          );
+                    final badgeCount = displaySpot.visible.length;
+                    Widget child = marker;
+                    if (badgeCount > 1) {
+                      child = Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          Positioned.fill(child: marker),
+                          Positioned(
+                            top: 0,
+                            right: showThumbnail ? 4 : 0,
+                            child: IgnorePointer(
+                              child: MapSpotCountBadge(count: badgeCount),
+                            ),
+                          ),
+                        ],
+                      );
+                    }
+                    if (!displaySpot.highlighted && !isSelected) {
+                      child = Opacity(opacity: 0.4, child: child);
+                    }
+                    return Marker(
+                      key: ValueKey('plan-map-marker-${point.id}'),
+                      point: displaySpot.spot.center,
+                      width: _showThumbnailMarkers
+                          ? (showThumbnail ? 84 : 24)
+                          : 44,
+                      height: _showThumbnailMarkers
+                          ? (showThumbnail ? 82 : 24)
+                          : 44,
+                      alignment: _showThumbnailMarkers
+                          ? (showThumbnail
+                                ? Alignment.topCenter
+                                : Alignment.center)
+                          : Alignment.center,
+                      child: child,
+                    );
+                  }
+
+                  Marker clusterMarker(MapMarkerCluster<_DisplaySpot> cluster) {
+                    final l10n = AppLocalizations.of(context)!;
+                    final count = cluster.items.length;
+                    final done = cluster.items
+                        .where(
+                          (spot) =>
+                              _spotStatus(spot.markerEntries) ==
+                              VisitStatus.completed,
+                        )
+                        .length;
+                    return Marker(
+                      key: ValueKey(
+                        'plan-map-cluster-${cluster.items.first.representative.point.id}',
+                      ),
+                      point: cluster.position,
+                      width: mapClusterBadgeDiameter,
+                      height: mapClusterBadgeDiameter,
+                      child: MapMarkerClusterBadge(
+                        count: count,
+                        doneCount: done,
+                        semanticLabel: l10n.mapClusterSemantics(count, done),
+                        onTap: () => _mapController.move(
+                          cluster.position,
+                          nextClusterZoom(_mapController.camera),
+                        ),
+                      ),
+                    );
+                  }
+
+                  final clusters = _clusterSpots(mapSpots);
                   return MarkerLayer(
                     markers: [
-                      for (final displaySpot in mapSpots)
-                        () {
-                          final entry = displaySpot.representative;
-                          final point = entry.point;
-                          final isSelected = displaySpot.spot.entries.any(
-                            (candidate) => candidate.point.id == _selectedPointId,
-                          );
-                          final showThumbnail =
-                              _showThumbnailMarkers &&
-                              (isSelected ||
-                                  thumbnailPointIds.contains(point.id));
-                          final status = _spotStatus(displaySpot.markerEntries);
-                          final markerColor = _markerColorFor(
-                            entry,
-                            groups,
-                            groupPlanId: groupPlan?.id,
-                          );
-                          final marker = _showThumbnailMarkers
-                              ? MapThumbnailMarker(
-                                  key: ValueKey(
-                                    'plan-map-thumbnail-marker-${point.id}',
-                                  ),
-                                  selected: isSelected,
-                                  imported: status == VisitStatus.completed,
-                                  showThumbnail: showThumbnail,
-                                  markerColor: markerColor,
-                                  imageLoadLimiter: _thumbnailLoadLimiter,
-                                  localPath: point.referenceThumbnailPath,
-                                  imageUrl: hasRemoteReferenceImage(point)
-                                      ? point.referenceImageUrl
-                                      : null,
-                                  imageSource:
-                                      widget.settings.anitabiImageSource,
-                                  onTap: () => _selectSpot(displaySpot.markerEntries),
-                                )
-                              : _PointMarker(
-                                  selected: isSelected,
-                                  status: status,
-                                  sequenceNumber: sequenceByPointId[point.id],
-                                  color: markerColor,
-                                  onTap: () => _selectSpot(displaySpot.markerEntries),
-                                );
-                          final badgeCount = displaySpot.visible.length;
-                          Widget child = marker;
-                          if (badgeCount > 1) {
-                            child = Stack(
-                              clipBehavior: Clip.none,
-                              children: [
-                                Positioned.fill(child: marker),
-                                Positioned(
-                                  top: 0,
-                                  right: showThumbnail ? 4 : 0,
-                                  child: IgnorePointer(
-                                    child: MapSpotCountBadge(count: badgeCount),
-                                  ),
-                                ),
-                              ],
-                            );
-                          }
-                          if (!displaySpot.highlighted && !isSelected) {
-                            child = Opacity(opacity: 0.4, child: child);
-                          }
-                          return Marker(
-                            key: ValueKey('plan-map-marker-${point.id}'),
-                            point: displaySpot.spot.center,
-                            width: _showThumbnailMarkers
-                                ? (showThumbnail ? 84 : 24)
-                                : 44,
-                            height: _showThumbnailMarkers
-                                ? (showThumbnail ? 82 : 24)
-                                : 44,
-                            alignment: _showThumbnailMarkers
-                                ? (showThumbnail
-                                      ? Alignment.topCenter
-                                      : Alignment.center)
-                                : Alignment.center,
-                            child: child,
-                          );
-                        }(),
+                      for (final cluster in clusters)
+                        if (cluster.isCluster)
+                          clusterMarker(cluster)
+                        else
+                          spotMarker(cluster.items.single),
                       if (_currentLocation != null)
                         Marker(
                           point: _currentLocation!,
                           width: 44,
                           height: 44,
-                          child: const _CurrentLocationMarker(),
+                          child: CurrentLocationMarker(heading: _heading),
                         ),
                     ],
                   );
                 },
               ),
+              if (_layers.communitySpots && _community.spots.isNotEmpty)
+                MarkerLayer(
+                  markers: [
+                    for (final spot in _community.spots)
+                      Marker(
+                        key: ValueKey('community-spot-${spot.id}'),
+                        point: spot.position,
+                        width: 26,
+                        height: 26,
+                        child: GestureDetector(
+                          onTap: () => _showCommunitySpot(spot),
+                          child: const DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: Color(0xFF7C4DFF),
+                              shape: BoxShape.circle,
+                              border: Border.fromBorderSide(
+                                BorderSide(color: Colors.white, width: 2),
+                              ),
+                            ),
+                            child: Icon(
+                              Icons.people,
+                              size: 13,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               if (_radarActive && _radarSpots.isNotEmpty)
                 MarkerLayer(
                   markers: [
@@ -1370,6 +1771,7 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
                   ],
                 ),
               configuredMapAttribution(widget.settings),
+              const MapScaleBar(padding: EdgeInsets.fromLTRB(16, 0, 0, 20)),
             ],
           ),
           Positioned(
@@ -1426,7 +1828,8 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
           ),
           Positioned(
             right: 12,
-            top: (widget.onStartSearch != null ? 140 : 76) +
+            top:
+                (widget.onStartSearch != null ? 140 : 76) +
                 (showWorkFilter ? 46 : 0) +
                 (_radarActive ? 46 : 0),
             child: SafeArea(
@@ -1496,51 +1899,26 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
                   ),
                   const SizedBox(height: 8),
                   _MapFloatingIconButton(
-                    tooltip: _showThumbnailMarkers ? AppLocalizations.of(context)!.tooltipUseIconMarkers : AppLocalizations.of(context)!.tooltipShowThumbnailMarkers,
-                    selected: _showThumbnailMarkers,
-                    onTap: () {
-                      setState(() {
-                        _showThumbnailMarkers = !_showThumbnailMarkers;
-                        if (!_showThumbnailMarkers) {
-                          _thumbnailBoundsDebounce?.cancel();
-                          _visibleBoundsNotifier.value = null;
-                        } else {
-                          try {
-                            final camera = _mapController.camera;
-                            _visibleBoundsNotifier.value = MapThumbnailViewport(
-                              bounds: camera.visibleBounds,
-                              center: camera.center,
-                            );
-                          } catch (_) {
-                            _visibleBoundsNotifier.value = null;
-                          }
-                        }
-                      });
-                    },
-                    child: Icon(
-                      _showThumbnailMarkers
-                          ? Icons.location_on_outlined
-                          : Icons.image_outlined,
-                      size: 20,
-                    ),
+                    key: const ValueKey('map-layers-button'),
+                    tooltip: AppLocalizations.of(context)!.mapLayersTitle,
+                    onTap: _openLayersPanel,
+                    child: const Icon(Icons.layers_outlined, size: 20),
                   ),
-                  const SizedBox(height: 8),
-                  _MapFloatingIconButton(
-                    tooltip: AppLocalizations.of(context)!
-                        .tooltipShowRecommendedRoutes,
-                    selected: _showRecommendedRoutes,
-                    onTap: () {
-                      setState(() {
-                        _showRecommendedRoutes = !_showRecommendedRoutes;
-                      });
-                    },
-                    child: Icon(
-                      _showRecommendedRoutes
-                          ? Icons.route
-                          : Icons.route_outlined,
-                      size: 20,
+                  if (_showRecommendedRoutes && groups.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    _MapFloatingIconButton(
+                      tooltip: AppLocalizations.of(context)!.routeCacheTooltip,
+                      selected: _cachingRoutes,
+                      onTap: () => _cacheWalkingRoutes(groups),
+                      child: _cachingRoutes
+                          ? const SizedBox(
+                              width: 18,
+                              height: 18,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.directions_walk, size: 20),
                     ),
-                  ),
+                  ],
                   if (widget.settings.gpsTrackEnabled) ...[
                     const SizedBox(height: 8),
                     ListenableBuilder(
@@ -1553,8 +1931,8 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
                           tooltip: !active
                               ? l10n.gpsTrackTooltipStart
                               : paused
-                                    ? l10n.gpsTrackTooltipResume
-                                    : l10n.gpsTrackTooltipPause,
+                              ? l10n.gpsTrackTooltipResume
+                              : l10n.gpsTrackTooltipPause,
                           selected: active,
                           onTap: _toggleGpsTrack,
                           child: Icon(
@@ -1573,8 +1951,9 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
                         return Padding(
                           padding: const EdgeInsets.only(top: 8),
                           child: _MapFloatingIconButton(
-                            tooltip: AppLocalizations.of(context)!
-                                .gpsTrackTooltipStop,
+                            tooltip: AppLocalizations.of(
+                              context,
+                            )!.gpsTrackTooltipStop,
                             onTap: _stopGpsTrack,
                             child: const Icon(Icons.stop, size: 20),
                           ),
@@ -1620,7 +1999,8 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
                         : 0,
                     onSetCurrent: () => _setCurrentForEntry(selectedEntry),
                     onOpenDetail: () => _showPointDetailForEntry(selectedEntry),
-                    onOpenNavigation: () => _openNavigation(selectedEntry.point),
+                    onOpenNavigation: () =>
+                        _openNavigation(selectedEntry.point),
                     onOpenCamera: () => _openCameraForEntry(selectedEntry),
                     onComplete: () => _toggleCompleteForEntry(selectedEntry),
                   ),
@@ -1842,6 +2222,7 @@ class _MapFloatingIconButton extends StatelessWidget {
     required this.onTap,
     required this.child,
     this.selected = false,
+    super.key,
   });
 
   final String tooltip;
@@ -1959,25 +2340,6 @@ class _PointMarker extends StatelessWidget {
   }
 }
 
-class _CurrentLocationMarker extends StatelessWidget {
-  const _CurrentLocationMarker();
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Container(
-        width: 22,
-        height: 22,
-        decoration: BoxDecoration(
-          color: AppColors.accent,
-          shape: BoxShape.circle,
-          border: Border.all(color: Colors.white, width: 3),
-        ),
-      ),
-    );
-  }
-}
-
 class _PointCard extends StatelessWidget {
   const _PointCard({
     required this.planId,
@@ -2042,7 +2404,9 @@ class _PointCard extends StatelessWidget {
                         Expanded(
                           child: CopyableText(
                             text: point.name,
-                            copyLabel: AppLocalizations.of(context)!.copyLabelPointName,
+                            copyLabel: AppLocalizations.of(
+                              context,
+                            )!.copyLabelPointName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -2056,13 +2420,19 @@ class _PointCard extends StatelessWidget {
                           const SizedBox(width: 8),
                           _MapRecordBadge(count: recordCount),
                         ],
+                        FavoriteButton(
+                          size: 20,
+                          point: FavoritePoint.fromPoint(point, planId: planId),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 4),
                     CopyableText(
                       text: _metaText,
                       copyText: _copySummary,
-                      copyLabel: AppLocalizations.of(context)!.copyLabelPointInfo,
+                      copyLabel: AppLocalizations.of(
+                        context,
+                      )!.copyLabelPointInfo,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
@@ -2283,7 +2653,9 @@ class _StatusBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = switch (status) {
       VisitStatus.current => AppLocalizations.of(context)!.labelStatusCurrent,
-      VisitStatus.completed => AppLocalizations.of(context)!.labelStatusCompleted,
+      VisitStatus.completed => AppLocalizations.of(
+        context,
+      )!.labelStatusCompleted,
       VisitStatus.pending => AppLocalizations.of(context)!.labelStatusPending,
     };
 
@@ -2357,9 +2729,7 @@ class _GpsTrackStatsCard extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                paused
-                    ? Icons.pause_circle_outline
-                    : Icons.fiber_manual_record,
+                paused ? Icons.pause_circle_outline : Icons.fiber_manual_record,
                 size: 12,
                 color: paused ? Colors.grey : Colors.redAccent,
               ),
