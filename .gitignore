@@ -58,3 +58,6 @@ app.*.map.json
 /android/app/release
 /android/build/
 /android/key.properties
+
+# Local Supabase settings (flutter run --dart-define-from-file)
+supabase.defines.json

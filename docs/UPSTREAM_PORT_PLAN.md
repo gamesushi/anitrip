@@ -80,6 +80,11 @@ P3、P5、P6、P7 互相依赖：P3 提供路线数据，P6 使用它，P5 打�
 
 ## 4. 变更日志（新的写在最上面）
 
+- 2026-12-25：接上 Supabase。用户的 Supabase 账号（gamesushi's Org，Free）里已经有项目 `anitrip`（东京 ap-northeast-1，ID `fxwqupzhemoeivrapttr`），表 `favorites`、`submissions`、视图 `public_spots`，存储桶 `submission-photos`（5 MB、image/jpeg、2 条策略）和邮件模板的 `{{ .Token }}` 都已建好。免费版最多 2 个项目（另一个是 `margin`），所以没有新建。
+  - 地址和公开的 anon key 存在 `supabase.defines.json`（已加入 `.gitignore`），用法：`flutter run --dart-define-from-file=supabase.defines.json`。anon key 的 role 已核对为 `anon`；用它请求 `public_spots` 返回 200，请求 `favorites` 返回空数组（行级安全生效，匿名读不到别人的收藏）。
+  - 模拟器里用这组配置重新编译安装了完整版。没有真实发过验证码：要用户自己的邮箱。
+  - 发现工作区里有别人（另一个会话或用户）正在改的未提交内容：登录凭证改存 Keychain（`lib/account/`、`pubspec.yaml`、`ios/Podfile`、`AndroidManifest.xml` 等）。这不是我改的，没动。
+
 - 2026-12-25：修复 l10n 键 `reference2` 未翻译（中文界面显示 "Reference"）。zh 改为「参考图」，与「巡礼图」对应；es/fr/it/ms/pt/ru/th/vi 也补了译文。用在确认页参考图标签、调色页、相机里的参考图按钮提示。
 
 - 2026-12-25：P12 模拟器实测（iPhone 17 / iOS 26.5）。模拟器没有相机，所以新增测试入口 `test_driver/photo_location_app.dart`：用一个按钮代替快门，生成一张 JPEG，之后走真实流程（首次询问、真实定位、确认页、保存）。驱动脚本 `test_driver/photo_location_smoke.dart`，5 步全部通过：
