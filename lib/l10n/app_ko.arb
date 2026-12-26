@@ -2234,5 +2234,9 @@
   "kdramaOverviewTitle": "줄거리",
   "kdramaSpotsCount": "촬영지 {count}곳 등록",
   "@kdramaSpotsCount": {"placeholders": {"count": {"type": "int"}}},
-  "kdramaTmdbCredit": "작품 정보와 포스터는 TMDB 제공입니다. 이 앱은 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받은 것은 아닙니다."
+  "kdramaTmdbCredit": "작품 정보와 포스터는 TMDB 제공입니다. 이 앱은 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받은 것은 아닙니다.",
+  "kdramaSpotsTitle": "촬영지",
+  "kdramaEpisodeShort": "{n}화",
+  "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
+  "kdramaSpotsEmpty": "확인된 촬영지가 아직 없습니다."
 }

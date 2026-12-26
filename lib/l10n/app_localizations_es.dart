@@ -5148,4 +5148,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get kdramaTmdbCredit =>
       'Los datos y pósters provienen de TMDB. Este producto usa la API de TMDB pero no está respaldado ni certificado por TMDB.';
+
+  @override
+  String get kdramaSpotsTitle => 'Localizaciones';
+
+  @override
+  String kdramaEpisodeShort(int n) {
+    return 'Ep. $n';
+  }
+
+  @override
+  String get kdramaSpotsEmpty => 'Aún no hay localizaciones verificadas.';
 }

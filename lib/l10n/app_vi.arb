@@ -2234,5 +2234,9 @@
   "kdramaOverviewTitle": "Nội dung",
   "kdramaSpotsCount": "Đã thêm {count} địa điểm quay",
   "@kdramaSpotsCount": {"placeholders": {"count": {"type": "int"}}},
-  "kdramaTmdbCredit": "Dữ liệu và poster lấy từ TMDB. Sản phẩm dùng API của TMDB nhưng không được TMDB chứng nhận hay bảo trợ."
+  "kdramaTmdbCredit": "Dữ liệu và poster lấy từ TMDB. Sản phẩm dùng API của TMDB nhưng không được TMDB chứng nhận hay bảo trợ.",
+  "kdramaSpotsTitle": "Địa điểm quay",
+  "kdramaEpisodeShort": "Tập {n}",
+  "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
+  "kdramaSpotsEmpty": "Chưa có địa điểm nào được xác minh."
 }

@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:http/http.dart' as http;
 
+import '../account/supabase_api.dart' show BackendConfig;
 import 'drama.dart';
 
 class TmdbConfig {
@@ -47,18 +48,26 @@ class TmdbException implements Exception {
 
 /// TMDB 电视剧接口。只取韩国剧。
 class TmdbClient {
-  TmdbClient({http.Client? httpClient, String? token, DateTime Function()? now})
-    : _http = httpClient ?? http.Client(),
-      _token = token ?? TmdbConfig.token,
-      _now = now ?? DateTime.now;
+  /// 有 [token] 就直接问 TMDB（只用于自己开发测试）；没有的话，
+  /// 走 Supabase 的 `tmdb` 函数（正式做法，令牌只在服务器上）。
+  TmdbClient({
+    http.Client? httpClient,
+    String? token,
+    BackendConfig? backend,
+    DateTime Function()? now,
+  }) : _http = httpClient ?? http.Client(),
+       _token = token ?? TmdbConfig.token,
+       _backend = backend ?? BackendConfig.fromEnvironment(),
+       _now = now ?? DateTime.now;
 
   final http.Client _http;
   final String _token;
+  final BackendConfig _backend;
   final DateTime Function() _now;
 
   static const _timeout = Duration(seconds: 12);
 
-  bool get isConfigured => _token.isNotEmpty;
+  bool get isConfigured => _token.isNotEmpty || _backend.isConfigured;
 
   /// 搜索韩剧。韩文、英文、中文标题都能搜到（TMDB 会匹配各语言的译名）。
   /// [language] 是界面语言，如 zh-CN、ko-KR、en-US。
@@ -92,19 +101,30 @@ class TmdbClient {
     Map<String, String> query,
   ) async {
     if (!isConfigured) throw const TmdbNotConfiguredException();
-    final uri = Uri.parse('${TmdbConfig.apiBaseUrl}$path').replace(
-      queryParameters: query,
-    );
+    final Uri uri;
+    final Map<String, String> headers;
+    if (_token.isNotEmpty) {
+      uri = Uri.parse('${TmdbConfig.apiBaseUrl}$path').replace(
+        queryParameters: query,
+      );
+      headers = {
+        'Authorization': 'Bearer $_token',
+        'Accept': 'application/json',
+      };
+    } else {
+      uri = Uri.parse('${_backend.url}/functions/v1/tmdb').replace(
+        queryParameters: {'path': path, ...query},
+      );
+      headers = {
+        'apikey': _backend.anonKey,
+        'Authorization': 'Bearer ${_backend.anonKey}',
+        'Accept': 'application/json',
+      };
+    }
     final http.Response response;
     try {
       response = await _http
-          .get(
-            uri,
-            headers: {
-              'Authorization': 'Bearer $_token',
-              'Accept': 'application/json',
-            },
-          )
+          .get(uri, headers: headers)
           .timeout(_timeout);
     } on TimeoutException {
       throw const TmdbException('request timed out');

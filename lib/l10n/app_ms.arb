@@ -2234,5 +2234,9 @@
   "kdramaOverviewTitle": "Sinopsis",
   "kdramaSpotsCount": "{count} lokasi penggambaran ditambah",
   "@kdramaSpotsCount": {"placeholders": {"count": {"type": "int"}}},
-  "kdramaTmdbCredit": "Data dan poster daripada TMDB. Produk ini menggunakan API TMDB tetapi tidak disokong atau diperakui oleh TMDB."
+  "kdramaTmdbCredit": "Data dan poster daripada TMDB. Produk ini menggunakan API TMDB tetapi tidak disokong atau diperakui oleh TMDB.",
+  "kdramaSpotsTitle": "Lokasi penggambaran",
+  "kdramaEpisodeShort": "Ep. {n}",
+  "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
+  "kdramaSpotsEmpty": "Belum ada lokasi yang disahkan."
 }

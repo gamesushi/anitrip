@@ -3,15 +3,24 @@ import 'package:flutter/material.dart';
 import '../app_theme.dart';
 import '../l10n/app_localizations.dart';
 import 'drama.dart';
+import 'kr_spots.dart';
 import 'tmdb_client.dart';
 
 /// 韩剧作品详情：海报、三种语言名称、年份、简介、演员、取景地数量。
 class KDramaDetailScreen extends StatefulWidget {
-  const KDramaDetailScreen({required this.drama, this.client, super.key});
+  const KDramaDetailScreen({
+    required this.drama,
+    this.client,
+    this.spots,
+    super.key,
+  });
 
   /// 搜索结果里带来的基本信息，进页面后再补全详情。
   final Drama drama;
   final TmdbClient? client;
+
+  /// 取景地来源；测试时换成假的。
+  final KrSpotRepository? spots;
 
   @override
   State<KDramaDetailScreen> createState() => _KDramaDetailScreenState();
@@ -20,6 +29,8 @@ class KDramaDetailScreen extends StatefulWidget {
 class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
   late Drama _drama = widget.drama;
   bool _loaded = false;
+  List<KrSpot> _spots = const [];
+  bool _spotsLoaded = false;
 
   @override
   void didChangeDependencies() {
@@ -27,6 +38,19 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
     if (_loaded) return;
     _loaded = true;
     _loadDetail(tmdbLanguageFor(Localizations.localeOf(context)));
+    _loadSpots();
+  }
+
+  Future<void> _loadSpots() async {
+    final repository = widget.spots ?? KrSpotRepository();
+    try {
+      final spots = await repository.spotsForDrama(widget.drama.tmdbId);
+      if (mounted) setState(() => _spots = spots);
+    } catch (_) {
+      // 读不到就当作还没有取景地。
+    } finally {
+      if (mounted) setState(() => _spotsLoaded = true);
+    }
   }
 
   Future<void> _loadDetail(String language) async {
@@ -93,9 +117,8 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
                       ),
                     if (drama.year != null) Text('${drama.year}', style: body),
                     const SizedBox(height: 8),
-                    // 取景地数据在 Phase 3 接入，现在都是 0。
                     Text(
-                      l10n.kdramaSpotsCount(0),
+                      l10n.kdramaSpotsCount(_spots.length),
                       key: const ValueKey('kdrama-spots-count'),
                       style: body,
                     ),
@@ -104,6 +127,26 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
               ),
             ],
           ),
+          const SizedBox(height: 20),
+          Text(l10n.kdramaSpotsTitle, style: heading),
+          const SizedBox(height: 6),
+          if (_spotsLoaded && _spots.isEmpty)
+            Text(l10n.kdramaSpotsEmpty, style: body)
+          else
+            for (final spot in _spots)
+              ListTile(
+                key: ValueKey('kdrama-spot-${spot.slug}'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(spot.name),
+                subtitle: Text(
+                  [
+                    if (spot.episodeNumber != null)
+                      l10n.kdramaEpisodeShort(spot.episodeNumber!),
+                    if (spot.nameKo.isNotEmpty) spot.nameKo,
+                    if (spot.area.isNotEmpty) spot.area,
+                  ].join(' · '),
+                ),
+              ),
           if (drama.overview.isNotEmpty) ...[
             const SizedBox(height: 20),
             Text(l10n.kdramaOverviewTitle, style: heading),

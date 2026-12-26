@@ -2234,5 +2234,9 @@
   "kdramaOverviewTitle": "Описание",
   "kdramaSpotsCount": "Добавлено мест съёмок: {count}",
   "@kdramaSpotsCount": {"placeholders": {"count": {"type": "int"}}},
-  "kdramaTmdbCredit": "Данные и постеры предоставлены TMDB. Продукт использует API TMDB, но не одобрен и не сертифицирован TMDB."
+  "kdramaTmdbCredit": "Данные и постеры предоставлены TMDB. Продукт использует API TMDB, но не одобрен и не сертифицирован TMDB.",
+  "kdramaSpotsTitle": "Места съёмок",
+  "kdramaEpisodeShort": "Серия {n}",
+  "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
+  "kdramaSpotsEmpty": "Проверенных мест пока нет."
 }

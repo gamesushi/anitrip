@@ -5127,4 +5127,15 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get kdramaTmdbCredit =>
       'Данные и постеры предоставлены TMDB. Продукт использует API TMDB, но не одобрен и не сертифицирован TMDB.';
+
+  @override
+  String get kdramaSpotsTitle => 'Места съёмок';
+
+  @override
+  String kdramaEpisodeShort(int n) {
+    return 'Серия $n';
+  }
+
+  @override
+  String get kdramaSpotsEmpty => 'Проверенных мест пока нет.';
 }

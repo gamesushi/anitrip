@@ -8994,6 +8994,24 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'作品信息和海报来自 TMDB。本应用使用 TMDB API，但未经 TMDB 认可或认证。'**
   String get kdramaTmdbCredit;
+
+  /// No description provided for @kdramaSpotsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'取景地'**
+  String get kdramaSpotsTitle;
+
+  /// No description provided for @kdramaEpisodeShort.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {n} 集'**
+  String kdramaEpisodeShort(int n);
+
+  /// No description provided for @kdramaSpotsEmpty.
+  ///
+  /// In zh, this message translates to:
+  /// **'还没有核实过的取景地。'**
+  String get kdramaSpotsEmpty;
 }
 
 class _AppLocalizationsDelegate

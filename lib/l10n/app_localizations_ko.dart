@@ -4993,4 +4993,15 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get kdramaTmdbCredit =>
       '작품 정보와 포스터는 TMDB 제공입니다. 이 앱은 TMDB API를 사용하지만 TMDB의 보증이나 인증을 받은 것은 아닙니다.';
+
+  @override
+  String get kdramaSpotsTitle => '촬영지';
+
+  @override
+  String kdramaEpisodeShort(int n) {
+    return '$n화';
+  }
+
+  @override
+  String get kdramaSpotsEmpty => '확인된 촬영지가 아직 없습니다.';
 }

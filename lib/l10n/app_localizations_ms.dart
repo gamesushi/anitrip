@@ -5104,4 +5104,15 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get kdramaTmdbCredit =>
       'Data dan poster daripada TMDB. Produk ini menggunakan API TMDB tetapi tidak disokong atau diperakui oleh TMDB.';
+
+  @override
+  String get kdramaSpotsTitle => 'Lokasi penggambaran';
+
+  @override
+  String kdramaEpisodeShort(int n) {
+    return 'Ep. $n';
+  }
+
+  @override
+  String get kdramaSpotsEmpty => 'Belum ada lokasi yang disahkan.';
 }

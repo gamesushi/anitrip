@@ -1,0 +1,44 @@
+// TMDB 代理：令牌只放在 Supabase Secrets（TMDB_TOKEN），App 里没有令牌。
+// 部署：supabase functions deploy tmdb
+// App 调用：GET {SUPABASE_URL}/functions/v1/tmdb?path=/search/tv&query=도깨비&language=ko-KR
+//   需带 apikey / Authorization: Bearer <anon key>（Supabase 默认校验）。
+// 只放行读取作品用的两类路径，其它一律拒绝。
+
+const ALLOWED = [/^\/search\/tv$/, /^\/tv\/\d+$/];
+const ALLOWED_PARAMS = new Set([
+  "query",
+  "language",
+  "include_adult",
+  "append_to_response",
+  "page",
+]);
+
+Deno.serve(async (req) => {
+  if (req.method !== "GET") return new Response("method not allowed", { status: 405 });
+
+  const token = Deno.env.get("TMDB_TOKEN");
+  if (!token) return new Response("TMDB_TOKEN is not set", { status: 500 });
+
+  const incoming = new URL(req.url);
+  const path = incoming.searchParams.get("path") ?? "";
+  if (!ALLOWED.some((re) => re.test(path))) {
+    return new Response("path not allowed", { status: 400 });
+  }
+
+  const upstream = new URL(`https://api.themoviedb.org/3${path}`);
+  for (const [key, value] of incoming.searchParams) {
+    if (key !== "path" && ALLOWED_PARAMS.has(key)) upstream.searchParams.set(key, value);
+  }
+
+  const res = await fetch(upstream, {
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
+  });
+  return new Response(res.body, {
+    status: res.status,
+    headers: {
+      "Content-Type": "application/json",
+      // 作品信息变化慢，让 CDN 和 App 缓存一天
+      "Cache-Control": res.ok ? "public, max-age=86400" : "no-store",
+    },
+  });
+});

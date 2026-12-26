@@ -2513,5 +2513,9 @@
   "kdramaOverviewTitle": "あらすじ",
   "kdramaSpotsCount": "ロケ地 {count} か所を収録",
   "@kdramaSpotsCount": {"placeholders": {"count": {"type": "int"}}},
-  "kdramaTmdbCredit": "作品情報とポスターは TMDB 提供です。本アプリは TMDB API を使用していますが、TMDB の承認・認証は受けていません。"
+  "kdramaTmdbCredit": "作品情報とポスターは TMDB 提供です。本アプリは TMDB API を使用していますが、TMDB の承認・認証は受けていません。",
+  "kdramaSpotsTitle": "ロケ地",
+  "kdramaEpisodeShort": "第{n}話",
+  "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
+  "kdramaSpotsEmpty": "確認済みのロケ地はまだありません。"
 }

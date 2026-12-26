@@ -2513,5 +2513,9 @@
   "kdramaOverviewTitle": "劇情簡介",
   "kdramaSpotsCount": "已收錄 {count} 處取景地",
   "@kdramaSpotsCount": {"placeholders": {"count": {"type": "int"}}},
-  "kdramaTmdbCredit": "作品資訊與海報來自 TMDB。本應用使用 TMDB API，但未經 TMDB 認可或認證。"
+  "kdramaTmdbCredit": "作品資訊與海報來自 TMDB。本應用使用 TMDB API，但未經 TMDB 認可或認證。",
+  "kdramaSpotsTitle": "取景地",
+  "kdramaEpisodeShort": "第 {n} 集",
+  "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
+  "kdramaSpotsEmpty": "還沒有核實過的取景地。"
 }

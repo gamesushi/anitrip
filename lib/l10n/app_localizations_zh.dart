@@ -4966,6 +4966,17 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get kdramaTmdbCredit =>
       '作品信息和海报来自 TMDB。本应用使用 TMDB API，但未经 TMDB 认可或认证。';
+
+  @override
+  String get kdramaSpotsTitle => '取景地';
+
+  @override
+  String kdramaEpisodeShort(int n) {
+    return '第 $n 集';
+  }
+
+  @override
+  String get kdramaSpotsEmpty => '还没有核实过的取景地。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -9906,4 +9917,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   @override
   String get kdramaTmdbCredit =>
       '作品資訊與海報來自 TMDB。本應用使用 TMDB API，但未經 TMDB 認可或認證。';
+
+  @override
+  String get kdramaSpotsTitle => '取景地';
+
+  @override
+  String kdramaEpisodeShort(int n) {
+    return '第 $n 集';
+  }
+
+  @override
+  String get kdramaSpotsEmpty => '還沒有核實過的取景地。';
 }

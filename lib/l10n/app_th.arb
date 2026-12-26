@@ -2234,5 +2234,9 @@
   "kdramaOverviewTitle": "เรื่องย่อ",
   "kdramaSpotsCount": "เพิ่มสถานที่ถ่ายทำแล้ว {count} แห่ง",
   "@kdramaSpotsCount": {"placeholders": {"count": {"type": "int"}}},
-  "kdramaTmdbCredit": "ข้อมูลและโปสเตอร์มาจาก TMDB แอปนี้ใช้ TMDB API แต่ไม่ได้รับการรับรองจาก TMDB"
+  "kdramaTmdbCredit": "ข้อมูลและโปสเตอร์มาจาก TMDB แอปนี้ใช้ TMDB API แต่ไม่ได้รับการรับรองจาก TMDB",
+  "kdramaSpotsTitle": "สถานที่ถ่ายทำ",
+  "kdramaEpisodeShort": "ตอนที่ {n}",
+  "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
+  "kdramaSpotsEmpty": "ยังไม่มีสถานที่ที่ตรวจสอบแล้ว"
 }

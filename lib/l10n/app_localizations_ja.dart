@@ -5003,4 +5003,15 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get kdramaTmdbCredit =>
       '作品情報とポスターは TMDB 提供です。本アプリは TMDB API を使用していますが、TMDB の承認・認証は受けていません。';
+
+  @override
+  String get kdramaSpotsTitle => 'ロケ地';
+
+  @override
+  String kdramaEpisodeShort(int n) {
+    return '第$n話';
+  }
+
+  @override
+  String get kdramaSpotsEmpty => '確認済みのロケ地はまだありません。';
 }

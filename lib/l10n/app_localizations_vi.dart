@@ -5113,4 +5113,15 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get kdramaTmdbCredit =>
       'Dữ liệu và poster lấy từ TMDB. Sản phẩm dùng API của TMDB nhưng không được TMDB chứng nhận hay bảo trợ.';
+
+  @override
+  String get kdramaSpotsTitle => 'Địa điểm quay';
+
+  @override
+  String kdramaEpisodeShort(int n) {
+    return 'Tập $n';
+  }
+
+  @override
+  String get kdramaSpotsEmpty => 'Chưa có địa điểm nào được xác minh.';
 }

@@ -127,3 +127,19 @@ Xcode 直接运行时，在 Scheme → Run → Arguments 里加同样的 `--dart
 - **隐私说明**：`docs/legal/privacy_policy.html` 已加邮箱、收藏、投稿三项；App Store Connect 的「App 隐私」问卷要同步勾选「电子邮件地址」「用户内容（照片）」「精确位置（投稿坐标）」，用途为「App 功能」，关联用户身份。
 - **登录凭证**（access/refresh token）经 `flutter_secure_storage` 存放：iOS 进 Keychain（`unlocked_this_device`，备份恢复到新设备不迁移、需重新登录），Android 进 KeyStore 加密存储且已排除在备份/换机迁移之外。旧版本沙盒里的 `account.json` 会在首次启动时迁移进安全存储并删除。
 - 只做了邮箱验证码登录。若以后加微信、Google 等第三方登录，App Store 要求同时提供「通过 Apple 登录」。
+
+## 7. 韩剧板块（取景地和 TMDB 代理）
+
+**建表**：在 SQL Editor 执行 `supabase/migrations/20261226_kdrama_schema.sql`（可重复执行，不动旧表）。App 只能读"已核实"的数据，写入只用 service role。
+
+**示例数据**（可选）：执行 `supabase/seed/kdrama_goblin_pending.sql`。里面的地点都是 pending，坐标是粗略的，核实前 App 看不到。
+
+**TMDB 代理**：令牌放在 Secrets（名字 `TMDB_TOKEN`），再部署函数：
+
+```bash
+supabase functions deploy tmdb --project-ref 你的项目ID
+```
+
+部署后，App 不带 `--dart-define=TMDB_TOKEN` 也能搜索韩剧。
+
+**核实一个地点**：对照官方来源确认地点和集数 → 在 NAVER 地图找准确坐标 → 更新 `kr_locations` 的坐标 → 在 `location_sources` 记来源 → 把 `drama_scenes.verification_status` 改成 `verified`。

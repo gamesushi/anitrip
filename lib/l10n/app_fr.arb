@@ -2234,5 +2234,9 @@
   "kdramaOverviewTitle": "Synopsis",
   "kdramaSpotsCount": "{count} lieux de tournage ajoutés",
   "@kdramaSpotsCount": {"placeholders": {"count": {"type": "int"}}},
-  "kdramaTmdbCredit": "Les données et affiches viennent de TMDB. Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB."
+  "kdramaTmdbCredit": "Les données et affiches viennent de TMDB. Ce produit utilise l'API TMDB mais n'est ni approuvé ni certifié par TMDB.",
+  "kdramaSpotsTitle": "Lieux de tournage",
+  "kdramaEpisodeShort": "Ép. {n}",
+  "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
+  "kdramaSpotsEmpty": "Aucun lieu vérifié pour l'instant."
 }

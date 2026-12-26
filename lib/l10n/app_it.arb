@@ -2234,5 +2234,9 @@
   "kdramaOverviewTitle": "Trama",
   "kdramaSpotsCount": "{count} location aggiunte",
   "@kdramaSpotsCount": {"placeholders": {"count": {"type": "int"}}},
-  "kdramaTmdbCredit": "Dati e locandine provengono da TMDB. Questo prodotto usa l'API TMDB ma non è approvato né certificato da TMDB."
+  "kdramaTmdbCredit": "Dati e locandine provengono da TMDB. Questo prodotto usa l'API TMDB ma non è approvato né certificato da TMDB.",
+  "kdramaSpotsTitle": "Location",
+  "kdramaEpisodeShort": "Ep. {n}",
+  "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
+  "kdramaSpotsEmpty": "Ancora nessuna location verificata."
 }
