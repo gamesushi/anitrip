@@ -2238,5 +2238,16 @@
   "kdramaSpotsTitle": "촬영지",
   "kdramaEpisodeShort": "{n}화",
   "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaSpotsEmpty": "확인된 촬영지가 아직 없습니다."
+  "kdramaSpotsEmpty": "확인된 촬영지가 아직 없습니다.",
+  "krAllDramas": "모든 드라마",
+  "krAllRegions": "모든 지역",
+  "krViewOnMap": "지도에서 보기",
+  "krRouteButton": "순례 경로 만들기",
+  "krRouteNote": "직선거리 순서이며 실제 이동 시간이 아닙니다.",
+  "krNavNaver": "네이버 지도",
+  "krNavKakao": "카카오맵",
+  "krNavGoogle": "구글 지도",
+  "krCopyAddress": "주소 복사",
+  "krAddressCopied": "주소를 복사했습니다",
+  "krNoSpotsOnMap": "한국 지도에 확인된 촬영지가 아직 없습니다."
 }

@@ -12,6 +12,7 @@ class KDramaDetailScreen extends StatefulWidget {
     required this.drama,
     this.client,
     this.spots,
+    this.onViewOnMap,
     super.key,
   });
 
@@ -21,6 +22,9 @@ class KDramaDetailScreen extends StatefulWidget {
 
   /// 取景地来源；测试时换成假的。
   final KrSpotRepository? spots;
+
+  /// 点“在地图查看”：调用方负责切到地图页。没有就不显示按钮。
+  final VoidCallback? onViewOnMap;
 
   @override
   State<KDramaDetailScreen> createState() => _KDramaDetailScreenState();
@@ -130,6 +134,16 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
           const SizedBox(height: 20),
           Text(l10n.kdramaSpotsTitle, style: heading),
           const SizedBox(height: 6),
+          if (widget.onViewOnMap != null && _spots.isNotEmpty)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton.icon(
+                key: const ValueKey('kdrama-view-on-map'),
+                onPressed: widget.onViewOnMap,
+                icon: const Icon(Icons.map_outlined),
+                label: Text(l10n.krViewOnMap),
+              ),
+            ),
           if (_spotsLoaded && _spots.isEmpty)
             Text(l10n.kdramaSpotsEmpty, style: body)
           else

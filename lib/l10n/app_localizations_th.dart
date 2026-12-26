@@ -5089,4 +5089,37 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get kdramaSpotsEmpty => 'ยังไม่มีสถานที่ที่ตรวจสอบแล้ว';
+
+  @override
+  String get krAllDramas => 'ซีรีส์ทั้งหมด';
+
+  @override
+  String get krAllRegions => 'ทุกภูมิภาค';
+
+  @override
+  String get krViewOnMap => 'ดูบนแผนที่';
+
+  @override
+  String get krRouteButton => 'วางแผนเส้นทาง';
+
+  @override
+  String get krRouteNote => 'เรียงตามระยะทางเส้นตรง ไม่ใช่เวลาเดินทางจริง';
+
+  @override
+  String get krNavNaver => 'NAVER Map';
+
+  @override
+  String get krNavKakao => 'Kakao Map';
+
+  @override
+  String get krNavGoogle => 'Google Maps';
+
+  @override
+  String get krCopyAddress => 'คัดลอกที่อยู่';
+
+  @override
+  String get krAddressCopied => 'คัดลอกที่อยู่แล้ว';
+
+  @override
+  String get krNoSpotsOnMap => 'ยังไม่มีสถานที่ที่ตรวจสอบแล้วบนแผนที่เกาหลี';
 }

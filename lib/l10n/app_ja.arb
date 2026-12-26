@@ -2517,5 +2517,16 @@
   "kdramaSpotsTitle": "ロケ地",
   "kdramaEpisodeShort": "第{n}話",
   "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaSpotsEmpty": "確認済みのロケ地はまだありません。"
+  "kdramaSpotsEmpty": "確認済みのロケ地はまだありません。",
+  "krAllDramas": "すべてのドラマ",
+  "krAllRegions": "すべてのエリア",
+  "krViewOnMap": "地図で見る",
+  "krRouteButton": "巡礼ルートを作る",
+  "krRouteNote": "直線距離で並べています。実際の移動時間ではありません。",
+  "krNavNaver": "NAVER マップ",
+  "krNavKakao": "Kakao マップ",
+  "krNavGoogle": "Google マップ",
+  "krCopyAddress": "住所をコピー",
+  "krAddressCopied": "住所をコピーしました",
+  "krNoSpotsOnMap": "韓国の確認済みロケ地はまだありません。"
 }

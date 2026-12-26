@@ -2708,5 +2708,16 @@
   "kdramaSpotsTitle": "取景地",
   "kdramaEpisodeShort": "第 {n} 集",
   "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaSpotsEmpty": "还没有核实过的取景地。"
+  "kdramaSpotsEmpty": "还没有核实过的取景地。",
+  "krAllDramas": "全部韩剧",
+  "krAllRegions": "全部地区",
+  "krViewOnMap": "在地图查看",
+  "krRouteButton": "规划巡礼路线",
+  "krRouteNote": "按直线距离排顺序，不代表真实交通时间。",
+  "krNavNaver": "NAVER 地图",
+  "krNavKakao": "Kakao 地图",
+  "krNavGoogle": "Google 地图",
+  "krCopyAddress": "复制地址",
+  "krAddressCopied": "地址已复制",
+  "krNoSpotsOnMap": "韩国地图上还没有核实过的取景地。"
 }

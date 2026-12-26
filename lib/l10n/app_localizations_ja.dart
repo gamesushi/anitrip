@@ -5014,4 +5014,37 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get kdramaSpotsEmpty => '確認済みのロケ地はまだありません。';
+
+  @override
+  String get krAllDramas => 'すべてのドラマ';
+
+  @override
+  String get krAllRegions => 'すべてのエリア';
+
+  @override
+  String get krViewOnMap => '地図で見る';
+
+  @override
+  String get krRouteButton => '巡礼ルートを作る';
+
+  @override
+  String get krRouteNote => '直線距離で並べています。実際の移動時間ではありません。';
+
+  @override
+  String get krNavNaver => 'NAVER マップ';
+
+  @override
+  String get krNavKakao => 'Kakao マップ';
+
+  @override
+  String get krNavGoogle => 'Google マップ';
+
+  @override
+  String get krCopyAddress => '住所をコピー';
+
+  @override
+  String get krAddressCopied => '住所をコピーしました';
+
+  @override
+  String get krNoSpotsOnMap => '韓国の確認済みロケ地はまだありません。';
 }

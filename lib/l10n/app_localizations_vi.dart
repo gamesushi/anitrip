@@ -5124,4 +5124,39 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get kdramaSpotsEmpty => 'Chưa có địa điểm nào được xác minh.';
+
+  @override
+  String get krAllDramas => 'Tất cả phim';
+
+  @override
+  String get krAllRegions => 'Tất cả vùng';
+
+  @override
+  String get krViewOnMap => 'Xem trên bản đồ';
+
+  @override
+  String get krRouteButton => 'Lập lộ trình';
+
+  @override
+  String get krRouteNote =>
+      'Sắp theo khoảng cách đường chim bay, không phải thời gian di chuyển thực.';
+
+  @override
+  String get krNavNaver => 'NAVER Map';
+
+  @override
+  String get krNavKakao => 'Kakao Map';
+
+  @override
+  String get krNavGoogle => 'Google Maps';
+
+  @override
+  String get krCopyAddress => 'Sao chép địa chỉ';
+
+  @override
+  String get krAddressCopied => 'Đã sao chép địa chỉ';
+
+  @override
+  String get krNoSpotsOnMap =>
+      'Chưa có địa điểm nào được xác minh trên bản đồ Hàn Quốc.';
 }

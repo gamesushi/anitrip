@@ -2238,5 +2238,16 @@
   "kdramaSpotsTitle": "Địa điểm quay",
   "kdramaEpisodeShort": "Tập {n}",
   "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaSpotsEmpty": "Chưa có địa điểm nào được xác minh."
+  "kdramaSpotsEmpty": "Chưa có địa điểm nào được xác minh.",
+  "krAllDramas": "Tất cả phim",
+  "krAllRegions": "Tất cả vùng",
+  "krViewOnMap": "Xem trên bản đồ",
+  "krRouteButton": "Lập lộ trình",
+  "krRouteNote": "Sắp theo khoảng cách đường chim bay, không phải thời gian di chuyển thực.",
+  "krNavNaver": "NAVER Map",
+  "krNavKakao": "Kakao Map",
+  "krNavGoogle": "Google Maps",
+  "krCopyAddress": "Sao chép địa chỉ",
+  "krAddressCopied": "Đã sao chép địa chỉ",
+  "krNoSpotsOnMap": "Chưa có địa điểm nào được xác minh trên bản đồ Hàn Quốc."
 }

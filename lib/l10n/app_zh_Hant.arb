@@ -2517,5 +2517,16 @@
   "kdramaSpotsTitle": "取景地",
   "kdramaEpisodeShort": "第 {n} 集",
   "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaSpotsEmpty": "還沒有核實過的取景地。"
+  "kdramaSpotsEmpty": "還沒有核實過的取景地。",
+  "krAllDramas": "全部韓劇",
+  "krAllRegions": "全部地區",
+  "krViewOnMap": "在地圖查看",
+  "krRouteButton": "規劃巡禮路線",
+  "krRouteNote": "按直線距離排順序，不代表真實交通時間。",
+  "krNavNaver": "NAVER 地圖",
+  "krNavKakao": "Kakao 地圖",
+  "krNavGoogle": "Google 地圖",
+  "krCopyAddress": "複製地址",
+  "krAddressCopied": "地址已複製",
+  "krNoSpotsOnMap": "韓國地圖上還沒有核實過的取景地。"
 }

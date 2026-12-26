@@ -4977,6 +4977,39 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kdramaSpotsEmpty => '还没有核实过的取景地。';
+
+  @override
+  String get krAllDramas => '全部韩剧';
+
+  @override
+  String get krAllRegions => '全部地区';
+
+  @override
+  String get krViewOnMap => '在地图查看';
+
+  @override
+  String get krRouteButton => '规划巡礼路线';
+
+  @override
+  String get krRouteNote => '按直线距离排顺序，不代表真实交通时间。';
+
+  @override
+  String get krNavNaver => 'NAVER 地图';
+
+  @override
+  String get krNavKakao => 'Kakao 地图';
+
+  @override
+  String get krNavGoogle => 'Google 地图';
+
+  @override
+  String get krCopyAddress => '复制地址';
+
+  @override
+  String get krAddressCopied => '地址已复制';
+
+  @override
+  String get krNoSpotsOnMap => '韩国地图上还没有核实过的取景地。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -9928,4 +9961,37 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get kdramaSpotsEmpty => '還沒有核實過的取景地。';
+
+  @override
+  String get krAllDramas => '全部韓劇';
+
+  @override
+  String get krAllRegions => '全部地區';
+
+  @override
+  String get krViewOnMap => '在地圖查看';
+
+  @override
+  String get krRouteButton => '規劃巡禮路線';
+
+  @override
+  String get krRouteNote => '按直線距離排順序，不代表真實交通時間。';
+
+  @override
+  String get krNavNaver => 'NAVER 地圖';
+
+  @override
+  String get krNavKakao => 'Kakao 地圖';
+
+  @override
+  String get krNavGoogle => 'Google 地圖';
+
+  @override
+  String get krCopyAddress => '複製地址';
+
+  @override
+  String get krAddressCopied => '地址已複製';
+
+  @override
+  String get krNoSpotsOnMap => '韓國地圖上還沒有核實過的取景地。';
 }

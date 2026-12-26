@@ -24,6 +24,8 @@ class KrSpot {
     this.episodeNumber,
     this.sceneTitle = '',
     this.sceneDescription = '',
+    this.dramaTmdbId,
+    this.dramaTitle = '',
   });
 
   final String locationId;
@@ -42,6 +44,10 @@ class KrSpot {
   final String sceneTitle;
   final String sceneDescription;
 
+  /// 这个场景属于哪部剧。
+  final int? dramaTmdbId;
+  final String dramaTitle;
+
   /// 一行"地区 · 城市"。
   String get area => [region, city].where((e) => e.isNotEmpty).join(' · ');
 
@@ -53,6 +59,9 @@ class KrSpot {
     final lng = loc['longitude'];
     if (lat is! num || lng is! num || loc['id'] is! String) return null;
     String text(Object? v) => v is String ? v : '';
+    final drama = row['dramas'] is Map<String, dynamic>
+        ? row['dramas'] as Map<String, dynamic>
+        : const <String, dynamic>{};
     return KrSpot(
       locationId: loc['id'] as String,
       slug: text(loc['slug']),
@@ -67,6 +76,8 @@ class KrSpot {
       episodeNumber: row['episode_number'] as int?,
       sceneTitle: text(row['scene_title']),
       sceneDescription: text(row['scene_description']),
+      dramaTmdbId: drama['tmdb_id'] as int?,
+      dramaTitle: text(drama['title']),
     );
   }
 }
@@ -83,7 +94,13 @@ class KrSpotRepository {
   bool get isConfigured => _backend.isConfigured;
 
   /// 某部剧（按 TMDB id）的取景地，按集数排序。没配置后端就返回空。
-  Future<List<KrSpot>> spotsForDrama(int tmdbId) async {
+  Future<List<KrSpot>> spotsForDrama(int tmdbId) =>
+      _fetch(tmdbId: tmdbId);
+
+  /// 所有已核实的取景地（地图用）。
+  Future<List<KrSpot>> allSpots() => _fetch();
+
+  Future<List<KrSpot>> _fetch({int? tmdbId}) async {
     if (!isConfigured) return const [];
     final uri = Uri.parse('${_backend.url}/rest/v1/drama_scenes').replace(
       queryParameters: {
@@ -91,8 +108,8 @@ class KrSpotRepository {
             'episode_number,scene_title,scene_description,'
             'kr_locations(id,slug,name,name_ko,name_en,address_ko,'
             'latitude,longitude,region,city,category),'
-            'dramas!inner(tmdb_id)',
-        'dramas.tmdb_id': 'eq.$tmdbId',
+            'dramas!inner(tmdb_id,title,translated_title)',
+        if (tmdbId != null) 'dramas.tmdb_id': 'eq.$tmdbId',
         'order': 'episode_number.asc.nullslast',
       },
     );

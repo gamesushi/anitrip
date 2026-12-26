@@ -9012,6 +9012,72 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'还没有核实过的取景地。'**
   String get kdramaSpotsEmpty;
+
+  /// No description provided for @krAllDramas.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部韩剧'**
+  String get krAllDramas;
+
+  /// No description provided for @krAllRegions.
+  ///
+  /// In zh, this message translates to:
+  /// **'全部地区'**
+  String get krAllRegions;
+
+  /// No description provided for @krViewOnMap.
+  ///
+  /// In zh, this message translates to:
+  /// **'在地图查看'**
+  String get krViewOnMap;
+
+  /// No description provided for @krRouteButton.
+  ///
+  /// In zh, this message translates to:
+  /// **'规划巡礼路线'**
+  String get krRouteButton;
+
+  /// No description provided for @krRouteNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'按直线距离排顺序，不代表真实交通时间。'**
+  String get krRouteNote;
+
+  /// No description provided for @krNavNaver.
+  ///
+  /// In zh, this message translates to:
+  /// **'NAVER 地图'**
+  String get krNavNaver;
+
+  /// No description provided for @krNavKakao.
+  ///
+  /// In zh, this message translates to:
+  /// **'Kakao 地图'**
+  String get krNavKakao;
+
+  /// No description provided for @krNavGoogle.
+  ///
+  /// In zh, this message translates to:
+  /// **'Google 地图'**
+  String get krNavGoogle;
+
+  /// No description provided for @krCopyAddress.
+  ///
+  /// In zh, this message translates to:
+  /// **'复制地址'**
+  String get krCopyAddress;
+
+  /// No description provided for @krAddressCopied.
+  ///
+  /// In zh, this message translates to:
+  /// **'地址已复制'**
+  String get krAddressCopied;
+
+  /// No description provided for @krNoSpotsOnMap.
+  ///
+  /// In zh, this message translates to:
+  /// **'韩国地图上还没有核实过的取景地。'**
+  String get krNoSpotsOnMap;
 }
 
 class _AppLocalizationsDelegate

@@ -5004,4 +5004,37 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get kdramaSpotsEmpty => '확인된 촬영지가 아직 없습니다.';
+
+  @override
+  String get krAllDramas => '모든 드라마';
+
+  @override
+  String get krAllRegions => '모든 지역';
+
+  @override
+  String get krViewOnMap => '지도에서 보기';
+
+  @override
+  String get krRouteButton => '순례 경로 만들기';
+
+  @override
+  String get krRouteNote => '직선거리 순서이며 실제 이동 시간이 아닙니다.';
+
+  @override
+  String get krNavNaver => '네이버 지도';
+
+  @override
+  String get krNavKakao => '카카오맵';
+
+  @override
+  String get krNavGoogle => '구글 지도';
+
+  @override
+  String get krCopyAddress => '주소 복사';
+
+  @override
+  String get krAddressCopied => '주소를 복사했습니다';
+
+  @override
+  String get krNoSpotsOnMap => '한국 지도에 확인된 촬영지가 아직 없습니다.';
 }

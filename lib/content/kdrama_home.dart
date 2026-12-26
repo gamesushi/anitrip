@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../app_theme.dart';
 import '../kdrama/drama.dart';
 import '../kdrama/kdrama_detail_screen.dart';
+import '../kdrama/kr_spots_controller.dart';
 import '../kdrama/tmdb_client.dart';
 import '../l10n/app_localizations.dart';
 
@@ -169,8 +170,15 @@ class _KDramaHomeState extends State<KDramaHome> {
                 drama: drama,
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) =>
-                        KDramaDetailScreen(drama: drama, client: _client),
+                    builder: (detailContext) => KDramaDetailScreen(
+                      drama: drama,
+                      client: _client,
+                      onViewOnMap: () {
+                        krSpotsController.filterDrama(drama.tmdbId);
+                        Navigator.of(detailContext).pop();
+                        widget.onOpenMap();
+                      },
+                    ),
                   ),
                 ),
               ),

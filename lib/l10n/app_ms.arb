@@ -2238,5 +2238,16 @@
   "kdramaSpotsTitle": "Lokasi penggambaran",
   "kdramaEpisodeShort": "Ep. {n}",
   "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaSpotsEmpty": "Belum ada lokasi yang disahkan."
+  "kdramaSpotsEmpty": "Belum ada lokasi yang disahkan.",
+  "krAllDramas": "Semua drama",
+  "krAllRegions": "Semua wilayah",
+  "krViewOnMap": "Lihat di peta",
+  "krRouteButton": "Rancang laluan",
+  "krRouteNote": "Disusun ikut jarak garis lurus, bukan masa perjalanan sebenar.",
+  "krNavNaver": "NAVER Map",
+  "krNavKakao": "Kakao Map",
+  "krNavGoogle": "Google Maps",
+  "krCopyAddress": "Salin alamat",
+  "krAddressCopied": "Alamat disalin",
+  "krNoSpotsOnMap": "Belum ada lokasi yang disahkan di peta Korea."
 }

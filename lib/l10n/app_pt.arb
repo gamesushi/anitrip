@@ -2238,5 +2238,16 @@
   "kdramaSpotsTitle": "Locais de filmagem",
   "kdramaEpisodeShort": "Ep. {n}",
   "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaSpotsEmpty": "Ainda não há locais verificados."
+  "kdramaSpotsEmpty": "Ainda não há locais verificados.",
+  "krAllDramas": "Todos os doramas",
+  "krAllRegions": "Todas as regiões",
+  "krViewOnMap": "Ver no mapa",
+  "krRouteButton": "Planejar rota",
+  "krRouteNote": "Ordenado por distância em linha reta, não pelo tempo real.",
+  "krNavNaver": "NAVER Map",
+  "krNavKakao": "Kakao Map",
+  "krNavGoogle": "Google Maps",
+  "krCopyAddress": "Copiar endereço",
+  "krAddressCopied": "Endereço copiado",
+  "krNoSpotsOnMap": "Ainda não há locais verificados no mapa da Coreia."
 }

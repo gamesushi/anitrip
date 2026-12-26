@@ -2238,5 +2238,16 @@
   "kdramaSpotsTitle": "Localizaciones",
   "kdramaEpisodeShort": "Ep. {n}",
   "@kdramaEpisodeShort": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaSpotsEmpty": "Aún no hay localizaciones verificadas."
+  "kdramaSpotsEmpty": "Aún no hay localizaciones verificadas.",
+  "krAllDramas": "Todos los dramas",
+  "krAllRegions": "Todas las regiones",
+  "krViewOnMap": "Ver en el mapa",
+  "krRouteButton": "Planificar ruta",
+  "krRouteNote": "Ordenado por distancia en línea recta, no por tiempo real.",
+  "krNavNaver": "NAVER Map",
+  "krNavKakao": "Kakao Map",
+  "krNavGoogle": "Google Maps",
+  "krCopyAddress": "Copiar dirección",
+  "krAddressCopied": "Dirección copiada",
+  "krNoSpotsOnMap": "Aún no hay localizaciones verificadas en el mapa de Corea."
 }

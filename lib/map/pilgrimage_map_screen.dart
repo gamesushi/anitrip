@@ -7,6 +7,8 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:geolocator/geolocator.dart';
 import '../content/content_mode.dart';
 import '../content/content_mode_switcher.dart';
+import '../kdrama/kr_map_layer.dart';
+import '../kdrama/kr_spots_controller.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../app_theme.dart';
@@ -1555,6 +1557,8 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
             ),
             children: [
               configuredMapTileLayer(widget.settings),
+              if (contentModeController.value == ContentMode.kDrama)
+                KrSpotLayer(controller: krSpotsController),
               PolygonLayer(
                 polygons: groupAreaPolygons(
                   groups,
@@ -1800,13 +1804,16 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
                     child: ContentModeSwitcher(),
                   ),
                   const SizedBox(height: 8),
-                  if (widget.onStartSearch != null)
+                  if (contentModeController.value == ContentMode.kDrama)
+                    KrFilterBar(controller: krSpotsController)
+                  else if (widget.onStartSearch != null)
                     ExploreSearchBar(
                       hintText: AppLocalizations.of(context)!.exploreSearchHint,
                       onTap: widget.onStartSearch!,
                       padding: EdgeInsets.zero,
                     ),
-                  if (showWorkFilter) ...[
+                  if (showWorkFilter &&
+                      contentModeController.value != ContentMode.kDrama) ...[
                     if (widget.onStartSearch != null) const SizedBox(height: 8),
                     MapWorkFilterBar(
                       label: _workFilterLabel(
@@ -1818,7 +1825,8 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
                       onClear: selectedWorkCount == 1 ? _clearWorkFocus : null,
                     ),
                   ],
-                  if (selectedGroup != null) ...[
+                  if (selectedGroup != null &&
+                      contentModeController.value != ContentMode.kDrama) ...[
                     if (widget.onStartSearch != null || showWorkFilter)
                       const SizedBox(height: 8),
                     _MapGroupFilterBar(
