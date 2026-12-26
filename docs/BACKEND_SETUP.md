@@ -167,3 +167,23 @@ python3 tools/kr_gov_import.py promote --csv 下载的文件.csv --title 도깨�
 5. 逐个核实（见第 7 节），改成 `verified` 后 App 才看得到。
 
 脚本会跳过：不是电视剧的行、没有坐标的行、坐标不在韩国的行。生成的是 SQL 文件，脚本自己不连数据库。
+
+## 9. AI 采集取景地（Phase 5）
+
+流程：LLM 搜索并提取 → 脚本检查、评分、去重 → 生成"待核实"SQL → 你在审核队列里逐个核实。
+
+1. 在 SQL Editor 执行 `supabase/migrations/20261227_kdrama_ai_columns.sql`（给场景加置信度，建审核队列视图）。
+2. 把 `tools/kr_collect_prompt.md` 里的提示词交给一个能上网搜索的 LLM（换上剧名和 TMDB id），让它输出 `candidates.json`。
+3. （可选）导出已有地点，用来去重：在 SQL Editor 运行
+   `select slug, name_ko, address_ko, latitude, longitude, '{}'::jsonb as external_ids from kr_locations;`，结果存成 JSON 数组 `existing.json`。
+4. （可选）设置 NAVER 地理编码，用来核对坐标：环境变量 `NCP_KEY_ID`、`NCP_KEY`。
+5. 运行：
+
+```bash
+python3 tools/kr_collect.py build --candidates candidates.json --existing existing.json --out-dir out/goblin
+```
+
+6. 看 `out/goblin/review.md`（按置信度从低到高），再在 SQL Editor 执行 `out/goblin/import.sql`。
+7. 在 Table Editor 打开 `kr_review_queue` 视图，逐个核实：打开来源链接 → 在 NAVER 地图确认坐标 → 把 `drama_scenes.verification_status` 改成 `verified`。
+
+规则：没有来源链接的候选会被拒绝；坐标不在韩国的会被拒绝；只有名字相同不会自动合并（要同一外部 ID、或同地址且 100 米内、或同名且 15 米内）；疑似重复会在来源说明里标出，由你判断。
