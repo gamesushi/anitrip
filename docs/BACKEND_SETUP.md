@@ -137,7 +137,7 @@ Xcode 直接运行时，在 Scheme → Run → Arguments 里加同样的 `--dart
 **TMDB 代理**：令牌放在 Secrets（名字 `TMDB_TOKEN`），再部署函数：
 
 ```bash
-supabase functions deploy tmdb --project-ref 你的项目ID
+supabase functions deploy tmdb --no-verify-jwt --project-ref 你的项目ID
 ```
 
 部署后，App 不带 `--dart-define=TMDB_TOKEN` 也能搜索韩剧。
@@ -210,3 +210,9 @@ SUPABASE_URL=https://xxx.supabase.co SUPABASE_ANON_KEY=eyJ... python3 tools/gen_
 ```
 
 上线后：去 [Google Search Console](https://search.google.com/search-console) 提交 `https://anitrip.pages.dev/sitemap.xml`，再用「富媒体搜索结果测试」抽查一个作品页。
+
+## 11. 网页版读取数据
+
+`.github/workflows/deploy-pages.yml` 构建网页时会把 `ANITRIP_SUPABASE_URL` 和 `ANITRIP_SUPABASE_ANON_KEY` 两个 secrets 传给 `flutter build web`（和第 10 节用的是同一对）。没配置时照常构建，网页版里账号、韩剧搜索和地图会显示"未配置"。
+
+浏览器要直接调用 `tmdb` 函数，函数需要 CORS，并且要用 `--no-verify-jwt` 部署（见第 7 节），否则预检请求会被拒绝。函数已经带上 CORS。改完函数后要重新部署一次。

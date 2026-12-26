@@ -27,7 +27,15 @@ jobs:
         run: flutter pub get
 
       - name: Build Web
-        run: flutter build web --release
+        # Supabase 地址和 anon key 是公开的（权限靠数据库行级安全），但仍放在 secrets 里方便更换。
+        # 没配置时照常构建，网页版里的账号、韩剧搜索和地图数据会显示"未配置"。
+        env:
+          ANITRIP_SUPABASE_URL: ${{ secrets.ANITRIP_SUPABASE_URL }}
+          ANITRIP_SUPABASE_ANON_KEY: ${{ secrets.ANITRIP_SUPABASE_ANON_KEY }}
+        run: |
+          flutter build web --release \
+            --dart-define=ANITRIP_SUPABASE_URL="$ANITRIP_SUPABASE_URL" \
+            --dart-define=ANITRIP_SUPABASE_ANON_KEY="$ANITRIP_SUPABASE_ANON_KEY"
 
       - name: Copy Pages configuration
         run: |
