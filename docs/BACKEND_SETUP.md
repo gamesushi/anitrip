@@ -143,3 +143,27 @@ supabase functions deploy tmdb --project-ref 你的项目ID
 部署后，App 不带 `--dart-define=TMDB_TOKEN` 也能搜索韩剧。
 
 **核实一个地点**：对照官方来源确认地点和集数 → 在 NAVER 地图找准确坐标 → 更新 `kr_locations` 的坐标 → 在 `location_sources` 记来源 → 把 `drama_scenes.verification_status` 改成 `verified`。
+
+## 8. 导入韩国政府的取景地数据
+
+数据集：[한국문화정보원 미디어콘텐츠 영상 촬영지 데이터](https://www.data.go.kr/data/15111405/fileData.do)（使用不受限制，免费，约 1.5 万行，含坐标）。
+
+1. 在 SQL Editor 执行 `supabase/migrations/20261226_kdrama_staging.sql`。
+2. 拿数据，二选一：
+   - 在上面的页面登录后点下载，得到 CSV。
+   - 或在 data.go.kr 申请开放 API 的 serviceKey，放进环境变量 `DATA_GO_KR_KEY`。
+3. 生成暂存 SQL，再到 SQL Editor 执行：
+
+```bash
+python3 tools/kr_gov_import.py stage --csv 下载的文件.csv --out out/stage.sql
+```
+
+4. 某部剧确定要上线时，查到它的 TMDB id，生成这部剧的"待核实"记录并执行：
+
+```bash
+python3 tools/kr_gov_import.py promote --csv 下载的文件.csv --title 도깨비 --tmdb 67915 --slug goblin --out out/goblin.sql
+```
+
+5. 逐个核实（见第 7 节），改成 `verified` 后 App 才看得到。
+
+脚本会跳过：不是电视剧的行、没有坐标的行、坐标不在韩国的行。生成的是 SQL 文件，脚本自己不连数据库。
