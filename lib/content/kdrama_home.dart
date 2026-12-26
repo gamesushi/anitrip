@@ -8,6 +8,8 @@ import '../kdrama/kdrama_detail_screen.dart';
 import '../kdrama/kr_spots_controller.dart';
 import '../kdrama/tmdb_client.dart';
 import '../l10n/app_localizations.dart';
+import '../settings/legal_document_screen.dart';
+import '../settings/legal_documents.dart';
 
 /// 韩剧板块的探索页首页：搜索、搜索结果、地区入口。
 class KDramaHome extends StatefulWidget {
@@ -141,6 +143,22 @@ class _KDramaHomeState extends State<KDramaHome> {
           Text(
             l10n.kdramaTmdbCredit,
             style: const TextStyle(color: AppColors.textSecondary, fontSize: 11),
+          ),
+          TextButton(
+            key: const ValueKey('kdrama-data-sources'),
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.zero,
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            onPressed: () =>
+                LegalDocumentScreen.open(context, LegalDocument.dataSources),
+            child: Text(
+              LegalDocumentContent.title(
+                LegalDocument.dataSources,
+                Localizations.localeOf(context),
+              ),
+            ),
           ),
         ],
       ),

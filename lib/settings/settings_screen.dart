@@ -1946,6 +1946,7 @@ class _AboutSettingsPage extends StatelessWidget {
             const SizedBox(height: 6),
             _LegalDocumentTile(document: LegalDocument.privacyPolicy),
             _LegalDocumentTile(document: LegalDocument.termsOfService),
+            _LegalDocumentTile(document: LegalDocument.dataSources),
           ],
         ),
         const SizedBox(height: 12),
@@ -3856,9 +3857,11 @@ class _LegalDocumentTile extends StatelessWidget {
           child: Row(
             children: [
               Icon(
-                document == LegalDocument.privacyPolicy
-                    ? Icons.privacy_tip_outlined
-                    : Icons.description_outlined,
+                switch (document) {
+                  LegalDocument.privacyPolicy => Icons.privacy_tip_outlined,
+                  LegalDocument.termsOfService => Icons.description_outlined,
+                  LegalDocument.dataSources => Icons.source_outlined,
+                },
                 color: AppColors.textSecondary,
                 size: 20,
               ),

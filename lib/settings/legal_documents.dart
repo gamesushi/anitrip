@@ -1,11 +1,13 @@
 import 'dart:ui';
 
+import 'data_sources_text.dart';
+
 /// In-app legal documents shown from Settings → About.
 ///
 /// Kept as static Markdown so the text can be mirrored verbatim to a public
 /// privacy-policy URL (App Store requires a reachable privacy policy link).
 /// Only zh / en are authored here; every other locale falls back to English.
-enum LegalDocument { privacyPolicy, termsOfService }
+enum LegalDocument { privacyPolicy, termsOfService, dataSources }
 
 class LegalDocumentContent {
   const LegalDocumentContent._();
@@ -17,6 +19,8 @@ class LegalDocumentContent {
         return useZh ? '隐私政策' : 'Privacy Policy';
       case LegalDocument.termsOfService:
         return useZh ? '服务条款' : 'Terms of Service';
+      case LegalDocument.dataSources:
+        return useZh ? '数据来源与版权' : 'Data Sources & Copyright';
     }
   }
 
@@ -27,6 +31,8 @@ class LegalDocumentContent {
         return useZh ? _privacyZh : _privacyEn;
       case LegalDocument.termsOfService:
         return useZh ? _termsZh : _termsEn;
+      case LegalDocument.dataSources:
+        return useZh ? DataSourcesText.zh : DataSourcesText.en;
     }
   }
 
@@ -46,6 +52,8 @@ class LegalDocumentContent {
         return 'https://gamesushi.github.io/anitrip/privacy_policy.html';
       case LegalDocument.termsOfService:
         return 'https://gamesushi.github.io/anitrip/terms_of_service.html';
+      case LegalDocument.dataSources:
+        return 'https://gamesushi.github.io/anitrip/data_sources.html';
     }
   }
 
