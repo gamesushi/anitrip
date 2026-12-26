@@ -55,4 +55,23 @@ void main() {
     expect(find.text('数据来源与版权'), findsWidgets);
     expect(find.textContaining('未经 TMDB 认可或认证'), findsOneWidget);
   });
+
+  test('隐私政策写明韩剧搜索会发给 TMDB，且不再说“没有账户/没有服务器”', () {
+    for (final locale in const [Locale('zh'), Locale('en')]) {
+      final text = LegalDocumentContent.markdown(
+        LegalDocument.privacyPolicy,
+        locale,
+      );
+      expect(text, contains('TMDB'));
+      expect(text, contains('Supabase'));
+      expect(text, isNot(contains('没有账户')));
+      expect(text, isNot(contains('no accounts, no servers')));
+      expect(text, isNot(contains('we have no servers')));
+    }
+    final page = File('docs/legal/privacy_policy.html').readAsStringSync();
+    expect(page, contains('TMDB'));
+    expect(page, isNot(contains('没有账户')));
+    expect(page, isNot(contains('no accounts, no servers')));
+    expect(page, contains('2026-12-27'));
+  });
 }

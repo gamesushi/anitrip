@@ -39,7 +39,7 @@ class LegalDocumentContent {
   /// Last revision date shown at the bottom of every document.
   static String revisionDateLabel(Locale locale) {
     final useZh = locale.languageCode.toLowerCase().startsWith('zh');
-    return useZh ? '最近更新：2026-10-24' : 'Last updated: 2026-10-24';
+    return useZh ? '最近更新：2026-12-27' : 'Last updated: 2026-12-27';
   }
 
   /// Public, App Store-reachable URL for this document. Kept in sync with the
@@ -67,13 +67,14 @@ AniTrip（以下简称「本应用」）由独立开发者 BilyHurington 开发�
 
 ## 一句话总结
 
-**本应用没有账户、没有服务器、没有广告、没有第三方统计或崩溃上报。你的巡礼计划、
-打卡记录与照片全部只保存在你自己的设备上。**
+**本应用不需要账号就能使用：你的巡礼计划、打卡记录与照片默认只保存在你自己的设备上。
+没有广告，没有第三方统计或崩溃上报。只有你登录账号、投稿，或使用韩剧板块时，才会联网（见第四节）。**
 
 ## 一、我们收集的信息
 
-我们不收集任何信息。本应用不存在注册、登录或云同步功能，因此没有任何可用于识别你身份
-的数据被发送至我们或任何第三方。
+不登录账号时，我们不收集任何信息，也没有可用于识别你身份的数据发送给我们。
+登录是可选的：登录后，我们的账号服务（Supabase）会保存你的邮箱、昵称和收藏；你投稿的地点
+会连同账号发给我们审核。详见第四节。
 
 ## 二、存储在你设备上的数据
 
@@ -116,6 +117,10 @@ AniTrip（以下简称「本应用」）由独立开发者 BilyHurington 开发�
   切换为自定义 XYZ 或 MapLibre 样式源。
 - **步行路线**：仅当你点击「缓存步行路线」或使用 App 内导航时，站点和你的位置坐标会发送到
   Valhalla 路线服务（默认 valhalla1.openstreetmap.de）。
+- **韩剧作品信息（韩剧板块）**：你搜索韩剧时，搜索词会发送到我们的 Supabase 函数，再由它转给 TMDB（themoviedb.org）取回作品信息。TMDB 能看到搜索词和我们服务器的地址，看不到你的账号或设备。我们不保存搜索词，但 Supabase 平台的运行日志可能短期记录请求。海报图片直接从 TMDB 的图片服务器下载，请求会带你的 IP 地址。
+- **韩剧取景地**：从我们的 Supabase 数据库读取已核实的取景地，不带你的账号信息。
+- **导航到韩国地点**：当你点击 NAVER 地图、Kakao 地图或 Google 地图按钮时，应用把地点的坐标和名称交给你选的地图应用，之后由该应用自己的隐私政策管辖。
+- **照片位置**：如果你开启了照片位置，在 App 内拍照时的 GPS 位置会写进这张照片的 EXIF 信息，只保存在你的设备上，不会用点位坐标代替，也不会上传。你把原图分享给别人时，对方能看到拍摄地点。可以在「设置 -> 相机」里关闭。
 - **账号（可选）**：登录后，邮箱、昵称和收藏保存在我们的账号服务（Supabase）。不登录则不发送。
 - **投稿（可选）**：投稿的地点名称、作品、坐标、说明和可选照片会连同账号发送给我们审核；
   采纳的地点信息可能以 CC BY-NC-SA 4.0 公开，照片仅用于审核。可在 App 内注销账号。
@@ -130,12 +135,13 @@ AniTrip（以下简称「本应用」）由独立开发者 BilyHurington 开发�
 
 ## 六、数据保留与删除
 
-所有数据在你的设备本地。你可以通过以下方式彻底清除：
+设备上的数据都在本地。你可以通过以下方式清除：
 
 - 在应用内删除对应计划 / 打卡记录；
 - 卸载应用（会同时清除本地数据库与缓存的图片）。
 
-卸载后我们侧不存在任何需要删除的数据，因为我们没有服务器。
+如果你用过账号：在 App 内「注销账号」，会删除你的账号、同步的收藏和未审核的投稿。已被采纳公开的地点信息不含你的账号。
+没有用过账号的话，我们这边没有需要删除的数据。
 
 ## 七、政策更新
 
@@ -155,7 +161,7 @@ AniTrip（以下简称「本应用」）由独立开发者 BilyHurington 开发�
 ## 一、应用性质
 
 AniTrip 是一款**本地优先**的动漫圣地巡礼辅助工具，用于整理巡礼计划、记录打卡并管理
-对比照片。我们**不提供任何形式的账户、云同步或在线服务**，因此也不对任何数据丢失承担责任——
+对比照片。账号和云同步是**可选**功能；设备上的数据由你自己保管，因此我们不对设备上的数据丢失承担责任——
 请在卸载前自行导出重要数据。
 
 ## 二、数据来源与准确性
@@ -215,14 +221,17 @@ BilyHurington. This policy explains how the App handles your information.
 
 ## Short version
 
-**The App has no accounts, no servers, no ads, and no third-party analytics or
-crash reporting. Your pilgrimage plans, visit records and photos stay on your
-own device.**
+**You do not need an account to use the App. Your pilgrimage plans, visit records
+and photos stay on your own device by default. There are no ads and no third-party
+analytics or crash reporting. The App goes online only when you sign in, submit a
+spot, or use the K-Drama section (see section 4).**
 
 ## 1. What we collect
 
-Nothing. There is no sign-up, no login and no cloud sync, so no data that could
-identify you is ever sent to us or to anyone else.
+Without an account, nothing: no data that could identify you is sent to us.
+Signing in is optional. If you do, our account service (Supabase) stores your
+email, nickname and favorites, and spots you submit are sent to us with your
+account for review. See section 4.
 
 ## 2. Data stored on your device
 
@@ -269,6 +278,10 @@ your approximate region from it. Nothing else identifying you is sent.
 - **Walking routes**: only when you cache walking routes or navigate in the app, the
   coordinates of the stops and your position are sent to a Valhalla routing service
   (valhalla1.openstreetmap.de by default).
+- **Korean drama info (K-Drama section)**: when you search for a drama, the search words go to our Supabase function, which forwards them to TMDB (themoviedb.org) and returns the result. TMDB sees the search words and our server's address, not your account or device. We do not store search words, but Supabase platform logs may keep requests for a short time. Posters are downloaded straight from TMDB's image servers, so that request carries your IP address.
+- **Korean filming locations**: verified locations are read from our Supabase database, without your account information.
+- **Navigation to places in Korea**: when you tap the NAVER Map, Kakao Map or Google Maps button, the app hands the place's coordinates and name to the map app you chose. From then on that app's own privacy policy applies.
+- **Photo location**: if you turn on photo location, your GPS position at the moment you take a photo in the app is written into that photo's EXIF data on your device. It is never replaced by the spot's coordinates, and it is not uploaded. Anyone you share the original photo with can see where it was taken. You can turn this off in Settings -> Camera.
 - **Account (optional)**: when signed in, your email, nickname and favorites are stored
   by our account service (Supabase). Nothing is sent without an account.
 - **Submissions (optional)**: a submitted spot (name, work, coordinates, notes, optional
@@ -288,9 +301,12 @@ personal information from anyone.
 
 ## 6. Retention and deletion
 
-Everything is local. To erase your data you can either delete the relevant plan
-or record inside the App, or uninstall the App (which removes the local database
-and cached images). There is nothing to delete on our side — we have no servers.
+Data on your device is local. To erase it, delete the relevant plan or record
+inside the App, or uninstall the App (which removes the local database and cached
+images). If you used an account, use "Delete account" in the App: it removes your
+account, synced favorites and unreviewed submissions. Accepted spot details that
+were published do not contain your account. If you never used an account, there
+is nothing to delete on our side.
 
 ## 7. Changes to this policy
 
@@ -311,9 +327,10 @@ please stop using it.
 ## 1. Nature of the App
 
 AniTrip is a **local-first** anime pilgrimage companion: it helps you organise
-pilgrimage plans, record your visits and manage comparison photos. **We provide
-no account, no cloud sync and no online service**, and therefore accept no
-responsibility for data loss — export anything important before uninstalling.
+pilgrimage plans, record your visits and manage comparison photos. Accounts and
+cloud sync are **optional**. Data kept on your device is yours to look after, so we
+accept no responsibility for data loss on the device — export anything important
+before uninstalling.
 
 ## 2. Data sources and accuracy
 

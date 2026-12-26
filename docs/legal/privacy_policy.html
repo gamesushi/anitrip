@@ -43,15 +43,15 @@
   <!-- ============================ ENGLISH ============================ -->
   <div class="lang lang-en">
     <h1>anitrip — Privacy Policy</h1>
-    <p class="meta">Last updated: 2026-10-24</p>
+    <p class="meta">Last updated: 2026-12-27</p>
 
     <p>AniTrip ("the App") is developed and maintained by an independent developer, BilyHurington. This policy explains how the App handles your information.</p>
 
     <h2>Short version</h2>
-    <p><strong>The App has no accounts, no servers, no ads, and no third-party analytics or crash reporting. Your pilgrimage plans, visit records and photos stay on your own device.</strong></p>
+    <p><strong>You do not need an account to use the App. Your pilgrimage plans, visit records and photos stay on your own device by default. There are no ads and no third-party analytics or crash reporting. The App goes online only when you sign in, submit a spot, or use the K-Drama section (see section 4).</strong></p>
 
     <h2>1. What we collect</h2>
-    <p>Nothing. There is no sign-up, no login and no cloud sync, so no data that could identify you is ever sent to us or to anyone else.</p>
+    <p>Without an account, nothing: no data that could identify you is sent to us. Signing in is optional. If you do, our account service (Supabase) stores your email, nickname and favorites, and spots you submit are sent to us with your account for review. See section 4.</p>
 
     <h2>2. Data stored on your device</h2>
     <p>The following lives in a local database (SQLite) created by the App. Deleting the App deletes it as well:</p>
@@ -87,6 +87,9 @@
       <li><strong>Pilgrimage data / reference images</strong>: the public anitabi dataset and its image service.</li>
       <li><strong>Cover art and metadata</strong>: the public bangumi.tv API (only when a cover is missing).</li>
       <li><strong>Nearest station names</strong>: the OpenStreetMap Overpass API.</li>
+      <li><strong>Korean drama info (K-Drama section)</strong>: when you search for a drama, the search words go to our Supabase function, which forwards them to TMDB (themoviedb.org) and returns the result. TMDB sees the search words and our server's address, not your account or device. We do not store search words, but Supabase platform logs may keep requests for a short time. Posters are downloaded straight from TMDB's image servers, so that request carries your IP address.</li>
+      <li><strong>Korean filming locations</strong>: verified locations are read from our Supabase database, without your account information.</li>
+      <li><strong>Navigation to places in Korea</strong>: when you tap the NAVER Map, Kakao Map or Google Maps button, the app hands the place's coordinates and name to the map app you chose. From then on that app's own privacy policy applies.</li>
       <li><strong>Account (optional)</strong>: if you sign in, your email address and nickname are stored by our account service (Supabase). Your favorites are synced to it. Without an account, nothing is sent.</li>
       <li><strong>Submissions (optional)</strong>: a spot you submit (name, work, coordinates, notes and an optional photo) is sent with your account for review. Accepted spot details may be published under CC BY-NC-SA 4.0; photos are only used for review. You can delete your account in the app; this removes your account, synced favorites and unreviewed submissions.</li>
       <li><strong>Photo location</strong>: if you turn on photo location, your GPS position at the moment you take a photo in the app is written into that photo's EXIF data on your device. It is never replaced by the spot's coordinates, and it is not uploaded. Anyone you share the original photo with can see where it was taken. You can turn this off in Settings -&gt; Camera.</li>
@@ -100,7 +103,7 @@
     <p>The App is not directed at children under 13, and it does not knowingly collect personal information from anyone.</p>
 
     <h2>6. Retention and deletion</h2>
-    <p>Everything is local. To erase your data you can either delete the relevant plan or record inside the App, or uninstall the App (which removes the local database and cached images). There is nothing to delete on our side — we have no servers.</p>
+    <p>Data on your device is local. To erase it, delete the relevant plan or record inside the App, or uninstall the App (which removes the local database and cached images). If you used an account, use “Delete account” in the App: it removes your account, synced favorites and unreviewed submissions. Accepted spot details that were published do not contain your account. If you never used an account, there is nothing to delete on our side.</p>
 
     <h2>7. Changes to this policy</h2>
     <p>If a future version introduces a networked feature, this policy will be updated and surfaced in the App. Continued use means you accept the updated policy.</p>
@@ -112,15 +115,15 @@
   <!-- ============================ 中文 ============================ -->
   <div class="lang lang-zh" hidden>
     <h1>anitrip — 隐私政策</h1>
-    <p class="meta">最近更新：2026-10-24</p>
+    <p class="meta">最近更新：2026-12-27</p>
 
     <p>AniTrip（以下简称「本应用」）由独立开发者 BilyHurington 开发与维护。本政策说明本应用如何处理你的信息。</p>
 
     <h2>一句话总结</h2>
-    <p><strong>本应用没有账户、没有服务器、没有广告、没有第三方统计或崩溃上报。你的巡礼计划、打卡记录与照片全部只保存在你自己的设备上。</strong></p>
+    <p><strong>本应用不需要账号就能使用：你的巡礼计划、打卡记录与照片默认只保存在你自己的设备上。没有广告，没有第三方统计或崩溃上报。只有你登录账号、投稿，或使用韩剧板块时，才会联网（见第四节）。</strong></p>
 
     <h2>一、我们收集的信息</h2>
-    <p>我们不收集任何信息。本应用不存在注册、登录或云同步功能，因此没有任何可用于识别你身份的数据被发送至我们或任何第三方。</p>
+    <p>不登录账号时，我们不收集任何信息，也没有可用于识别你身份的数据发送给我们。登录是可选的：登录后，我们的账号服务（Supabase）会保存你的邮箱、昵称和收藏；你投稿的地点会连同账号发给我们审核。详见第四节。</p>
 
     <h2>二、存储在你设备上的数据</h2>
     <p>以下内容保存在本应用在本机创建的本地数据库中（SQLite），删除应用即一并删除：</p>
@@ -155,6 +158,9 @@
       <li><strong>圣地巡礼数据 / 参考图</strong>：依据 anitabi 公开数据集及其图片服务。</li>
       <li><strong>作品封面与元数据</strong>：bangumi.tv 公开 API（仅在封面缺失时用于解析封面图）。</li>
       <li><strong>最近车站名称</strong>：OpenStreetMap Overpass API（用于推断巡礼点最近车站）。</li>
+      <li><strong>韩剧作品信息（韩剧板块）</strong>：你搜索韩剧时，搜索词会发送到我们的 Supabase 函数，再由它转给 TMDB（themoviedb.org）取回作品信息。TMDB 能看到搜索词和我们服务器的地址，看不到你的账号或设备。我们不保存搜索词，但 Supabase 平台的运行日志可能短期记录请求。海报图片直接从 TMDB 的图片服务器下载，请求会带你的 IP 地址。</li>
+      <li><strong>韩剧取景地</strong>：从我们的 Supabase 数据库读取已核实的取景地，不带你的账号信息。</li>
+      <li><strong>导航到韩国地点</strong>：当你点击 NAVER 地图、Kakao 地图或 Google 地图按钮时，应用把地点的坐标和名称交给你选的地图应用，之后由该应用自己的隐私政策管辖。</li>
       <li><strong>账号（可选）</strong>：登录后，你的邮箱和昵称保存在我们的账号服务（Supabase），收藏会同步到账号。不登录则不发送任何信息。</li>
       <li><strong>投稿（可选）</strong>：你投稿的地点（名称、作品、坐标、说明和可选的照片）会连同账号发送给我们审核。采纳的地点信息可能以 CC BY-NC-SA 4.0 公开，照片仅用于审核。你可以在 App 内注销账号，注销会删除账号、同步的收藏和未审核的投稿。</li>
       <li><strong>照片位置</strong>：如果你开启了照片位置，在 App 内拍照时的 GPS 位置会写进这张照片的 EXIF 信息，只保存在你的设备上，不会用点位坐标代替，也不会上传。你把原图分享给别人时，对方能看到拍摄地点。可以在「设置 -&gt; 相机」里关闭。</li>
@@ -168,12 +174,12 @@
     <p>本应用不面向 13 岁以下儿童，也不会主动收集任何年龄段用户的个人信息。</p>
 
     <h2>六、数据保留与删除</h2>
-    <p>所有数据在你的设备本地。你可以通过以下方式彻底清除：</p>
+    <p>设备上的数据都在本地。你可以通过以下方式清除：</p>
     <ul>
       <li>在应用内删除对应计划 / 打卡记录；</li>
       <li>卸载应用（会同时清除本地数据库与缓存的图片）。</li>
     </ul>
-    <p>卸载后我们侧不存在任何需要删除的数据，因为我们没有服务器。</p>
+    <p>如果你用过账号：在 App 内「注销账号」，会删除你的账号、同步的收藏和未审核的投稿。已被采纳公开的地点信息不含你的账号。没有用过账号的话，我们这边没有需要删除的数据。</p>
 
     <h2>七、政策更新</h2>
     <p>若未来新增需要联网的功能，我们会在新版中更新本政策并在应用内提示。继续使用即视为接受更新后的政策。</p>
