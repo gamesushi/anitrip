@@ -35,6 +35,14 @@ jobs:
           cp web/_headers build/web/
           cp web/plan.html build/web/
 
+      - name: Generate K-Drama SEO pages and sitemap
+        # 只读公开数据（匿名密钥 + 数据库行级安全，只会返回已核实的内容）。
+        # 没配置时只生成 robots.txt、sitemap.xml 和 /k-drama/ 首页。
+        env:
+          SUPABASE_URL: ${{ secrets.ANITRIP_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.ANITRIP_SUPABASE_ANON_KEY }}
+        run: python3 tools/gen_kdrama_seo.py --out build/web
+
       - name: Verify Cloudflare secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

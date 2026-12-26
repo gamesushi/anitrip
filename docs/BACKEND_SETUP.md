@@ -187,3 +187,26 @@ python3 tools/kr_collect.py build --candidates candidates.json --existing existi
 7. 在 Table Editor 打开 `kr_review_queue` 视图，逐个核实：打开来源链接 → 在 NAVER 地图确认坐标 → 把 `drama_scenes.verification_status` 改成 `verified`。
 
 规则：没有来源链接的候选会被拒绝；坐标不在韩国的会被拒绝；只有名字相同不会自动合并（要同一外部 ID、或同地址且 100 米内、或同名且 15 米内）；疑似重复会在来源说明里标出，由你判断。
+
+## 10. SEO 页面和站点地图（韩剧板块）
+
+应用是 Flutter 网页版，搜索引擎看不到里面的内容。`tools/gen_kdrama_seo.py` 会用同一份数据生成普通 HTML 页面：
+
+| 地址 | 内容 |
+|---|---|
+| `/k-drama/` | 已收录的韩剧列表 |
+| `/k-drama/title/<slug>/` | 作品页（TVSeries、ItemList、BreadcrumbList 结构化数据） |
+| `/k-drama/location/<slug>/` | 地点页（TouristAttraction、坐标、NAVER/Kakao/Google 链接） |
+| `/sitemap.xml`、`/robots.txt` | 站点地图 |
+
+只读公开数据，数据库规则保证只会出现已核实的内容和已获许可的图片。每页都有 TMDB 声明和「数据来源与版权」链接。
+
+**自动发布**：`.github/workflows/deploy-pages.yml` 在构建网页后运行它。到 GitHub 仓库 Settings → Secrets 里加两个：`ANITRIP_SUPABASE_URL`、`ANITRIP_SUPABASE_ANON_KEY`（都是公开的那个 anon key，不是 service_role）。没加的话只生成首页、robots 和 sitemap。
+
+**手动**：
+
+```bash
+SUPABASE_URL=https://xxx.supabase.co SUPABASE_ANON_KEY=eyJ... python3 tools/gen_kdrama_seo.py --out build/web
+```
+
+上线后：去 [Google Search Console](https://search.google.com/search-console) 提交 `https://anitrip.pages.dev/sitemap.xml`，再用「富媒体搜索结果测试」抽查一个作品页。
