@@ -228,3 +228,22 @@ python3 tools/kr_gov_import.py batch --csv data_raw/media_locations.csv \
 ```
 
 `tools/data/batch1_dramas.json` 是 10 部剧的 TMDB 编号（用韩文原名精确匹配得到）。生成的 SQL 全是 `pending`，来源标为 `gov_data`，集数从说明文字里的「N회」提取。
+
+## 13. 全量导入政府数据（673 部剧、约 2500 个地点）
+
+三步，都是脚本，不用一段一段粘贴：
+
+```bash
+# 1. 给每个剧名找 TMDB 编号（经过你的 tmdb 函数；韩文原名完全一致才收）
+python3 tools/kr_tmdb_match.py --csv data_raw/media_locations.csv --out data_raw/tmdb_match.json
+# 2. 生成 SQL（out/all/01..04_import.sql 和 99_verify.sql）
+python3 tools/kr_gov_bulk.py --csv data_raw/media_locations.csv --match data_raw/tmdb_match.json --out-dir out/all
+# 3. 用 psql 执行（连接串在 Supabase 控制台 Connect → Session pooler）
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+for f in out/all/0*.sql; do psql "连接串" -v ON_ERROR_STOP=1 -q -f "$f" || break; done
+```
+
+- 导入的全是 `pending`。每个文件是一个事务，出错会整个回滚，可以重跑。
+- 跳过的：没匹配到 TMDB 的（562 行）、有多个同名可能认错的（248 行）。
+- `99_verify.sql`：批量核实。只检查坐标是否在地址所写的行政区内；明显错的标"需要更新"，认不出地区的保持待核实。
+- 《鬼怪》没导入（数据里的剧名 도깨비 与 TMDB 原名不一致），库里已有手工核实的点。
