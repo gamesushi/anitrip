@@ -77,7 +77,10 @@ class KrSpot {
       sceneTitle: text(row['scene_title']),
       sceneDescription: text(row['scene_description']),
       dramaTmdbId: drama['tmdb_id'] as int?,
-      dramaTitle: text(drama['title']),
+      // 界面上优先显示中文名；没有就用库里的标题。
+      dramaTitle: text(drama['translated_title']).isNotEmpty
+          ? text(drama['translated_title'])
+          : text(drama['title']),
     );
   }
 }

@@ -42,6 +42,7 @@ jobs:
           cp web/_redirects build/web/
           cp web/_headers build/web/
           cp web/plan.html build/web/
+          cp web/404.html build/web/
 
       - name: Generate K-Drama SEO pages and sitemap
         # 只读公开数据（匿名密钥 + 数据库行级安全，只会返回已核实的内容）。
