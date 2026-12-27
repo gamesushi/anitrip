@@ -12,6 +12,7 @@ import 'package:anitrip/point_detail/point_detail_sheet.dart';
 import 'package:anitrip/plan/anitabi_map_import_screen.dart';
 import 'package:anitrip/plan/plan_group_manager_screen.dart';
 import 'package:anitrip/plan/pilgrimage_models.dart';
+import 'package:anitrip/content/content_mode.dart';
 import 'package:anitrip/widgets/constrained_menu_anchor.dart';
 import 'package:anitrip/widgets/reference_image_placeholder.dart';
 import 'package:anitrip/l10n/app_localizations.dart';
@@ -394,6 +395,24 @@ void main() {
     expect(find.textContaining('宇治站附近'), findsWidgets);
     expect(find.byTooltip('当前目标'), findsOneWidget);
     expect(find.textContaining('あじろぎの道 / 34.'), findsNothing);
+  });
+
+  testWidgets('韩剧模式下地图不显示动漫计划的内容，切回动漫又出现', (tester) async {
+    addTearDown(() => contentModeController.value = ContentMode.anime);
+    await _pumpApp(tester);
+
+    await tester.tap(find.byIcon(Icons.map_outlined).last);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('宇治站附近'), findsWidgets);
+
+    contentModeController.value = ContentMode.kDrama;
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.textContaining('宇治站附近'), findsNothing);
+    expect(find.byKey(const ValueKey('content-mode-switcher')), findsWidgets);
+
+    contentModeController.value = ContentMode.anime;
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.textContaining('宇治站附近'), findsWidgets);
   });
 
   testWidgets('plan map marker opens detail after selecting the point', (

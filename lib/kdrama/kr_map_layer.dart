@@ -24,7 +24,10 @@ class _KrSpotLayerState extends State<KrSpotLayer> {
   void initState() {
     super.initState();
     widget.controller.addListener(_onChanged);
-    widget.controller.load();
+    // 不能在构建过程中通知监听者，所以等这一帧画完再开始读。
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.controller.load();
+    });
   }
 
   @override
