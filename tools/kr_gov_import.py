@@ -27,6 +27,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -130,6 +131,21 @@ def category_of(place_type, place_name):
     return "other"
 
 
+EPISODE_RE = re.compile(r"(\d+)\s*(?:[~∼\-–,]\s*\d+\s*)*회")
+KNOWN_TYPES = {"cafe", "station", "restaurant", "stay", "store"}
+
+
+def episode_of(description):
+    """从"6회에서 ..."、"1~2회" 这类说明里取第一集。没有就是 None。"""
+    m = EPISODE_RE.search(clean(description))
+    return int(m.group(1)) if m else None
+
+
+def category_for(item):
+    t = clean(item["place_type"]).lower()
+    return t if t in KNOWN_TYPES else category_of(item["place_type"], item["place_name"])
+
+
 def location_slug(name, lat, lng):
     """同名且坐标（约 1 米内）相同才算同一个地点。"""
     key = f"{clean(name)}|{lat:.5f}|{lng:.5f}"
@@ -141,6 +157,10 @@ def sql(value):
     if value is None or value == "":
         return "null"
     return "'" + str(value).replace("'", "''") + "'"
+
+
+def int_sql(value):
+    return "null" if value is None else str(int(value))
 
 
 def num(value):
@@ -181,7 +201,8 @@ def normalize(rows):
     out, skipped = [], {"not_drama": 0, "no_title_or_place": 0, "bad_coords": 0}
     for row in rows:
         item = {key: clean(row.get(col)) for key, col in COLUMNS.items()}
-        if "드라마" not in item["media_type"]:
+        media = item["media_type"].lower()
+        if "드라마" not in media and media != "drama":
             skipped["not_drama"] += 1
             continue
         if not item["title"] or not item["place_name"]:
@@ -249,7 +270,7 @@ def promote_sql(items, title, tmdb_id, slug):
                         sql(it["address"]), sql(it["address"]),
                         num(it["latitude"]), num(it["longitude"]),
                         sql(region), sql(city),
-                        sql(category_of(it["place_type"], it["place_name"])),
+                        sql(category_for(it)),
                         sql(it["description"]), sql(it["opening_hours"]),
                     ]
                 )
@@ -265,8 +286,8 @@ def promote_sql(items, title, tmdb_id, slug):
                 f"and s.source_url = {sql(DATASET_URL)});"
             )
         lines.append(
-            "insert into public.drama_scenes (drama_id, location_id, scene_title, verification_status) "
-            f"select d.id, l.id, {sql(it['place_name'])}, 'pending' "
+            "insert into public.drama_scenes (drama_id, location_id, episode_number, scene_title, scene_description, verification_status, collected_by) "
+            f"select d.id, l.id, {int_sql(episode_of(it['description']))}, {sql(it['place_name'])}, {sql(it['description'])}, 'pending', 'gov_data' "
             f"from public.dramas d, public.kr_locations l where d.tmdb_id = {int(tmdb_id)} and l.slug = {sql(loc)} "
             "and not exists (select 1 from public.drama_scenes x where x.drama_id = d.id and x.location_id = l.id);"
         )
@@ -277,6 +298,10 @@ def promote_sql(items, title, tmdb_id, slug):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="cmd", required=True)
+    batch = sub.add_parser("batch", help="一次提升多部剧：--map 是 [{title,tmdb,slug}] 的 JSON")
+    batch.add_argument("--csv")
+    batch.add_argument("--map", required=True)
+    batch.add_argument("--out", required=True)
     for name in ("stage", "promote"):
         p = sub.add_parser(name)
         p.add_argument("--csv", help="从 data.go.kr 下载的 CSV")
@@ -287,6 +312,20 @@ def main(argv=None):
             p.add_argument("--tmdb", required=True, type=int)
             p.add_argument("--slug", required=True)
     args = parser.parse_args(argv)
+
+    if args.cmd == "batch":
+        items, skipped = normalize(read_csv(args.csv))
+        with open(args.map, encoding="utf-8") as f:
+            wanted = json.load(f)
+        parts = ["-- 由 tools/kr_gov_import.py batch 生成。全部 pending。\n"]
+        for w in wanted:
+            parts.append(promote_sql(items, w["title"], w["tmdb"], w["slug"]))
+            print(f"{w['title']}: {sum(1 for i in items if i['title'] == w['title'])} 行")
+        os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+        with open(args.out, "w", encoding="utf-8") as f:
+            f.write("\n".join(parts))
+        print(f"已写 {args.out}")
+        return
 
     if args.api:
         key = os.environ.get("DATA_GO_KR_KEY")

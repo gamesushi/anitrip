@@ -216,3 +216,15 @@ SUPABASE_URL=https://xxx.supabase.co SUPABASE_ANON_KEY=eyJ... python3 tools/gen_
 `.github/workflows/deploy-pages.yml` 构建网页时会把 `ANITRIP_SUPABASE_URL` 和 `ANITRIP_SUPABASE_ANON_KEY` 两个 secrets 传给 `flutter build web`（和第 10 节用的是同一对）。没配置时照常构建，网页版里账号、韩剧搜索和地图会显示"未配置"。
 
 浏览器要直接调用 `tmdb` 函数，函数需要 CORS，并且要用 `--no-verify-jwt` 部署（见第 7 节），否则预检请求会被拒绝。函数已经带上 CORS。改完函数后要重新部署一次。
+
+## 12. 首批 10 部韩剧（政府数据，待核实）
+
+政府数据集**不用登录**，页面上的「다운로드」按钮直接下载 CSV（15034 行；其中电视剧 7334 行、800 部剧）。
+
+```bash
+# CSV 放在 data_raw/media_locations.csv（已加入 .gitignore）
+python3 tools/kr_gov_import.py batch --csv data_raw/media_locations.csv \
+    --map tools/data/batch1_dramas.json --out out/batch1.sql
+```
+
+`tools/data/batch1_dramas.json` 是 10 部剧的 TMDB 编号（用韩文原名精确匹配得到）。生成的 SQL 全是 `pending`，来源标为 `gov_data`，集数从说明文字里的「N회」提取。

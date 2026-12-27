@@ -61,3 +61,8 @@ app.*.map.json
 
 # Local Supabase settings (flutter run --dart-define-from-file)
 supabase.defines.json
+
+# 政府开放数据原始文件（体积大，可重新下载）
+data_raw/
+out/
+supabase/.temp/

@@ -14,7 +14,7 @@ import kr_gov_import as g  # noqa: E402
 HEADER = "연번,미디어타입,제목,장소명,장소타입,장소설명,영업시간,브레이크타임,휴무일,주소,위도,경도,전화번호,최종작성일\n"
 ROWS = [
     # 正常的剧行
-    "1,드라마,테스트극,테스트 카페,카페,설명 'A',10:00~20:00,,월,서울특별시 중구 세종대로 99,37.5,126.9,02-000,2022-11-25",
+    "1,drama,테스트극,테스트 카페,카페,설명 'A',10:00~20:00,,월,서울특별시 중구 세종대로 99,37.5,126.9,02-000,2022-11-25",
     # 同一个地点出现在第二行（同剧）：场景要去重
     "2,드라마,테스트극,테스트 카페,카페,,,,,서울특별시 중구 세종대로 99,37.5,126.9,,2022-11-25",
     # 电影：跳过
@@ -89,6 +89,47 @@ class ImportTests(unittest.TestCase):
         items, _ = g.normalize(g.read_csv(write_csv("utf-8-sig")))
         with self.assertRaises(SystemExit):
             g.promote_sql(items, "없는극", 1, "x")
+
+    def test_episode_extraction(self):
+        self.assertEqual(g.episode_of("6회에서 김은희가 들린다"), 6)
+        self.assertEqual(g.episode_of("1~2회 촬영"), 1)
+        self.assertEqual(g.episode_of("11-12회에서 이 사우나는"), 11)
+        self.assertIsNone(g.episode_of("SNS에서 유명한 방파제"))
+        self.assertIsNone(g.episode_of(""))
+
+    def test_category_uses_dataset_type_when_known(self):
+        self.assertEqual(g.category_for({"place_type": "cafe", "place_name": "x"}), "cafe")
+        self.assertEqual(g.category_for({"place_type": "playground", "place_name": "주문진 방파제"}), "beach")
+        self.assertEqual(g.category_for({"place_type": "playground", "place_name": "어딘가"}), "other")
+
+    def test_media_type_accepts_english_and_korean(self):
+        rows = [
+            {"연번": "1", "미디어타입": "drama", "제목": "a", "장소명": "b", "위도": "37.5", "경도": "126.9"},
+            {"연번": "2", "미디어타입": "show", "제목": "a", "장소명": "b", "위도": "37.5", "경도": "126.9"},
+            {"연번": "3", "미디어타입": "드라마", "제목": "a", "장소명": "c", "위도": "37.5", "경도": "126.9"},
+        ]
+        items, skipped = g.normalize(rows)
+        self.assertEqual(len(items), 2)
+        self.assertEqual(skipped["not_drama"], 1)
+
+    def test_scene_sql_uses_integer_episode_not_quoted_text(self):
+        items, _ = g.normalize(g.read_csv(write_csv("utf-8-sig")))
+        items[0]["description"] = "6회에서 촬영"
+        text = g.promote_sql(items, "테스트극", 99999, "test-drama")
+        self.assertIn("select d.id, l.id, 6, ", text)
+        self.assertIn("select d.id, l.id, null, ", text)
+        self.assertIn("'gov_data'", text)
+
+    def test_batch_command(self):
+        d = tempfile.mkdtemp()
+        mapping = os.path.join(d, "m.json")
+        with open(mapping, "w", encoding="utf-8") as f:
+            f.write('[{"title": "테스트극", "tmdb": 99999, "slug": "test-drama"}]')
+        out = os.path.join(d, "o.sql")
+        g.main(["batch", "--csv", write_csv("utf-8-sig"), "--map", mapping, "--out", out])
+        text = open(out, encoding="utf-8").read()
+        self.assertIn("tmdb_id", text)
+        self.assertNotIn("'verified'", text)
 
     def test_cli_end_to_end(self):
         out = os.path.join(tempfile.mkdtemp(), "o", "stage.sql")
