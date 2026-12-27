@@ -58,6 +58,41 @@ void main() {
       expect(seen.single.queryParameters['dramas.tmdb_id'], 'eq.67915');
     });
 
+    test('超过 1000 行时分页读完（Supabase 单次上限 1000）', () async {
+      final offsets = <String?>[];
+      Map<String, dynamic> row(int i) => {
+        'episode_number': i,
+        'scene_title': '',
+        'kr_locations': {
+          'id': 'loc-$i',
+          'slug': 'slug-$i',
+          'name': '地点$i',
+          'latitude': 37.5,
+          'longitude': 126.9,
+        },
+        'dramas': {'tmdb_id': 1, 'title': 'x'},
+      };
+      final repo = KrSpotRepository(
+        backend: _backend,
+        httpClient: MockClient((request) async {
+          final offset = request.url.queryParameters['offset'];
+          offsets.add(offset);
+          final start = int.parse(offset!);
+          final count = start == 0 ? 1000 : 5;
+          return http.Response.bytes(
+            utf8.encode(jsonEncode([for (var i = 0; i < count; i++) row(start + i)])),
+            200,
+          );
+        }),
+      );
+
+      final spots = await repo.allSpots();
+
+      expect(spots.length, 1005);
+      expect(offsets, ['0', '1000']);
+      expect(spots.last.name, '地点1004');
+    });
+
     test('没配置后端返回空，不发请求', () async {
       final seen = <Uri>[];
       final repo = KrSpotRepository(

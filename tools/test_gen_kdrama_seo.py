@@ -141,6 +141,45 @@ class SeoTests(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(out, "k-drama", "index.html")))
         self.assertTrue(os.path.exists(os.path.join(out, "robots.txt")))
 
+    def test_fetch_rest_pages_until_short_page(self):
+        import io
+        import urllib.request
+
+        calls = []
+
+        class Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def fake_urlopen(req, timeout=0):
+            calls.append(req.full_url)
+            offset = int(req.full_url.split("offset=")[1].split("&")[0])
+            n = s.PAGE if offset == 0 else 3
+            return Resp(json.dumps([{"i": offset + i} for i in range(n)]).encode())
+
+        original = urllib.request.urlopen
+        urllib.request.urlopen = fake_urlopen
+        try:
+            rows = s.fetch_rest("https://x.supabase.co", "k", "drama_scenes", {"order": "id.asc"})
+        finally:
+            urllib.request.urlopen = original
+        self.assertEqual(len(rows), s.PAGE + 3)
+        self.assertEqual(len(calls), 2)
+        self.assertIn("limit=1000", calls[0])
+        self.assertIn("order=id.asc", calls[0])
+
+    def test_scenes_are_sorted_by_episode_on_the_page(self):
+        data = {"scenes": [
+            {"episode_number": None, "scene_description": "", "kr_locations": loc("l3", "地点C"), "dramas": drama("x", "剧")},
+            {"episode_number": 5, "scene_description": "", "kr_locations": loc("l2", "地点B"), "dramas": drama("x", "剧")},
+            {"episode_number": 2, "scene_description": "", "kr_locations": loc("l1", "地点A"), "dramas": drama("x", "剧")},
+        ]}
+        dramas, _ = s.organize(data)
+        self.assertEqual([sp["loc"]["name"] for sp in dramas["x"]["spots"]], ["地点A", "地点B", "地点C"])
+
     def test_cli_with_fixture(self):
         d = tempfile.mkdtemp()
         fixture = os.path.join(d, "f.json")

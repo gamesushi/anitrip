@@ -41,11 +41,22 @@ def jsonld(obj):
     return text.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
 
+PAGE = 1000  # Supabase 单次最多返回 1000 行，要分页
+
+
 def fetch_rest(base, key, table, params):
-    url = f"{base.rstrip('/')}/rest/v1/{table}?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"apikey": key, "Authorization": f"Bearer {key}"})
-    with urllib.request.urlopen(req, timeout=60) as res:
-        return json.loads(res.read().decode("utf-8"))
+    """分页读完一张表。params 里的 order 必须能唯一排序，否则翻页会漏行或重复。"""
+    rows, offset = [], 0
+    while True:
+        page_params = {**params, "limit": PAGE, "offset": offset}
+        url = f"{base.rstrip('/')}/rest/v1/{table}?" + urllib.parse.urlencode(page_params)
+        req = urllib.request.Request(url, headers={"apikey": key, "Authorization": f"Bearer {key}"})
+        with urllib.request.urlopen(req, timeout=60) as res:
+            batch = json.loads(res.read().decode("utf-8"))
+        rows.extend(batch)
+        if len(batch) < PAGE:
+            return rows
+        offset += PAGE
 
 
 def load_remote(base, key):
@@ -55,13 +66,14 @@ def load_remote(base, key):
             "select": "episode_number,scene_title,scene_description,"
             "kr_locations(slug,name,name_ko,name_en,address,address_ko,latitude,longitude,region,city,category,description),"
             "dramas(tmdb_id,slug,title,original_title,translated_title,overview,poster_path,first_air_date,updated_at)",
-            "order": "episode_number.asc.nullslast",
+            "order": "id.asc",
         },
     )
     media = fetch_rest(
         base, key, "location_media",
         {
             "select": "image_url,source_name,source_url,copyright_owner,license_type,attribution,kr_locations(slug)",
+            "order": "id.asc",
         },
     )
     return {"scenes": scenes, "media": media}
@@ -87,6 +99,9 @@ def organize(data):
         dr["spots"].append({"loc": lo, **scene})
         if all(x["slug"] != dr["slug"] for x in lo["dramas"]):
             lo["dramas"].append(dr)
+    # 页面里的场景按集数排（没有集数的放最后）
+    for dr in dramas.values():
+        dr["spots"].sort(key=lambda sp: (sp["episode"] is None, sp["episode"] or 0, sp["loc"]["name"]))
     for m in data.get("media") or []:
         slug = ((m.get("kr_locations") or {}).get("slug"))
         if slug in locations and m.get("image_url") and m.get("license_type") and m.get("source_name"):

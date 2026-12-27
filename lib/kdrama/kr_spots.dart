@@ -100,37 +100,49 @@ class KrSpotRepository {
   /// 所有已核实的取景地（地图用）。
   Future<List<KrSpot>> allSpots() => _fetch();
 
+  /// Supabase 单次最多返回 1000 行，所以分页读完。
+  static const pageSize = 1000;
+
   Future<List<KrSpot>> _fetch({int? tmdbId}) async {
     if (!isConfigured) return const [];
-    final uri = Uri.parse('${_backend.url}/rest/v1/drama_scenes').replace(
-      queryParameters: {
-        'select':
-            'episode_number,scene_title,scene_description,'
-            'kr_locations(id,slug,name,name_ko,name_en,address_ko,'
-            'latitude,longitude,region,city,category),'
-            'dramas!inner(tmdb_id,title,translated_title)',
-        if (tmdbId != null) 'dramas.tmdb_id': 'eq.$tmdbId',
-        'order': 'episode_number.asc.nullslast',
-      },
-    );
-    final response = await _http
-        .get(
-          uri,
-          headers: {
-            'apikey': _backend.anonKey,
-            'Authorization': 'Bearer ${_backend.anonKey}',
-            'Accept': 'application/json',
-          },
-        )
-        .timeout(const Duration(seconds: 12));
-    if (response.statusCode != 200) {
-      throw Exception('HTTP ${response.statusCode}');
+    final spots = <KrSpot>[];
+    for (var offset = 0; ; offset += pageSize) {
+      final uri = Uri.parse('${_backend.url}/rest/v1/drama_scenes').replace(
+        queryParameters: {
+          'select':
+              'episode_number,scene_title,scene_description,'
+              'kr_locations(id,slug,name,name_ko,name_en,address_ko,'
+              'latitude,longitude,region,city,category),'
+              'dramas!inner(tmdb_id,title,translated_title)',
+          if (tmdbId != null) 'dramas.tmdb_id': 'eq.$tmdbId',
+          // 翻页要能唯一排序，否则会漏行或重复。
+          'order': 'episode_number.asc.nullslast,id.asc',
+          'limit': '$pageSize',
+          'offset': '$offset',
+        },
+      );
+      final response = await _http
+          .get(
+            uri,
+            headers: {
+              'apikey': _backend.anonKey,
+              'Authorization': 'Bearer ${_backend.anonKey}',
+              'Accept': 'application/json',
+            },
+          )
+          .timeout(const Duration(seconds: 20));
+      if (response.statusCode != 200) {
+        throw Exception('HTTP ${response.statusCode}');
+      }
+      final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+      if (decoded is! List) return spots;
+      for (final row in decoded) {
+        if (row is Map<String, dynamic>) {
+          final spot = KrSpot.fromSceneRow(row);
+          if (spot != null) spots.add(spot);
+        }
+      }
+      if (decoded.length < pageSize) return spots;
     }
-    final decoded = jsonDecode(utf8.decode(response.bodyBytes));
-    if (decoded is! List) return const [];
-    return [
-      for (final row in decoded)
-        if (row is Map<String, dynamic>) ?KrSpot.fromSceneRow(row),
-    ];
   }
 }
