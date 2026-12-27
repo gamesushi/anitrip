@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
 import '../l10n/app_localizations.dart';
+import '../widgets/image_viewer_screen.dart';
 import 'drama.dart';
 import 'kr_spots.dart';
 import 'tmdb_client.dart';
@@ -36,6 +39,9 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
   List<KrSpot> _spots = const [];
   bool _spotsLoaded = false;
 
+  /// 集数 → 这一集的截图（TMDB）。
+  Map<int, String> _episodeStills = const {};
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -50,10 +56,27 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
     try {
       final spots = await repository.spotsForDrama(widget.drama.tmdbId);
       if (mounted) setState(() => _spots = spots);
+      if (spots.any((s) => s.episodeNumber != null)) {
+        unawaited(_loadEpisodeStills());
+      }
     } catch (_) {
       // 读不到就当作还没有取景地。
     } finally {
       if (mounted) setState(() => _spotsLoaded = true);
+    }
+  }
+
+  /// 只读第 1 季：绝大多数韩剧只有一季，取景地数据里也没有季数。
+  Future<void> _loadEpisodeStills() async {
+    final client = widget.client ?? TmdbClient();
+    try {
+      final stills = await client.episodeStills(
+        widget.drama.tmdbId,
+        language: tmdbLanguageFor(Localizations.localeOf(context)),
+      );
+      if (mounted) setState(() => _episodeStills = stills);
+    } catch (_) {
+      // 没有截图就不显示。
     }
   }
 
@@ -65,6 +88,11 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
     } catch (_) {
       // 补全失败就继续显示搜索结果里已有的信息。
     }
+  }
+
+  String? _episodeStillFor(KrSpot spot) {
+    final n = spot.episodeNumber;
+    return n == null ? null : _episodeStills[n];
   }
 
   @override
@@ -131,6 +159,33 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
               ),
             ],
           ),
+          if (drama.stills.isNotEmpty) ...[
+            const SizedBox(height: 20),
+            Text(l10n.kdramaStillsTitle, style: heading),
+            const SizedBox(height: 8),
+            SizedBox(
+              height: 110,
+              child: ListView.separated(
+                key: const ValueKey('kdrama-stills'),
+                scrollDirection: Axis.horizontal,
+                itemCount: drama.stills.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  final path = drama.stills[index];
+                  return _StillImage(
+                    key: ValueKey('kdrama-still-$index'),
+                    url: tmdbImageUrl(path, size: 'w300')!,
+                    width: 196,
+                    height: 110,
+                    onTap: () => ImageViewerScreen.show(
+                      context,
+                      imageUrl: tmdbImageUrl(path, size: 'original'),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
           const SizedBox(height: 20),
           Text(l10n.kdramaSpotsTitle, style: heading),
           const SizedBox(height: 6),
@@ -151,6 +206,24 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
               ListTile(
                 key: ValueKey('kdrama-spot-${spot.slug}'),
                 contentPadding: EdgeInsets.zero,
+                leading: _episodeStillFor(spot) == null
+                    ? null
+                    : _StillImage(
+                        url: tmdbImageUrl(
+                          _episodeStillFor(spot),
+                          size: 'w185',
+                        )!,
+                        width: 72,
+                        height: 44,
+                        label: l10n.kdramaEpisodeStill(spot.episodeNumber!),
+                        onTap: () => ImageViewerScreen.show(
+                          context,
+                          imageUrl: tmdbImageUrl(
+                            _episodeStillFor(spot),
+                            size: 'original',
+                          ),
+                        ),
+                      ),
                 title: Text(spot.name),
                 subtitle: Text(
                   [
@@ -161,6 +234,15 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
                   ].join(' · '),
                 ),
               ),
+          if (_episodeStills.isNotEmpty &&
+              _spots.any((s) => _episodeStillFor(s) != null))
+            Text(
+              l10n.kdramaStillsNote,
+              style: const TextStyle(
+                color: AppColors.textSecondary,
+                fontSize: 11,
+              ),
+            ),
           if (drama.overview.isNotEmpty) ...[
             const SizedBox(height: 20),
             Text(l10n.kdramaOverviewTitle, style: heading),
@@ -182,9 +264,79 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
           const SizedBox(height: 24),
           Text(
             l10n.kdramaTmdbCredit,
-            style: const TextStyle(color: AppColors.textSecondary, fontSize: 11),
+            style: const TextStyle(
+              color: AppColors.textSecondary,
+              fontSize: 11,
+            ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// 一张 TMDB 图片：圆角、点开看大图；有 [label] 时在图上标出（例如"第 3 集画面"）。
+class _StillImage extends StatelessWidget {
+  const _StillImage({
+    required this.url,
+    required this.width,
+    required this.height,
+    required this.onTap,
+    this.label,
+    super.key,
+  });
+
+  final String url;
+  final double width;
+  final double height;
+  final VoidCallback onTap;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: label,
+      child: GestureDetector(
+        onTap: onTap,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(6),
+          child: SizedBox(
+            width: width,
+            height: height,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.network(
+                  url,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) =>
+                      const ColoredBox(color: AppColors.surface),
+                ),
+                if (label != null)
+                  Align(
+                    alignment: Alignment.bottomLeft,
+                    child: Container(
+                      color: Colors.black54,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 3,
+                        vertical: 1,
+                      ),
+                      child: Text(
+                        label!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 8,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

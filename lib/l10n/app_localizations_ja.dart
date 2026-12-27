@@ -5047,4 +5047,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get krNoSpotsOnMap => '韓国の確認済みロケ地はまだありません。';
+
+  @override
+  String get kdramaStillsTitle => '場面写真';
+
+  @override
+  String kdramaEpisodeStill(int n) {
+    return '第$n話の場面';
+  }
+
+  @override
+  String get kdramaStillsNote => '場面写真は TMDB 提供です。その話の場面で、この場所とは限りません。';
 }

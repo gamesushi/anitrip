@@ -15,6 +15,7 @@ class Drama {
     this.backdropPath,
     this.firstAirDate,
     this.cast = const [],
+    this.stills = const [],
     this.updatedAt,
   });
 
@@ -33,6 +34,9 @@ class Drama {
   final String? backdropPath;
   final DateTime? firstAirDate;
   final List<CastMember> cast;
+
+  /// 剧照（TMDB 的 backdrops）：图片路径，按评分从高到低。
+  final List<String> stills;
 
   /// 从 TMDB 取这份数据的时间。
   final DateTime? updatedAt;

@@ -2249,5 +2249,9 @@
   "krNavGoogle": "Google Maps",
   "krCopyAddress": "Copia indirizzo",
   "krAddressCopied": "Indirizzo copiato",
-  "krNoSpotsOnMap": "Ancora nessuna location verificata sulla mappa della Corea."
+  "krNoSpotsOnMap": "Ancora nessuna location verificata sulla mappa della Corea.",
+  "kdramaStillsTitle": "Fotogrammi",
+  "kdramaEpisodeStill": "Fotogramma ep. {n}",
+  "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
+  "kdramaStillsNote": "I fotogrammi provengono da TMDB. Mostrano l'episodio, non per forza questo luogo."
 }

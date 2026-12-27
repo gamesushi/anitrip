@@ -5122,4 +5122,16 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get krNoSpotsOnMap => 'ยังไม่มีสถานที่ที่ตรวจสอบแล้วบนแผนที่เกาหลี';
+
+  @override
+  String get kdramaStillsTitle => 'ภาพนิ่ง';
+
+  @override
+  String kdramaEpisodeStill(int n) {
+    return 'ภาพจากตอนที่ $n';
+  }
+
+  @override
+  String get kdramaStillsNote =>
+      'ภาพจาก TMDB เป็นภาพของตอนนั้น ไม่จำเป็นต้องเป็นสถานที่นี้';
 }

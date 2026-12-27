@@ -80,7 +80,9 @@ void main() {
           final start = int.parse(offset!);
           final count = start == 0 ? 1000 : 5;
           return http.Response.bytes(
-            utf8.encode(jsonEncode([for (var i = 0; i < count; i++) row(start + i)])),
+            utf8.encode(
+              jsonEncode([for (var i = 0; i < count; i++) row(start + i)]),
+            ),
             200,
           );
         }),
@@ -144,7 +146,10 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: KDramaDetailScreen(
           drama: const Drama(tmdbId: 67915, name: '鬼怪'),
-          client: TmdbClient(token: '', backend: const BackendConfig(url: '', anonKey: '')),
+          client: TmdbClient(
+            token: '',
+            backend: const BackendConfig(url: '', anonKey: ''),
+          ),
           spots: _repo([]),
         ),
       ),
@@ -156,6 +161,63 @@ void main() {
     expect(find.textContaining('第 1 集'), findsOneWidget);
   });
 
+  testWidgets('详情页显示剧照，并把第 N 集的画面放在该集的取景地旁边', (tester) async {
+    final client = TmdbClient(
+      token: 'x',
+      backend: const BackendConfig(url: '', anonKey: ''),
+      httpClient: MockClient((request) async {
+        if (request.url.path.endsWith('/season/1')) {
+          return http.Response.bytes(
+            utf8.encode(
+              jsonEncode({
+                'episodes': [
+                  {'episode_number': 1, 'still_path': '/ep1.jpg'},
+                ],
+              }),
+            ),
+            200,
+          );
+        }
+        return http.Response.bytes(
+          utf8.encode(
+            jsonEncode({
+              'id': 67915,
+              'name': '鬼怪',
+              'original_name': '도깨비',
+              'images': {
+                'backdrops': [
+                  {'file_path': '/a.jpg'},
+                  {'file_path': '/b.jpg'},
+                ],
+              },
+            }),
+          ),
+          200,
+        );
+      }),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('zh'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: KDramaDetailScreen(
+          drama: const Drama(tmdbId: 67915, name: '鬼怪'),
+          client: client,
+          spots: _repo([]),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('剧照'), findsOneWidget);
+    expect(find.byKey(const ValueKey('kdrama-still-0')), findsOneWidget);
+    expect(find.byKey(const ValueKey('kdrama-still-1')), findsOneWidget);
+    // 第 1 集的取景地旁边有这一集的画面，并标明
+    expect(find.text('第 1 集画面'), findsOneWidget);
+    expect(find.textContaining('不一定是这个地点'), findsOneWidget);
+  });
+
   testWidgets('没有取景地时显示提示', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -164,8 +226,13 @@ void main() {
         supportedLocales: AppLocalizations.supportedLocales,
         home: KDramaDetailScreen(
           drama: const Drama(tmdbId: 1, name: 'x'),
-          client: TmdbClient(token: '', backend: const BackendConfig(url: '', anonKey: '')),
-          spots: KrSpotRepository(backend: const BackendConfig(url: '', anonKey: '')),
+          client: TmdbClient(
+            token: '',
+            backend: const BackendConfig(url: '', anonKey: ''),
+          ),
+          spots: KrSpotRepository(
+            backend: const BackendConfig(url: '', anonKey: ''),
+          ),
         ),
       ),
     );

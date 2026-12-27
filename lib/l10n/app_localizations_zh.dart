@@ -5010,6 +5010,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get krNoSpotsOnMap => '韩国地图上还没有核实过的取景地。';
+
+  @override
+  String get kdramaStillsTitle => '剧照';
+
+  @override
+  String kdramaEpisodeStill(int n) {
+    return '第 $n 集画面';
+  }
+
+  @override
+  String get kdramaStillsNote => '剧照来自 TMDB，是这一集的画面，不一定是这个地点。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -9994,4 +10005,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get krNoSpotsOnMap => '韓國地圖上還沒有核實過的取景地。';
+
+  @override
+  String get kdramaStillsTitle => '劇照';
+
+  @override
+  String kdramaEpisodeStill(int n) {
+    return '第 $n 集畫面';
+  }
+
+  @override
+  String get kdramaStillsNote => '劇照來自 TMDB，是這一集的畫面，不一定是這個地點。';
 }

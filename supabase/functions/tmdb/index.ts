@@ -6,13 +6,14 @@
 //   需带 apikey / Authorization: Bearer <anon key>（Supabase 默认校验）。
 // 只放行读取作品用的两类路径，其它一律拒绝。
 
-const ALLOWED = [/^\/search\/tv$/, /^\/tv\/\d+$/];
+const ALLOWED = [/^\/search\/tv$/, /^\/tv\/\d+$/, /^\/tv\/\d+\/season\/\d+$/];
 const ALLOWED_PARAMS = new Set([
   "query",
   "language",
   "include_adult",
   "append_to_response",
   "page",
+  "include_image_language",
 ]);
 
 // 网页版 App 在浏览器里调用，需要 CORS。函数里没有任何秘密，数据本来就是公开的，所以允许任意来源。

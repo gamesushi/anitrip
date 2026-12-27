@@ -75,7 +75,9 @@ class _KrSpotLayerState extends State<KrSpotLayer> {
       items: places,
       positionOf: (p) => p.position,
       camera: camera,
-      radiusPixels: camera.zoom >= mapClusterMaxZoom ? 1 : mapClusterRadiusPixels,
+      radiusPixels: camera.zoom >= mapClusterMaxZoom
+          ? 1
+          : mapClusterRadiusPixels,
     );
     return MarkerLayer(
       markers: [
@@ -94,7 +96,8 @@ class _KrSpotLayerState extends State<KrSpotLayer> {
                   )
                 : _PlacePin(
                     key: ValueKey('kr-pin-${cluster.items.single.id}'),
-                    onTap: () => showKrPlaceSheet(context, cluster.items.single),
+                    onTap: () =>
+                        showKrPlaceSheet(context, cluster.items.single),
                   ),
           ),
       ],
@@ -150,7 +153,8 @@ class KrFilterBar extends StatelessWidget {
     return ListenableBuilder(
       listenable: controller,
       builder: (context, _) {
-        if (controller.loaded && controller.places.isEmpty &&
+        if (controller.loaded &&
+            controller.places.isEmpty &&
             controller.dramaFilter == null &&
             controller.regionFilter == null) {
           return Material(
@@ -172,7 +176,10 @@ class KrFilterBar extends StatelessWidget {
                 key: const ValueKey('kr-filter-drama'),
                 onSelected: controller.filterDrama,
                 itemBuilder: (_) => [
-                  PopupMenuItem<int?>(value: null, child: Text(l10n.krAllDramas)),
+                  PopupMenuItem<int?>(
+                    value: null,
+                    child: Text(l10n.krAllDramas),
+                  ),
                   for (final e in dramas.entries)
                     PopupMenuItem<int?>(value: e.key, child: Text(e.value)),
                 ],
@@ -186,7 +193,10 @@ class KrFilterBar extends StatelessWidget {
                 key: const ValueKey('kr-filter-region'),
                 onSelected: controller.filterRegion,
                 itemBuilder: (_) => [
-                  PopupMenuItem<String?>(value: null, child: Text(l10n.krAllRegions)),
+                  PopupMenuItem<String?>(
+                    value: null,
+                    child: Text(l10n.krAllRegions),
+                  ),
                   for (final r in controller.regions)
                     PopupMenuItem<String?>(value: r, child: Text(r)),
                 ],
@@ -271,7 +281,10 @@ class KrPlaceSheet extends StatelessWidget {
             ),
             if (spot.nameKo.isNotEmpty || spot.nameEn.isNotEmpty)
               Text(
-                [spot.nameKo, spot.nameEn].where((e) => e.isNotEmpty).join(' · '),
+                [
+                  spot.nameKo,
+                  spot.nameEn,
+                ].where((e) => e.isNotEmpty).join(' · '),
               ),
             if (spot.area.isNotEmpty) Text(spot.area),
             const SizedBox(height: 8),
@@ -374,7 +387,10 @@ class KrRouteSheet extends StatelessWidget {
                     ListTile(
                       dense: true,
                       contentPadding: EdgeInsets.zero,
-                      leading: CircleAvatar(radius: 12, child: Text('${i + 1}')),
+                      leading: CircleAvatar(
+                        radius: 12,
+                        child: Text('${i + 1}'),
+                      ),
                       title: Text(ordered[i].name),
                       subtitle: Text(ordered[i].dramaTitles.join(' · ')),
                     ),
@@ -387,16 +403,17 @@ class KrRouteSheet extends StatelessWidget {
               children: [
                 FilledButton(
                   key: const ValueKey('kr-route-google'),
-                  onPressed: () => openGoogleRoute([
-                    for (final p in ordered) p.position,
-                  ]),
+                  onPressed: () =>
+                      openGoogleRoute([for (final p in ordered) p.position]),
                   child: Text(l10n.krNavGoogle),
                 ),
                 OutlinedButton(
                   key: const ValueKey('kr-route-naver-first'),
                   onPressed: () => openNaver(
                     first.position,
-                    first.first.nameKo.isNotEmpty ? first.first.nameKo : first.name,
+                    first.first.nameKo.isNotEmpty
+                        ? first.first.nameKo
+                        : first.name,
                   ),
                   child: Text(l10n.krNavNaver),
                 ),
@@ -404,7 +421,9 @@ class KrRouteSheet extends StatelessWidget {
                   key: const ValueKey('kr-route-kakao-first'),
                   onPressed: () => openKakao(
                     first.position,
-                    first.first.nameKo.isNotEmpty ? first.first.nameKo : first.name,
+                    first.first.nameKo.isNotEmpty
+                        ? first.first.nameKo
+                        : first.name,
                   ),
                   child: Text(l10n.krNavKakao),
                 ),

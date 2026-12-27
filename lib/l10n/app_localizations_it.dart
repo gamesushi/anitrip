@@ -5201,4 +5201,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get krNoSpotsOnMap =>
       'Ancora nessuna location verificata sulla mappa della Corea.';
+
+  @override
+  String get kdramaStillsTitle => 'Fotogrammi';
+
+  @override
+  String kdramaEpisodeStill(int n) {
+    return 'Fotogramma ep. $n';
+  }
+
+  @override
+  String get kdramaStillsNote =>
+      'I fotogrammi provengono da TMDB. Mostrano l\'episodio, non per forza questo luogo.';
 }

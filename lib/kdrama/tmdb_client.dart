@@ -19,7 +19,9 @@ class TmdbConfig {
 
 /// 海报、剧照和头像的完整地址。[size] 例如 w185、w500。
 String? tmdbImageUrl(String? path, {String size = 'w500'}) =>
-    path == null || path.isEmpty ? null : '${TmdbConfig.imageBaseUrl}/$size$path';
+    path == null || path.isEmpty
+    ? null
+    : '${TmdbConfig.imageBaseUrl}/$size$path';
 
 /// TMDB 接口要的语言代码。
 String tmdbLanguageFor(Locale locale) {
@@ -82,8 +84,7 @@ class TmdbClient {
     final results = (json['results'] as List?) ?? const [];
     return [
       for (final item in results)
-        if (item is Map<String, dynamic> && _isKorean(item))
-          _fromSummary(item),
+        if (item is Map<String, dynamic> && _isKorean(item)) _fromSummary(item),
     ];
   }
 
@@ -91,9 +92,31 @@ class TmdbClient {
   Future<Drama> detail(int tmdbId, {String language = 'zh-CN'}) async {
     final json = await _get('/tv/$tmdbId', {
       'language': language,
-      'append_to_response': 'credits,translations',
+      'append_to_response': 'credits,translations,images',
+      // 剧照大多没有语言标记（null），不加这一项会被语言过滤掉。
+      'include_image_language': 'null,ko,en,zh',
     });
     return _fromDetail(json);
+  }
+
+  /// 某一季每一集的截图：集数 → 图片路径。没有截图的集不在里面。
+  Future<Map<int, String>> episodeStills(
+    int tmdbId, {
+    int season = 1,
+    String language = 'zh-CN',
+  }) async {
+    final json = await _get('/tv/$tmdbId/season/$season', {
+      'language': language,
+    });
+    final episodes = (json['episodes'] as List?) ?? const [];
+    return {
+      for (final e in episodes)
+        if (e is Map &&
+            e['episode_number'] is int &&
+            e['still_path'] is String &&
+            (e['still_path'] as String).isNotEmpty)
+          e['episode_number'] as int: e['still_path'] as String,
+    };
   }
 
   Future<Map<String, dynamic>> _get(
@@ -104,17 +127,17 @@ class TmdbClient {
     final Uri uri;
     final Map<String, String> headers;
     if (_token.isNotEmpty) {
-      uri = Uri.parse('${TmdbConfig.apiBaseUrl}$path').replace(
-        queryParameters: query,
-      );
+      uri = Uri.parse(
+        '${TmdbConfig.apiBaseUrl}$path',
+      ).replace(queryParameters: query);
       headers = {
         'Authorization': 'Bearer $_token',
         'Accept': 'application/json',
       };
     } else {
-      uri = Uri.parse('${_backend.url}/functions/v1/tmdb').replace(
-        queryParameters: {'path': path, ...query},
-      );
+      uri = Uri.parse(
+        '${_backend.url}/functions/v1/tmdb',
+      ).replace(queryParameters: {'path': path, ...query});
       headers = {
         'apikey': _backend.anonKey,
         'Authorization': 'Bearer ${_backend.anonKey}',
@@ -123,9 +146,7 @@ class TmdbClient {
     }
     final http.Response response;
     try {
-      response = await _http
-          .get(uri, headers: headers)
-          .timeout(_timeout);
+      response = await _http.get(uri, headers: headers).timeout(_timeout);
     } on TimeoutException {
       throw const TmdbException('request timed out');
     }
@@ -171,6 +192,8 @@ class TmdbClient {
 
     final original = (j['original_name'] as String?) ?? '';
     final castJson = ((j['credits'] as Map?)?['cast'] as List?) ?? const [];
+    final backdrops =
+        ((j['images'] as Map?)?['backdrops'] as List?) ?? const [];
     return Drama(
       tmdbId: j['id'] as int,
       name: (j['name'] as String?) ?? original,
@@ -191,6 +214,10 @@ class TmdbClient {
               character: (c['character'] as String?) ?? '',
               photoPath: c['profile_path'] as String?,
             ),
+      ],
+      stills: [
+        for (final b in backdrops.take(20))
+          if (b is Map && b['file_path'] is String) b['file_path'] as String,
       ],
       updatedAt: _now(),
     );

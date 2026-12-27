@@ -5172,4 +5172,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get krNoSpotsOnMap => 'На карте Кореи пока нет проверенных мест.';
+
+  @override
+  String get kdramaStillsTitle => 'Кадры';
+
+  @override
+  String kdramaEpisodeStill(int n) {
+    return 'Кадр из серии $n';
+  }
+
+  @override
+  String get kdramaStillsNote =>
+      'Кадры из TMDB. Кадр серии показывает серию, а не обязательно это место.';
 }

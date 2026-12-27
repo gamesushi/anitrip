@@ -45,6 +45,12 @@ const _detailJson = {
       {'name': '孔刘', 'character': '金信', 'profile_path': '/gy.jpg'},
     ],
   },
+  'images': {
+    'backdrops': [
+      {'file_path': '/still1.jpg'},
+      {'file_path': '/still2.jpg'},
+    ],
+  },
   'translations': {
     'translations': [
       {
@@ -75,6 +81,20 @@ TmdbClient _client({
     headers?.add(request.headers);
     if (request.url.path.endsWith('/search/tv')) {
       return http.Response.bytes(utf8.encode(jsonEncode(_searchJson)), 200);
+    }
+    if (request.url.path.endsWith('/tv/67915/season/1')) {
+      return http.Response.bytes(
+        utf8.encode(
+          jsonEncode({
+            'episodes': [
+              {'episode_number': 1, 'still_path': '/ep1.jpg'},
+              {'episode_number': 2, 'still_path': null},
+              {'episode_number': 3, 'still_path': ''},
+            ],
+          }),
+        ),
+        200,
+      );
     }
     if (request.url.path.endsWith('/tv/67915')) {
       return http.Response.bytes(utf8.encode(jsonEncode(_detailJson)), 200);
@@ -119,6 +139,25 @@ void main() {
       expect(drama.displayNames.length, 3);
     });
 
+    test('详情请求带上剧照，且不按语言过滤掉无语言的图', () async {
+      final seen = <Uri>[];
+      final drama = await _client(seen: seen).detail(67915);
+      expect(drama.stills, ['/still1.jpg', '/still2.jpg']);
+      expect(
+        seen.single.queryParameters['append_to_response'],
+        contains('images'),
+      );
+      expect(
+        seen.single.queryParameters['include_image_language'],
+        startsWith('null'),
+      );
+    });
+
+    test('分集截图：只收有图的集', () async {
+      final stills = await _client().episodeStills(67915);
+      expect(stills, {1: '/ep1.jpg'});
+    });
+
     test('没有令牌时抛出未配置', () async {
       expect(
         _client(token: '').search('x'),
@@ -133,7 +172,9 @@ void main() {
     test('界面语言对应 TMDB 语言', () {
       expect(tmdbLanguageFor(const Locale('zh')), 'zh-CN');
       expect(
-        tmdbLanguageFor(const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant')),
+        tmdbLanguageFor(
+          const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+        ),
         'zh-TW',
       );
       expect(tmdbLanguageFor(const Locale('ko')), 'ko-KR');
@@ -158,7 +199,10 @@ void main() {
       host(KDramaHome(onOpenMap: () {}, client: _client())),
     );
 
-    await tester.enterText(find.byKey(const ValueKey('kdrama-search-field')), '鬼怪');
+    await tester.enterText(
+      find.byKey(const ValueKey('kdrama-search-field')),
+      '鬼怪',
+    );
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump();
 
@@ -170,13 +214,23 @@ void main() {
 
     expect(find.byType(KDramaDetailScreen), findsOneWidget);
     expect(find.text('Guardian: The Lonely and Great God'), findsOneWidget);
+    await tester.dragUntilVisible(
+      find.text('孔刘  ·  金信'),
+      find.byKey(const ValueKey('kdrama-detail')),
+      const Offset(0, -200),
+    );
     expect(find.text('孔刘  ·  金信'), findsOneWidget);
     expect(find.text('已收录 0 处取景地'), findsOneWidget);
   });
 
   testWidgets('没配置令牌时提示，不报错', (tester) async {
     await tester.pumpWidget(
-      host(KDramaHome(onOpenMap: () {}, client: _client(token: ''))),
+      host(
+        KDramaHome(
+          onOpenMap: () {},
+          client: _client(token: ''),
+        ),
+      ),
     );
     expect(find.textContaining('TMDB 访问令牌'), findsOneWidget);
   });

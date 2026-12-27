@@ -2249,5 +2249,9 @@
   "krNavGoogle": "Google Maps",
   "krCopyAddress": "Копировать адрес",
   "krAddressCopied": "Адрес скопирован",
-  "krNoSpotsOnMap": "На карте Кореи пока нет проверенных мест."
+  "krNoSpotsOnMap": "На карте Кореи пока нет проверенных мест.",
+  "kdramaStillsTitle": "Кадры",
+  "kdramaEpisodeStill": "Кадр из серии {n}",
+  "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
+  "kdramaStillsNote": "Кадры из TMDB. Кадр серии показывает серию, а не обязательно это место."
 }

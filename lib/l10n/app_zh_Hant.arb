@@ -2528,5 +2528,9 @@
   "krNavGoogle": "Google 地圖",
   "krCopyAddress": "複製地址",
   "krAddressCopied": "地址已複製",
-  "krNoSpotsOnMap": "韓國地圖上還沒有核實過的取景地。"
+  "krNoSpotsOnMap": "韓國地圖上還沒有核實過的取景地。",
+  "kdramaStillsTitle": "劇照",
+  "kdramaEpisodeStill": "第 {n} 集畫面",
+  "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
+  "kdramaStillsNote": "劇照來自 TMDB，是這一集的畫面，不一定是這個地點。"
 }

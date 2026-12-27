@@ -2528,5 +2528,9 @@
   "krNavGoogle": "Google マップ",
   "krCopyAddress": "住所をコピー",
   "krAddressCopied": "住所をコピーしました",
-  "krNoSpotsOnMap": "韓国の確認済みロケ地はまだありません。"
+  "krNoSpotsOnMap": "韓国の確認済みロケ地はまだありません。",
+  "kdramaStillsTitle": "場面写真",
+  "kdramaEpisodeStill": "第{n}話の場面",
+  "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
+  "kdramaStillsNote": "場面写真は TMDB 提供です。その話の場面で、この場所とは限りません。"
 }

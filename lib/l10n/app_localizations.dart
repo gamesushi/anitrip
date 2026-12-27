@@ -9078,6 +9078,24 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'韩国地图上还没有核实过的取景地。'**
   String get krNoSpotsOnMap;
+
+  /// No description provided for @kdramaStillsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'剧照'**
+  String get kdramaStillsTitle;
+
+  /// No description provided for @kdramaEpisodeStill.
+  ///
+  /// In zh, this message translates to:
+  /// **'第 {n} 集画面'**
+  String kdramaEpisodeStill(int n);
+
+  /// No description provided for @kdramaStillsNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'剧照来自 TMDB，是这一集的画面，不一定是这个地点。'**
+  String get kdramaStillsNote;
 }
 
 class _AppLocalizationsDelegate

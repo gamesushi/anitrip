@@ -5037,4 +5037,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get krNoSpotsOnMap => '한국 지도에 확인된 촬영지가 아직 없습니다.';
+
+  @override
+  String get kdramaStillsTitle => '스틸컷';
+
+  @override
+  String kdramaEpisodeStill(int n) {
+    return '$n화 장면';
+  }
+
+  @override
+  String get kdramaStillsNote => '스틸컷은 TMDB 제공이며, 해당 회차의 장면으로 이 장소가 아닐 수 있습니다.';
 }

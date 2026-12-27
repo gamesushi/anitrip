@@ -5149,4 +5149,16 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get krNoSpotsOnMap => 'Belum ada lokasi yang disahkan di peta Korea.';
+
+  @override
+  String get kdramaStillsTitle => 'Gambar pegun';
+
+  @override
+  String kdramaEpisodeStill(int n) {
+    return 'Gambar ep. $n';
+  }
+
+  @override
+  String get kdramaStillsNote =>
+      'Gambar daripada TMDB. Ia menunjukkan episod itu, bukan semestinya tempat ini.';
 }

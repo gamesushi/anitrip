@@ -2249,5 +2249,9 @@
   "krNavGoogle": "Google Maps",
   "krCopyAddress": "Sao chép địa chỉ",
   "krAddressCopied": "Đã sao chép địa chỉ",
-  "krNoSpotsOnMap": "Chưa có địa điểm nào được xác minh trên bản đồ Hàn Quốc."
+  "krNoSpotsOnMap": "Chưa có địa điểm nào được xác minh trên bản đồ Hàn Quốc.",
+  "kdramaStillsTitle": "Ảnh trong phim",
+  "kdramaEpisodeStill": "Cảnh tập {n}",
+  "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
+  "kdramaStillsNote": "Ảnh lấy từ TMDB, là cảnh của tập đó, không nhất thiết là địa điểm này."
 }

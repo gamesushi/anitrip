@@ -67,11 +67,10 @@ class KrSpotsController extends ChangeNotifier {
       if (s.dramaTmdbId != null) s.dramaTmdbId!: s.dramaTitle,
   };
 
-  List<String> get regions =>
-      {
-        for (final s in _all)
-          if (s.region.isNotEmpty) s.region,
-      }.toList(growable: false)..sort();
+  List<String> get regions => {
+    for (final s in _all)
+      if (s.region.isNotEmpty) s.region,
+  }.toList(growable: false)..sort();
 
   void filterDrama(int? tmdbId) {
     _dramaFilter = tmdbId;

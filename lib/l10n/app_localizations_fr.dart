@@ -5165,4 +5165,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get krNoSpotsOnMap =>
       'Aucun lieu vérifié sur la carte de Corée pour l\'instant.';
+
+  @override
+  String get kdramaStillsTitle => 'Photos du drama';
+
+  @override
+  String kdramaEpisodeStill(int n) {
+    return 'Image de l\'ép. $n';
+  }
+
+  @override
+  String get kdramaStillsNote =>
+      'Les images viennent de TMDB. Elles montrent l\'épisode, pas forcément ce lieu.';
 }

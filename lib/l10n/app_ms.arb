@@ -2249,5 +2249,9 @@
   "krNavGoogle": "Google Maps",
   "krCopyAddress": "Salin alamat",
   "krAddressCopied": "Alamat disalin",
-  "krNoSpotsOnMap": "Belum ada lokasi yang disahkan di peta Korea."
+  "krNoSpotsOnMap": "Belum ada lokasi yang disahkan di peta Korea.",
+  "kdramaStillsTitle": "Gambar pegun",
+  "kdramaEpisodeStill": "Gambar ep. {n}",
+  "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
+  "kdramaStillsNote": "Gambar daripada TMDB. Ia menunjukkan episod itu, bukan semestinya tempat ini."
 }

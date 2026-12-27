@@ -97,8 +97,7 @@ class KrSpotRepository {
   bool get isConfigured => _backend.isConfigured;
 
   /// 某部剧（按 TMDB id）的取景地，按集数排序。没配置后端就返回空。
-  Future<List<KrSpot>> spotsForDrama(int tmdbId) =>
-      _fetch(tmdbId: tmdbId);
+  Future<List<KrSpot>> spotsForDrama(int tmdbId) => _fetch(tmdbId: tmdbId);
 
   /// 所有已核实的取景地（地图用）。
   Future<List<KrSpot>> allSpots() => _fetch();

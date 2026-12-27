@@ -5159,4 +5159,16 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get krNoSpotsOnMap =>
       'Chưa có địa điểm nào được xác minh trên bản đồ Hàn Quốc.';
+
+  @override
+  String get kdramaStillsTitle => 'Ảnh trong phim';
+
+  @override
+  String kdramaEpisodeStill(int n) {
+    return 'Cảnh tập $n';
+  }
+
+  @override
+  String get kdramaStillsNote =>
+      'Ảnh lấy từ TMDB, là cảnh của tập đó, không nhất thiết là địa điểm này.';
 }
