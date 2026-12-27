@@ -73,8 +73,11 @@ class DesktopPilgrimageRepository extends SamplePilgrimageRepository {
   Future<PilgrimagePlan> createPlan({
     required String name,
     required String area,
+    String contentType = planContentAnime,
   }) {
-    return _withPlanSave(() => super.createPlan(name: name, area: area));
+    return _withPlanSave(
+      () => super.createPlan(name: name, area: area, contentType: contentType),
+    );
   }
 
   @override

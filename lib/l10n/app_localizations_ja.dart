@@ -5058,4 +5058,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get kdramaStillsNote => '場面写真は TMDB 提供です。その話の場面で、この場所とは限りません。';
+
+  @override
+  String get krAddToPlan => '巡礼プランに追加';
+
+  @override
+  String get krAddedToPlan => '韓国ドラマの巡礼プランに追加しました';
+
+  @override
+  String get krAddToPlanFailed => '追加できませんでした。もう一度お試しください。';
+
+  @override
+  String get krNotInKorea => '韓国にいないため、ソウルを表示します。';
+
+  @override
+  String get krPlanDefaultName => '韓国ドラマ巡礼';
+
+  @override
+  String get krPlanDefaultArea => '韓国';
 }

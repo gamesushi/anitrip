@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'app_theme.dart';
+import 'content/content_mode.dart';
 import 'favorites/favorites_store.dart';
 import 'data/anitabi_image_source_scope.dart';
 import 'data/pilgrimage_repository.dart';
@@ -63,6 +64,7 @@ class _AppShellState extends State<AppShell> {
     super.initState();
     _settings = widget.settings;
     _incomingPlanFiles.listen(_importPlanFromPath);
+    contentModeController.addListener(_onContentModeChanged);
     _initializeApp();
   }
 
@@ -70,7 +72,8 @@ class _AppShellState extends State<AppShell> {
   void didUpdateWidget(AppShell oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.settings != oldWidget.settings) {
-      final languageChanged = widget.settings.language != oldWidget.settings.language;
+      final languageChanged =
+          widget.settings.language != oldWidget.settings.language;
       setState(() {
         _settings = widget.settings;
       });
@@ -82,6 +85,7 @@ class _AppShellState extends State<AppShell> {
 
   @override
   void dispose() {
+    contentModeController.removeListener(_onContentModeChanged);
     _planController?.dispose();
     _exploreSearchRequest.dispose();
     _mapFocusRequest.dispose();
@@ -126,6 +130,12 @@ class _AppShellState extends State<AppShell> {
         // framework assertion `_dependents.isEmpty`.
       }
       widget.onSettingsChanged(settings);
+      unawaited(
+        contentModeController.rememberPlan(
+          plan.isKDrama ? ContentMode.kDrama : ContentMode.anime,
+          plan.id,
+        ),
+      );
     } on StateError catch (error) {
       // No plans available (e.g. fresh install without sample data) — not fatal.
       // Show the shell with a null controller; PlanScreen should handle it gracefully.
@@ -153,7 +163,58 @@ class _AppShellState extends State<AppShell> {
     // Temp folders left by an export the app was killed in the middle of.
     unawaited(sweepStaleExportSpools());
     await _loadActivePlan();
+    await _syncPlanWithMode();
     await _loadInitialIncomingPlanFile();
+  }
+
+  void _onContentModeChanged() => unawaited(_syncPlanWithMode());
+
+  bool _syncingPlan = false;
+
+  /// 让当前计划跟着板块走：动漫模式用动漫计划，韩剧模式用韩剧计划。
+  /// 先用这个板块上次用的计划，再用最近改过的；韩剧模式一个都没有就新建一个。
+  Future<void> _syncPlanWithMode() async {
+    if (_syncingPlan || !mounted) return;
+    final mode = contentModeController.value;
+    final wanted = mode == ContentMode.kDrama
+        ? planContentKDrama
+        : planContentAnime;
+    if (_planController?.plan.contentType == wanted) return;
+    _syncingPlan = true;
+    try {
+      final plans = await widget.repository.loadPlans();
+      final candidates = [
+        for (final plan in plans)
+          if (plan.contentType == wanted) plan,
+      ];
+      final remembered = contentModeController.lastPlanId(mode);
+      String? target;
+      if (candidates.any((p) => p.id == remembered)) {
+        target = remembered;
+      } else if (candidates.isNotEmpty) {
+        candidates.sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+        target = candidates.first.id;
+      } else if (mode == ContentMode.kDrama && mounted) {
+        final l10n = AppLocalizations.of(context)!;
+        final created = await widget.repository.createPlan(
+          name: l10n.krPlanDefaultName,
+          area: l10n.krPlanDefaultArea,
+          contentType: planContentKDrama,
+        );
+        target = created.id;
+      }
+      if (target == null || !mounted) return;
+      await widget.repository.setActivePlan(target);
+      await _loadActivePlan();
+    } catch (error) {
+      debugPrint('Failed to switch plan for content mode: $error');
+    } finally {
+      _syncingPlan = false;
+    }
+    // 切换期间板块又变了：再对一次。
+    if (mounted && contentModeController.value != mode) {
+      unawaited(_syncPlanWithMode());
+    }
   }
 
   void _openMap() {
@@ -224,10 +285,16 @@ class _AppShellState extends State<AppShell> {
   Future<void> _openPlanManager() async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => PlanManagerScreen(repository: widget.repository),
+        builder: (_) => PlanManagerScreen(
+          repository: widget.repository,
+          contentType: contentModeController.value == ContentMode.kDrama
+              ? planContentKDrama
+              : planContentAnime,
+        ),
       ),
     );
     await _loadActivePlan();
+    await _syncPlanWithMode();
   }
 
   Future<void> _openAddPoints() async {
@@ -329,7 +396,11 @@ class _AppShellState extends State<AppShell> {
         return;
       }
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context)!.appShellPlanFileImportFailed)),
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.appShellPlanFileImportFailed,
+          ),
+        ),
       );
     }
   }
@@ -508,7 +579,9 @@ class _PlanLoadState extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                hasError ? l10n.appShellPlanLoadFailed : l10n.appShellPlanLoading,
+                hasError
+                    ? l10n.appShellPlanLoadFailed
+                    : l10n.appShellPlanLoading,
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,

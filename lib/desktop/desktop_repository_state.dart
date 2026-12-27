@@ -175,6 +175,7 @@ Map<String, Object?> _planJson(PilgrimagePlan plan) {
     'name': plan.name,
     'area': plan.area,
     'memo': plan.memo,
+    'contentType': plan.contentType,
     'createdAt': plan.createdAt.toIso8601String(),
     'updatedAt': plan.updatedAt.toIso8601String(),
     'currentPointId': plan.currentPointId,
@@ -194,6 +195,7 @@ PilgrimagePlan _planFromJson(Map<String, Object?> json) {
     name: _stringValue(json['name'], fallback: '桌面端计划'),
     area: _stringValue(json['area'], fallback: ''),
     memo: _stringValue(json['memo'], fallback: ''),
+    contentType: normalizePlanContentType(json['contentType']),
     works: works,
     groups: _listMaps(json['groups']).map(_groupFromJson).toList(),
     points: _listMaps(

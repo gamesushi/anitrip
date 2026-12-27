@@ -5134,4 +5134,22 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get kdramaStillsNote =>
       'ภาพจาก TMDB เป็นภาพของตอนนั้น ไม่จำเป็นต้องเป็นสถานที่นี้';
+
+  @override
+  String get krAddToPlan => 'เพิ่มในแผนเดินทาง';
+
+  @override
+  String get krAddedToPlan => 'เพิ่มในแผนตามรอยซีรีส์แล้ว';
+
+  @override
+  String get krAddToPlanFailed => 'เพิ่มไม่สำเร็จ โปรดลองอีกครั้ง';
+
+  @override
+  String get krNotInKorea => 'คุณไม่ได้อยู่ในเกาหลี แผนที่จึงแสดงโซล';
+
+  @override
+  String get krPlanDefaultName => 'ทริปตามรอยซีรีส์';
+
+  @override
+  String get krPlanDefaultArea => 'เกาหลี';
 }

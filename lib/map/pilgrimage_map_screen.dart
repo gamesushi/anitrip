@@ -8,6 +8,7 @@ import 'package:geolocator/geolocator.dart';
 import '../content/content_mode.dart';
 import '../content/content_mode_switcher.dart';
 import '../kdrama/kr_map_layer.dart';
+import '../kdrama/kr_plan_points.dart';
 import '../kdrama/kr_spots_controller.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -169,6 +170,7 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
   List<MapSpot> _spots = const [];
   PilgrimagePlan? _aggregatedPlan;
   List<PilgrimagePlan>? _aggregatedSnapshot;
+  ContentMode? _aggregatedMode;
 
   /// Works the user un-ticked. Empty = every work is wanted (the default), so
   /// newly imported works show up automatically.
@@ -692,20 +694,26 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
   void _rebuildAggregateIfNeeded() {
     if (_aggregatedPlan != null &&
         identical(_aggregatedPlan, _controller.plan) &&
-        identical(_aggregatedSnapshot, _snapshotPlans)) {
+        identical(_aggregatedSnapshot, _snapshotPlans) &&
+        _aggregatedMode == contentModeController.value) {
       return;
     }
     final active = _controller.plan;
+    // 地图只画当前板块的计划：动漫模式画动漫计划，韩剧模式画韩剧计划。
+    final wanted = contentModeController.value == ContentMode.kDrama
+        ? planContentKDrama
+        : planContentAnime;
     _plans = [
-      active,
+      if (active.contentType == wanted) active,
       for (final plan in _snapshotPlans ?? const <PilgrimagePlan>[])
-        if (plan.id != active.id) plan,
+        if (plan.id != active.id && plan.contentType == wanted) plan,
     ];
     _plansById = {for (final plan in _plans) plan.id: plan};
     _entries = flattenPlanPoints(_plans);
     _spots = clusterSpots(_entries);
     _aggregatedPlan = active;
     _aggregatedSnapshot = _snapshotPlans;
+    _aggregatedMode = contentModeController.value;
   }
 
   VisitStatus _statusOf(MapPointEntry entry) {
@@ -914,7 +922,15 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
       _follower.seed(location);
       _followLocation = true;
       _syncFollower(widget.isActive);
-      _mapController.move(location, 16);
+      final mode = contentModeController.value;
+      if (mode == ContentMode.kDrama && !mode.containsPoint(location)) {
+        _followLocation = false;
+        _syncFollower(widget.isActive);
+        _mapController.move(mode.fallbackCenter, 11);
+        _showSnackBar(AppLocalizations.of(context)!.krNotInKorea);
+      } else {
+        _mapController.move(location, 16);
+      }
     } on TimeoutException {
       if (!mounted) return;
       _showSnackBar(AppLocalizations.of(context)!.gpsTimeout);
@@ -1266,6 +1282,24 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
     );
   }
 
+  /// 把韩剧取景地加进当前的韩剧计划（韩剧模式下，当前计划就是韩剧计划）。
+  Future<bool> _addKrPlaceToPlan(KrPlace place) async {
+    final repository = _controller.repository;
+    final plan = _controller.plan;
+    if (repository == null || !plan.isKDrama) return false;
+    if (plan.points.any((p) => p.id == krPointId(place))) return true;
+    try {
+      final updated = await repository.addPointToPlan(
+        planId: plan.id,
+        point: krPlaceToPoint(place),
+      );
+      _controller.applyPlan(updated);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   void _showSnackBar(String message) {
     if (!mounted) {
       return;
@@ -1561,15 +1595,17 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
             children: [
               configuredMapTileLayer(widget.settings),
               if (contentModeController.value == ContentMode.kDrama)
-                KrSpotLayer(controller: krSpotsController),
-              if (!isKr)
-                PolygonLayer(
-                  polygons: groupAreaPolygons(
-                    groups,
-                    selectedGroupId: selectedGroupId,
-                  ),
+                KrSpotLayer(
+                  controller: krSpotsController,
+                  onAddToPlan: _addKrPlaceToPlan,
                 ),
-              if (_showRecommendedRoutes && !isKr)
+              PolygonLayer(
+                polygons: groupAreaPolygons(
+                  groups,
+                  selectedGroupId: selectedGroupId,
+                ),
+              ),
+              if (_showRecommendedRoutes)
                 ListenableBuilder(
                   listenable: _routeLegs,
                   builder: (context, _) => PlanRouteLayer(
@@ -1603,161 +1639,145 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
                   );
                 },
               ),
-              if (isKr && _currentLocation != null)
-                MarkerLayer(
-                  markers: [
-                    Marker(
-                      point: _currentLocation!,
-                      width: 44,
-                      height: 44,
-                      child: CurrentLocationMarker(heading: _heading),
-                    ),
-                  ],
-                ),
-              if (!isKr)
-                ListenableBuilder(
-                  listenable: Listenable.merge([
-                    _visibleBoundsNotifier,
-                    _clusterZoomStep,
-                  ]),
-                  builder: (context, _) {
-                    final visibleBounds = _visibleBoundsNotifier.value;
-                    final thumbnailPointIds = _thumbnailPointIdsForCurrentView(
-                      displayedSpots.map((spot) => spot.representative.point),
-                      visibleBounds,
+              ListenableBuilder(
+                listenable: Listenable.merge([
+                  _visibleBoundsNotifier,
+                  _clusterZoomStep,
+                ]),
+                builder: (context, _) {
+                  final visibleBounds = _visibleBoundsNotifier.value;
+                  final thumbnailPointIds = _thumbnailPointIdsForCurrentView(
+                    displayedSpots.map((spot) => spot.representative.point),
+                    visibleBounds,
+                  );
+                  final sequenceByPointId = _showRecommendedRoutes
+                      ? _routeSequenceByPointId(groups)
+                      : const <String, int>{};
+                  Marker spotMarker(_DisplaySpot displaySpot) {
+                    final entry = displaySpot.representative;
+                    final point = entry.point;
+                    final isSelected = displaySpot.spot.entries.any(
+                      (candidate) => candidate.point.id == _selectedPointId,
                     );
-                    final sequenceByPointId = _showRecommendedRoutes
-                        ? _routeSequenceByPointId(groups)
-                        : const <String, int>{};
-                    Marker spotMarker(_DisplaySpot displaySpot) {
-                      final entry = displaySpot.representative;
-                      final point = entry.point;
-                      final isSelected = displaySpot.spot.entries.any(
-                        (candidate) => candidate.point.id == _selectedPointId,
-                      );
-                      final showThumbnail =
-                          _showThumbnailMarkers &&
-                          (isSelected || thumbnailPointIds.contains(point.id));
-                      final status = _spotStatus(displaySpot.markerEntries);
-                      final markerColor = _markerColorFor(
-                        entry,
-                        groups,
-                        groupPlanId: groupPlan?.id,
-                      );
-                      final marker = _showThumbnailMarkers
-                          ? MapThumbnailMarker(
-                              key: ValueKey(
-                                'plan-map-thumbnail-marker-${point.id}',
-                              ),
-                              selected: isSelected,
-                              imported: status == VisitStatus.completed,
-                              showThumbnail: showThumbnail,
-                              markerColor: markerColor,
-                              imageLoadLimiter: _thumbnailLoadLimiter,
-                              localPath: point.referenceThumbnailPath,
-                              imageUrl: hasRemoteReferenceImage(point)
-                                  ? point.referenceImageUrl
-                                  : null,
-                              imageSource: widget.settings.anitabiImageSource,
-                              onTap: () =>
-                                  _selectSpot(displaySpot.markerEntries),
-                            )
-                          : _PointMarker(
-                              selected: isSelected,
-                              status: status,
-                              sequenceNumber: sequenceByPointId[point.id],
-                              color: markerColor,
-                              onTap: () =>
-                                  _selectSpot(displaySpot.markerEntries),
-                            );
-                      final badgeCount = displaySpot.visible.length;
-                      Widget child = marker;
-                      if (badgeCount > 1) {
-                        child = Stack(
-                          clipBehavior: Clip.none,
-                          children: [
-                            Positioned.fill(child: marker),
-                            Positioned(
-                              top: 0,
-                              right: showThumbnail ? 4 : 0,
-                              child: IgnorePointer(
-                                child: MapSpotCountBadge(count: badgeCount),
-                              ),
+                    final showThumbnail =
+                        _showThumbnailMarkers &&
+                        (isSelected || thumbnailPointIds.contains(point.id));
+                    final status = _spotStatus(displaySpot.markerEntries);
+                    final markerColor = _markerColorFor(
+                      entry,
+                      groups,
+                      groupPlanId: groupPlan?.id,
+                    );
+                    final marker = _showThumbnailMarkers
+                        ? MapThumbnailMarker(
+                            key: ValueKey(
+                              'plan-map-thumbnail-marker-${point.id}',
                             ),
-                          ],
-                        );
-                      }
-                      if (!displaySpot.highlighted && !isSelected) {
-                        child = Opacity(opacity: 0.4, child: child);
-                      }
-                      return Marker(
-                        key: ValueKey('plan-map-marker-${point.id}'),
-                        point: displaySpot.spot.center,
-                        width: _showThumbnailMarkers
-                            ? (showThumbnail ? 84 : 24)
-                            : 44,
-                        height: _showThumbnailMarkers
-                            ? (showThumbnail ? 82 : 24)
-                            : 44,
-                        alignment: _showThumbnailMarkers
-                            ? (showThumbnail
-                                  ? Alignment.topCenter
-                                  : Alignment.center)
-                            : Alignment.center,
-                        child: child,
-                      );
-                    }
-
-                    Marker clusterMarker(
-                      MapMarkerCluster<_DisplaySpot> cluster,
-                    ) {
-                      final l10n = AppLocalizations.of(context)!;
-                      final count = cluster.items.length;
-                      final done = cluster.items
-                          .where(
-                            (spot) =>
-                                _spotStatus(spot.markerEntries) ==
-                                VisitStatus.completed,
+                            selected: isSelected,
+                            imported: status == VisitStatus.completed,
+                            showThumbnail: showThumbnail,
+                            markerColor: markerColor,
+                            imageLoadLimiter: _thumbnailLoadLimiter,
+                            localPath: point.referenceThumbnailPath,
+                            imageUrl: hasRemoteReferenceImage(point)
+                                ? point.referenceImageUrl
+                                : null,
+                            imageSource: widget.settings.anitabiImageSource,
+                            onTap: () => _selectSpot(displaySpot.markerEntries),
                           )
-                          .length;
-                      return Marker(
-                        key: ValueKey(
-                          'plan-map-cluster-${cluster.items.first.representative.point.id}',
-                        ),
-                        point: cluster.position,
-                        width: mapClusterBadgeDiameter,
-                        height: mapClusterBadgeDiameter,
-                        child: MapMarkerClusterBadge(
-                          count: count,
-                          doneCount: done,
-                          semanticLabel: l10n.mapClusterSemantics(count, done),
-                          onTap: () => _mapController.move(
-                            cluster.position,
-                            nextClusterZoom(_mapController.camera),
+                        : _PointMarker(
+                            selected: isSelected,
+                            status: status,
+                            sequenceNumber: sequenceByPointId[point.id],
+                            color: markerColor,
+                            onTap: () => _selectSpot(displaySpot.markerEntries),
+                          );
+                    final badgeCount = displaySpot.visible.length;
+                    Widget child = marker;
+                    if (badgeCount > 1) {
+                      child = Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          Positioned.fill(child: marker),
+                          Positioned(
+                            top: 0,
+                            right: showThumbnail ? 4 : 0,
+                            child: IgnorePointer(
+                              child: MapSpotCountBadge(count: badgeCount),
+                            ),
                           ),
-                        ),
+                        ],
                       );
                     }
-
-                    final clusters = _clusterSpots(mapSpots);
-                    return MarkerLayer(
-                      markers: [
-                        for (final cluster in clusters)
-                          if (cluster.isCluster)
-                            clusterMarker(cluster)
-                          else
-                            spotMarker(cluster.items.single),
-                        if (_currentLocation != null)
-                          Marker(
-                            point: _currentLocation!,
-                            width: 44,
-                            height: 44,
-                            child: CurrentLocationMarker(heading: _heading),
-                          ),
-                      ],
+                    if (!displaySpot.highlighted && !isSelected) {
+                      child = Opacity(opacity: 0.4, child: child);
+                    }
+                    return Marker(
+                      key: ValueKey('plan-map-marker-${point.id}'),
+                      point: displaySpot.spot.center,
+                      width: _showThumbnailMarkers
+                          ? (showThumbnail ? 84 : 24)
+                          : 44,
+                      height: _showThumbnailMarkers
+                          ? (showThumbnail ? 82 : 24)
+                          : 44,
+                      alignment: _showThumbnailMarkers
+                          ? (showThumbnail
+                                ? Alignment.topCenter
+                                : Alignment.center)
+                          : Alignment.center,
+                      child: child,
                     );
-                  },
-                ),
+                  }
+
+                  Marker clusterMarker(MapMarkerCluster<_DisplaySpot> cluster) {
+                    final l10n = AppLocalizations.of(context)!;
+                    final count = cluster.items.length;
+                    final done = cluster.items
+                        .where(
+                          (spot) =>
+                              _spotStatus(spot.markerEntries) ==
+                              VisitStatus.completed,
+                        )
+                        .length;
+                    return Marker(
+                      key: ValueKey(
+                        'plan-map-cluster-${cluster.items.first.representative.point.id}',
+                      ),
+                      point: cluster.position,
+                      width: mapClusterBadgeDiameter,
+                      height: mapClusterBadgeDiameter,
+                      child: MapMarkerClusterBadge(
+                        count: count,
+                        doneCount: done,
+                        semanticLabel: l10n.mapClusterSemantics(count, done),
+                        onTap: () => _mapController.move(
+                          cluster.position,
+                          nextClusterZoom(_mapController.camera),
+                        ),
+                      ),
+                    );
+                  }
+
+                  final clusters = _clusterSpots(mapSpots);
+                  return MarkerLayer(
+                    markers: [
+                      for (final cluster in clusters)
+                        if (cluster.isCluster)
+                          clusterMarker(cluster)
+                        else
+                          spotMarker(cluster.items.single),
+                      if (_currentLocation != null)
+                        Marker(
+                          point: _currentLocation!,
+                          width: 44,
+                          height: 44,
+                          child: CurrentLocationMarker(heading: _heading),
+                        ),
+                    ],
+                  );
+                },
+              ),
               if (!isKr &&
                   _layers.communitySpots &&
                   _community.spots.isNotEmpty)
@@ -1847,8 +1867,7 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
                       onClear: selectedWorkCount == 1 ? _clearWorkFocus : null,
                     ),
                   ],
-                  if (selectedGroup != null &&
-                      contentModeController.value != ContentMode.kDrama) ...[
+                  if (selectedGroup != null) ...[
                     if (widget.onStartSearch != null || showWorkFilter)
                       const SizedBox(height: 8),
                     _MapGroupFilterBar(
@@ -2014,10 +2033,8 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
           ),
           Align(
             alignment: Alignment.bottomCenter,
-            child: isKr
-                ? const SizedBox.shrink()
-                : _entries.isEmpty
-                ? const _EmptyMapCard()
+            child: _entries.isEmpty
+                ? (isKr ? const SizedBox.shrink() : const _EmptyMapCard())
                 : selectedDisplay == null || selectedEntry == null
                 ? const SizedBox.shrink()
                 : selectedDisplay.spot.isShared

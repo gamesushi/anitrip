@@ -51,8 +51,7 @@ enum ContentMode {
   final List<GeoBox> regions;
 
   /// [point] 是否落在本板块的地区内。
-  bool containsPoint(LatLng point) =>
-      regions.any((box) => box.contains(point));
+  bool containsPoint(LatLng point) => regions.any((box) => box.contains(point));
 
   /// 地图默认中心：用户所在位置在本板块地区内就用它，否则用板块的默认城市。
   LatLng defaultMapCenter(LatLng? userLocation) =>
@@ -74,12 +73,39 @@ class ContentModeController extends ValueNotifier<ContentMode> {
 
   final LocalJsonStore _store;
 
+  /// 每个板块上次用的计划：板块 id → 计划 id。
+  final Map<String, String> _lastPlanIds = {};
+
+  String? lastPlanId(ContentMode mode) => _lastPlanIds[mode.id];
+
+  Future<void> rememberPlan(ContentMode mode, String planId) async {
+    if (_lastPlanIds[mode.id] == planId) return;
+    _lastPlanIds[mode.id] = planId;
+    await _save();
+  }
+
+  Future<void> _save() async {
+    try {
+      await _store.write(jsonEncode({'mode': value.id, 'plans': _lastPlanIds}));
+    } catch (_) {
+      // 保存失败不影响本次使用。
+    }
+  }
+
   Future<void> restore() async {
     try {
       final raw = await _store.read();
       if (raw == null) return;
       final json = jsonDecode(raw);
       if (json is Map) {
+        final plans = json['plans'];
+        if (plans is Map) {
+          for (final entry in plans.entries) {
+            if (entry.key is String && entry.value is String) {
+              _lastPlanIds[entry.key as String] = entry.value as String;
+            }
+          }
+        }
         value = ContentMode.fromId(json['mode'] as String?);
       }
     } catch (_) {
@@ -90,11 +116,7 @@ class ContentModeController extends ValueNotifier<ContentMode> {
   Future<void> select(ContentMode mode) async {
     if (value == mode) return;
     value = mode;
-    try {
-      await _store.write(jsonEncode({'mode': mode.id}));
-    } catch (_) {
-      // 保存失败不影响本次使用。
-    }
+    await _save();
   }
 }
 

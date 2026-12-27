@@ -74,7 +74,9 @@ class PlanImportPackage {
 
   String versionLabel(BuildContext context) => switch (kind) {
     PlanImportPackageKind.legacyJson => 'v1.0 JSON',
-    PlanImportPackageKind.anitripZip => AppLocalizations.of(context)!.importPackageV2Data,
+    PlanImportPackageKind.anitripZip => AppLocalizations.of(
+      context,
+    )!.importPackageV2Data,
   };
 }
 
@@ -261,7 +263,8 @@ List<CachedRouteLeg> _routeLegsFor(PilgrimagePlan plan, ArchiveFile? file) {
     final keys = planRouteLegKeys(plan);
     return [
       for (final leg in decodeRouteLegs(source))
-        if (keys.contains(routeLegKey(leg.from, leg.to))) ?importedRouteLeg(leg),
+        if (keys.contains(routeLegKey(leg.from, leg.to)))
+          ?importedRouteLeg(leg),
     ];
   } catch (_) {
     return const [];
@@ -482,6 +485,7 @@ PilgrimagePlan _planFromV2Json(Map<String, Object?> json) {
     name: _stringValue(json['name'], fallback: '导入的巡礼计划'),
     area: _stringValue(json['area'], fallback: '未设置区域'),
     memo: _optionalStringValue(json['memo']) ?? '',
+    contentType: normalizePlanContentType(json['contentType']),
     works: works,
     groups: groups,
     points: points,

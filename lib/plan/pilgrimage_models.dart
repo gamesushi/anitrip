@@ -6,6 +6,14 @@ const Object _unset = Object();
 
 enum VisitStatus { pending, current, completed }
 
+/// 计划的板块（存进数据库的文字）。
+const planContentAnime = 'anime';
+const planContentKDrama = 'k_drama';
+
+/// 不认识的值一律当作动漫。
+String normalizePlanContentType(Object? value) =>
+    value == planContentKDrama ? planContentKDrama : planContentAnime;
+
 enum WorkSource { bangumi, manual }
 
 enum PointSource { manual, anitabi }
@@ -38,8 +46,12 @@ extension BangumiSubjectTypeExtension on BangumiSubjectType {
   String getName(BuildContext context) {
     return switch (this) {
       BangumiSubjectType.book => AppLocalizations.of(context)!.subjectTypeBook,
-      BangumiSubjectType.anime => AppLocalizations.of(context)!.subjectTypeAnime,
-      BangumiSubjectType.music => AppLocalizations.of(context)!.subjectTypeMusic,
+      BangumiSubjectType.anime => AppLocalizations.of(
+        context,
+      )!.subjectTypeAnime,
+      BangumiSubjectType.music => AppLocalizations.of(
+        context,
+      )!.subjectTypeMusic,
       BangumiSubjectType.game => AppLocalizations.of(context)!.subjectTypeGame,
       BangumiSubjectType.real => AppLocalizations.of(context)!.subjectTypeReal,
     };
@@ -159,7 +171,9 @@ enum NavigationApp {
 
   String getLocalizedLabel(BuildContext context) {
     return switch (this) {
-      NavigationApp.googleMaps => AppLocalizations.of(context)!.navAppGoogleMaps,
+      NavigationApp.googleMaps => AppLocalizations.of(
+        context,
+      )!.navAppGoogleMaps,
       NavigationApp.amap => AppLocalizations.of(context)!.navAppAmap,
       NavigationApp.appleMaps => AppLocalizations.of(context)!.navAppAppleMaps,
       NavigationApp.baiduMaps => AppLocalizations.of(context)!.navAppBaiduMaps,
@@ -232,6 +246,7 @@ class AppSettings {
   final int mapThumbnailConcurrentLoads;
   // 离线瓦片缓存开关：仅对「自定义 XYZ」源生效（第三方底图受版权限制不可离线缓存）。
   final bool cacheTilesOffline;
+
   /// GPS 轨迹记录总开关：关闭时地图页不显示录制入口。
   /// 实际录制始终由用户手动开始（仅前台记录，切后台自动暂停）。
   final bool gpsTrackEnabled;
@@ -626,12 +641,19 @@ class PilgrimagePlan {
     this.currentPointId,
     this.currentGroupId,
     this.completedPointIds = const <String>{},
+    this.contentType = planContentAnime,
   });
 
   final String id;
   final String name;
   final String area;
   final String memo;
+
+  /// 计划属于哪个板块：'anime'（动漫）或 'k_drama'（韩剧）。旧数据都是动漫。
+  final String contentType;
+
+  bool get isKDrama => contentType == planContentKDrama;
+
   final List<PilgrimageWork> works;
   final List<PilgrimagePlanGroup> groups;
   final List<PilgrimagePoint> points;
@@ -654,6 +676,7 @@ class PilgrimagePlan {
     Object? currentPointId = _unset,
     Object? currentGroupId = _unset,
     Set<String>? completedPointIds,
+    String? contentType,
   }) {
     return PilgrimagePlan(
       id: id ?? this.id,
@@ -672,6 +695,7 @@ class PilgrimagePlan {
           ? this.currentGroupId
           : currentGroupId as String?,
       completedPointIds: completedPointIds ?? this.completedPointIds,
+      contentType: contentType ?? this.contentType,
     );
   }
 }

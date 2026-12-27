@@ -2253,5 +2253,11 @@
   "kdramaStillsTitle": "Ảnh trong phim",
   "kdramaEpisodeStill": "Cảnh tập {n}",
   "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaStillsNote": "Ảnh lấy từ TMDB, là cảnh của tập đó, không nhất thiết là địa điểm này."
+  "kdramaStillsNote": "Ảnh lấy từ TMDB, là cảnh của tập đó, không nhất thiết là địa điểm này.",
+  "krAddToPlan": "Thêm vào chuyến đi",
+  "krAddedToPlan": "Đã thêm vào chuyến đi phim Hàn",
+  "krAddToPlanFailed": "Không thêm được. Vui lòng thử lại.",
+  "krNotInKorea": "Bạn không ở Hàn Quốc nên bản đồ hiển thị Seoul.",
+  "krPlanDefaultName": "Chuyến đi phim Hàn",
+  "krPlanDefaultArea": "Hàn Quốc"
 }

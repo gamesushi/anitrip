@@ -11,11 +11,15 @@ import 'pilgrimage_models.dart';
 class PlanManagerScreen extends StatefulWidget {
   const PlanManagerScreen({
     required this.repository,
+    this.contentType = planContentAnime,
     this.onPlanActivated,
     super.key,
   });
 
   final PilgrimageRepository repository;
+
+  /// 只列这个板块的计划；新建的计划也属于它。
+  final String contentType;
   final VoidCallback? onPlanActivated;
 
   @override
@@ -39,7 +43,10 @@ class _PlanManagerScreenState extends State<PlanManagerScreen> {
     });
 
     try {
-      final plans = await widget.repository.loadPlans();
+      final plans = [
+        for (final plan in await widget.repository.loadPlans())
+          if (plan.contentType == widget.contentType) plan,
+      ];
       if (!mounted) return;
 
       PilgrimagePlan? activePlan;
@@ -80,6 +87,7 @@ class _PlanManagerScreenState extends State<PlanManagerScreen> {
     await widget.repository.createPlan(
       name: AppLocalizations.of(context)!.planDefaultNewName(planNumber),
       area: AppLocalizations.of(context)!.planDefaultArea,
+      contentType: widget.contentType,
     );
     await _loadPlans();
     widget.onPlanActivated?.call();
@@ -88,9 +96,11 @@ class _PlanManagerScreenState extends State<PlanManagerScreen> {
   Future<void> _deletePlan(PilgrimagePlan plan) async {
     final plans = _plans;
     if (plans == null || plans.length <= 1) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.msgDeletePlanAtLeastOne)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.msgDeletePlanAtLeastOne),
+        ),
+      );
       return;
     }
 
@@ -123,13 +133,17 @@ class _PlanManagerScreenState extends State<PlanManagerScreen> {
             TextField(
               controller: nameController,
               autofocus: true,
-              decoration: InputDecoration(labelText: AppLocalizations.of(context)!.labelPlanName),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context)!.labelPlanName,
+              ),
               textInputAction: TextInputAction.next,
             ),
             const SizedBox(height: 12),
             TextField(
               controller: areaController,
-              decoration: InputDecoration(labelText: AppLocalizations.of(context)!.labelPlanArea),
+              decoration: InputDecoration(
+                labelText: AppLocalizations.of(context)!.labelPlanArea,
+              ),
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => Navigator.of(context).pop(
                 _PlanInfoFormResult(
@@ -163,7 +177,9 @@ class _PlanManagerScreenState extends State<PlanManagerScreen> {
       return;
     }
 
-    final area = result.area.isEmpty ? AppLocalizations.of(context)!.planDefaultArea : result.area;
+    final area = result.area.isEmpty
+        ? AppLocalizations.of(context)!.planDefaultArea
+        : result.area;
     if (result.name == plan.name && area == plan.area) {
       return;
     }
@@ -274,10 +290,15 @@ class _PlanCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final statusText = selected ? AppLocalizations.of(context)!.statusTextCurrentPlan : AppLocalizations.of(context)!.statusTextSwitchable;
+    final statusText = selected
+        ? AppLocalizations.of(context)!.statusTextCurrentPlan
+        : AppLocalizations.of(context)!.statusTextSwitchable;
     final statusColor = selected ? AppColors.accent : AppColors.textSecondary;
-    final summaryText =
-        AppLocalizations.of(context)!.planHeaderStats(plan.area, plan.points.length, _workCountText(context, plan));
+    final summaryText = AppLocalizations.of(context)!.planHeaderStats(
+      plan.area,
+      plan.points.length,
+      _workCountText(context, plan),
+    );
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -323,8 +344,12 @@ class _PlanCard extends StatelessWidget {
           const SizedBox(height: 5),
           CopyableText(
             text: summaryText,
-            copyText:
-                AppLocalizations.of(context)!.planInfoCopyContent(plan.name, plan.area, plan.points.length, _workCountText(context, plan)),
+            copyText: AppLocalizations.of(context)!.planInfoCopyContent(
+              plan.name,
+              plan.area,
+              plan.points.length,
+              _workCountText(context, plan),
+            ),
             copyLabel: AppLocalizations.of(context)!.labelPlanInfo,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
@@ -373,7 +398,9 @@ class _PlanCard extends StatelessWidget {
                 ),
                 if (canDelete)
                   _CompactPlanButton(
-                    tooltip: AppLocalizations.of(context)!.dialogDeletePlanTitle,
+                    tooltip: AppLocalizations.of(
+                      context,
+                    )!.dialogDeletePlanTitle,
                     onPressed: onDelete,
                     icon: const Icon(Icons.delete_outline, size: 22),
                   ),

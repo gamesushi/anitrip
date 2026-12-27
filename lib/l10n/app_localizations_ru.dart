@@ -5184,4 +5184,22 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get kdramaStillsNote =>
       'Кадры из TMDB. Кадр серии показывает серию, а не обязательно это место.';
+
+  @override
+  String get krAddToPlan => 'Добавить в поездку';
+
+  @override
+  String get krAddedToPlan => 'Добавлено в поездку по К-драмам';
+
+  @override
+  String get krAddToPlanFailed => 'Не удалось добавить. Попробуйте ещё раз.';
+
+  @override
+  String get krNotInKorea => 'Вы не в Корее, поэтому показан Сеул.';
+
+  @override
+  String get krPlanDefaultName => 'Поездка по К-драмам';
+
+  @override
+  String get krPlanDefaultArea => 'Корея';
 }

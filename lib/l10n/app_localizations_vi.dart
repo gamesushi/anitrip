@@ -5171,4 +5171,22 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get kdramaStillsNote =>
       'Ảnh lấy từ TMDB, là cảnh của tập đó, không nhất thiết là địa điểm này.';
+
+  @override
+  String get krAddToPlan => 'Thêm vào chuyến đi';
+
+  @override
+  String get krAddedToPlan => 'Đã thêm vào chuyến đi phim Hàn';
+
+  @override
+  String get krAddToPlanFailed => 'Không thêm được. Vui lòng thử lại.';
+
+  @override
+  String get krNotInKorea => 'Bạn không ở Hàn Quốc nên bản đồ hiển thị Seoul.';
+
+  @override
+  String get krPlanDefaultName => 'Chuyến đi phim Hàn';
+
+  @override
+  String get krPlanDefaultArea => 'Hàn Quốc';
 }

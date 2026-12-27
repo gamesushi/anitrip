@@ -2,7 +2,8 @@ import 'package:latlong2/latlong.dart';
 
 import '../plan/pilgrimage_models.dart';
 import '../plan/plan_partition.dart';
-import '../utils/web_storage_stub.dart' if (dart.library.js_util) '../utils/web_storage_web.dart';
+import '../utils/web_storage_stub.dart'
+    if (dart.library.js_util) '../utils/web_storage_web.dart';
 import 'pilgrimage_repository.dart';
 
 class SamplePilgrimageRepository implements PilgrimageRepository {
@@ -11,10 +12,15 @@ class SamplePilgrimageRepository implements PilgrimageRepository {
     List<PilgrimageVisitRecord>? visitRecords,
     AppSettings? settings,
     String? activePlanId,
-  }) : _plans = List.of(plans ?? [samplePilgrimagePlan]), // [FIX] load sample plan so 我的 shows real check-in/works/cities data
+  }) : _plans = List.of(
+         plans ?? [samplePilgrimagePlan],
+       ), // [FIX] load sample plan so 我的 shows real check-in/works/cities data
        _visitRecords = List.of(visitRecords ?? _sampleVisitRecords),
        _settings = loadWebSettings(settings ?? const AppSettings()),
-      _activePlanId = activePlanId ?? (plans ?? [samplePilgrimagePlan]).firstOrNull?.id ?? '';
+       _activePlanId =
+           activePlanId ??
+           (plans ?? [samplePilgrimagePlan]).firstOrNull?.id ??
+           '';
 
   final List<PilgrimagePlan> _plans;
   final List<PilgrimageVisitRecord> _visitRecords;
@@ -75,12 +81,14 @@ class SamplePilgrimageRepository implements PilgrimageRepository {
   Future<PilgrimagePlan> createPlan({
     required String name,
     required String area,
+    String contentType = planContentAnime,
   }) async {
     final now = DateTime.now();
     final plan = PilgrimagePlan(
       id: 'local-${now.microsecondsSinceEpoch}',
       name: name,
       area: area,
+      contentType: normalizePlanContentType(contentType),
       works: const [],
       points: const [],
       createdAt: now,

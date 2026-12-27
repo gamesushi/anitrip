@@ -14,7 +14,9 @@ class LocalizedPilgrimageRepository implements PilgrimageRepository {
     return TranslationService.translatePlan(plan, resolvedLang);
   }
 
-  Future<List<PilgrimagePlan>> _translateList(List<PilgrimagePlan> plans) async {
+  Future<List<PilgrimagePlan>> _translateList(
+    List<PilgrimagePlan> plans,
+  ) async {
     final settings = await delegate.loadAppSettings();
     final resolvedLang = TranslationService.resolveLanguage(settings.language);
     return plans
@@ -53,8 +55,13 @@ class LocalizedPilgrimageRepository implements PilgrimageRepository {
   Future<PilgrimagePlan> createPlan({
     required String name,
     required String area,
+    String contentType = planContentAnime,
   }) async {
-    final plan = await delegate.createPlan(name: name, area: area);
+    final plan = await delegate.createPlan(
+      name: name,
+      area: area,
+      contentType: contentType,
+    );
     return _translate(plan);
   }
 
@@ -277,7 +284,10 @@ class LocalizedPilgrimageRepository implements PilgrimageRepository {
     required String planId,
     required List<String> pointIds,
   }) async {
-    final plan = await delegate.reorderPoints(planId: planId, pointIds: pointIds);
+    final plan = await delegate.reorderPoints(
+      planId: planId,
+      pointIds: pointIds,
+    );
     return _translate(plan);
   }
 

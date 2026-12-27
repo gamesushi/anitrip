@@ -9096,6 +9096,42 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'剧照来自 TMDB，是这一集的画面，不一定是这个地点。'**
   String get kdramaStillsNote;
+
+  /// No description provided for @krAddToPlan.
+  ///
+  /// In zh, this message translates to:
+  /// **'加入巡礼计划'**
+  String get krAddToPlan;
+
+  /// No description provided for @krAddedToPlan.
+  ///
+  /// In zh, this message translates to:
+  /// **'已加入韩剧巡礼计划'**
+  String get krAddedToPlan;
+
+  /// No description provided for @krAddToPlanFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'没能加入计划，请稍后再试'**
+  String get krAddToPlanFailed;
+
+  /// No description provided for @krNotInKorea.
+  ///
+  /// In zh, this message translates to:
+  /// **'你现在不在韩国，地图回到首尔'**
+  String get krNotInKorea;
+
+  /// No description provided for @krPlanDefaultName.
+  ///
+  /// In zh, this message translates to:
+  /// **'韩剧巡礼计划'**
+  String get krPlanDefaultName;
+
+  /// No description provided for @krPlanDefaultArea.
+  ///
+  /// In zh, this message translates to:
+  /// **'韩国'**
+  String get krPlanDefaultArea;
 }
 
 class _AppLocalizationsDelegate

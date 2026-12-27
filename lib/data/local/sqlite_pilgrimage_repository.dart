@@ -144,12 +144,14 @@ class SqlitePilgrimageRepository implements PilgrimageRepository {
   Future<PilgrimagePlan> createPlan({
     required String name,
     required String area,
+    String contentType = planContentAnime,
   }) async {
     final now = DateTime.now();
     final plan = PilgrimagePlan(
       id: 'local-${now.microsecondsSinceEpoch}',
       name: name,
       area: area,
+      contentType: normalizePlanContentType(contentType),
       works: const [],
       points: const [],
       createdAt: now,
@@ -1055,10 +1057,7 @@ class SqlitePilgrimageRepository implements PilgrimageRepository {
       query.where((tbl) => tbl.exportedAt.isNull());
     }
     query.orderBy([
-      (tbl) => OrderingTerm(
-        expression: tbl.createdAt,
-        mode: OrderingMode.desc,
-      ),
+      (tbl) => OrderingTerm(expression: tbl.createdAt, mode: OrderingMode.desc),
     ]);
     final rows = await query.get();
     return rows.map(_anchorCorrectionFromRow).toList(growable: false);
@@ -1070,11 +1069,9 @@ class SqlitePilgrimageRepository implements PilgrimageRepository {
       return;
     }
     final now = DateTime.now();
-    await (_database.update(
-      _database.anchorCorrections,
-    )..where((tbl) => tbl.id.isIn(ids))).write(
-      AnchorCorrectionsCompanion(exportedAt: Value(now)),
-    );
+    await (_database.update(_database.anchorCorrections)
+          ..where((tbl) => tbl.id.isIn(ids)))
+        .write(AnchorCorrectionsCompanion(exportedAt: Value(now)));
   }
 
   @override
@@ -1200,11 +1197,14 @@ class SqlitePilgrimageRepository implements PilgrimageRepository {
     _anitabiSubtitleRepairAttempted = true;
 
     try {
-      final points = await (_database.select(_database.points)
-            ..where((tbl) => tbl.source.equals('anitabi'))
-            ..where((tbl) => tbl.sourceId.isNotNull()))
-          .get();
-      final candidates = points.where((p) => _isChineseOnly(p.subtitle)).toList();
+      final points =
+          await (_database.select(_database.points)
+                ..where((tbl) => tbl.source.equals('anitabi'))
+                ..where((tbl) => tbl.sourceId.isNotNull()))
+              .get();
+      final candidates = points
+          .where((p) => _isChineseOnly(p.subtitle))
+          .toList();
       if (candidates.isEmpty) {
         return;
       }
@@ -1230,9 +1230,7 @@ class SqlitePilgrimageRepository implements PilgrimageRepository {
       for (final entry in byBangumi.entries) {
         try {
           final fetched = await client.fetchPoints(entry.key);
-          final byId = <String, AnitabiPoint>{
-            for (final f in fetched) f.id: f,
-          };
+          final byId = <String, AnitabiPoint>{for (final f in fetched) f.id: f};
           for (final p in entry.value) {
             final sourceId = p.sourceId;
             if (sourceId == null) {
@@ -1254,8 +1252,10 @@ class SqlitePilgrimageRepository implements PilgrimageRepository {
           }
         } catch (e) {
           // Network/parse failure for this work: skip it, retry next launch.
-          log('[repair] anitabi subtitle repair failed for bangumi '
-              '${entry.key}: $e');
+          log(
+            '[repair] anitabi subtitle repair failed for bangumi '
+            '${entry.key}: $e',
+          );
         }
       }
     } catch (e) {
@@ -1405,6 +1405,7 @@ class SqlitePilgrimageRepository implements PilgrimageRepository {
             name: plan.name,
             area: plan.area,
             memo: Value(plan.memo),
+            contentType: Value(normalizePlanContentType(plan.contentType)),
             currentGroupId: Value(plan.currentGroupId),
             active: Value(active),
             createdAt: plan.createdAt,
@@ -1649,6 +1650,7 @@ class SqlitePilgrimageRepository implements PilgrimageRepository {
       name: row.name,
       area: row.area,
       memo: row.memo,
+      contentType: normalizePlanContentType(row.contentType),
       works: workById.values.toList(growable: false),
       groups: groups
           .map((group) => _groupFromRow(group, row.id))

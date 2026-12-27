@@ -7,6 +7,7 @@ class Plans extends Table {
   TextColumn get name => text()();
   TextColumn get area => text()();
   TextColumn get memo => text().withDefault(const Constant(''))();
+  TextColumn get contentType => text().withDefault(const Constant('anime'))();
   TextColumn get currentGroupId => text().nullable()();
   BoolColumn get active => boolean().withDefault(const Constant(false))();
   DateTimeColumn get createdAt => dateTime()();
@@ -190,6 +191,7 @@ class GpsTracks extends Table {
   TextColumn get title => text().withDefault(const Constant(''))();
   IntColumn get startedAt => integer()();
   IntColumn get endedAt => integer().nullable()();
+
   /// recording / paused / completed
   TextColumn get status => text().withDefault(const Constant('recording'))();
   IntColumn get pointCount => integer().withDefault(const Constant(0))();
@@ -203,6 +205,7 @@ class GpsTracks extends Table {
 class GpsTrackSamples extends Table {
   TextColumn get id => text()();
   TextColumn get trackId => text()();
+
   /// 轨迹内的序号，保证导出与渲染顺序稳定。
   IntColumn get seq => integer()();
   RealColumn get latitude => real()();
@@ -232,7 +235,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 31;
+  int get schemaVersion => 32;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -524,6 +527,16 @@ class AppDatabase extends _$AppDatabase {
           'gps_track_enabled',
           appSettingsEntries,
           appSettingsEntries.gpsTrackEnabled,
+        );
+      }
+      if (from < 32) {
+        // 韩剧板块：计划分板块。旧计划都是动漫。
+        await _addColumnIfMissing(
+          migrator,
+          'plans',
+          'content_type',
+          plans,
+          plans.contentType,
         );
       }
     },

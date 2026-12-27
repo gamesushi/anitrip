@@ -2253,5 +2253,11 @@
   "kdramaStillsTitle": "Gambar pegun",
   "kdramaEpisodeStill": "Gambar ep. {n}",
   "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaStillsNote": "Gambar daripada TMDB. Ia menunjukkan episod itu, bukan semestinya tempat ini."
+  "kdramaStillsNote": "Gambar daripada TMDB. Ia menunjukkan episod itu, bukan semestinya tempat ini.",
+  "krAddToPlan": "Tambah ke perjalanan",
+  "krAddedToPlan": "Ditambah ke perjalanan K-Drama",
+  "krAddToPlanFailed": "Tidak dapat ditambah. Sila cuba lagi.",
+  "krNotInKorea": "Anda tidak di Korea, jadi peta menunjukkan Seoul.",
+  "krPlanDefaultName": "Perjalanan K-Drama",
+  "krPlanDefaultArea": "Korea"
 }

@@ -45,6 +45,18 @@ class $PlansTable extends Plans with TableInfo<$PlansTable, Plan> {
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _contentTypeMeta = const VerificationMeta(
+    'contentType',
+  );
+  @override
+  late final GeneratedColumn<String> contentType = GeneratedColumn<String>(
+    'content_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('anime'),
+  );
   static const VerificationMeta _currentGroupIdMeta = const VerificationMeta(
     'currentGroupId',
   );
@@ -97,6 +109,7 @@ class $PlansTable extends Plans with TableInfo<$PlansTable, Plan> {
     name,
     area,
     memo,
+    contentType,
     currentGroupId,
     active,
     createdAt,
@@ -139,6 +152,15 @@ class $PlansTable extends Plans with TableInfo<$PlansTable, Plan> {
       context.handle(
         _memoMeta,
         memo.isAcceptableOrUnknown(data['memo']!, _memoMeta),
+      );
+    }
+    if (data.containsKey('content_type')) {
+      context.handle(
+        _contentTypeMeta,
+        contentType.isAcceptableOrUnknown(
+          data['content_type']!,
+          _contentTypeMeta,
+        ),
       );
     }
     if (data.containsKey('current_group_id')) {
@@ -197,6 +219,10 @@ class $PlansTable extends Plans with TableInfo<$PlansTable, Plan> {
         DriftSqlType.string,
         data['${effectivePrefix}memo'],
       )!,
+      contentType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}content_type'],
+      )!,
       currentGroupId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}current_group_id'],
@@ -227,6 +253,7 @@ class Plan extends DataClass implements Insertable<Plan> {
   final String name;
   final String area;
   final String memo;
+  final String contentType;
   final String? currentGroupId;
   final bool active;
   final DateTime createdAt;
@@ -236,6 +263,7 @@ class Plan extends DataClass implements Insertable<Plan> {
     required this.name,
     required this.area,
     required this.memo,
+    required this.contentType,
     this.currentGroupId,
     required this.active,
     required this.createdAt,
@@ -248,6 +276,7 @@ class Plan extends DataClass implements Insertable<Plan> {
     map['name'] = Variable<String>(name);
     map['area'] = Variable<String>(area);
     map['memo'] = Variable<String>(memo);
+    map['content_type'] = Variable<String>(contentType);
     if (!nullToAbsent || currentGroupId != null) {
       map['current_group_id'] = Variable<String>(currentGroupId);
     }
@@ -263,6 +292,7 @@ class Plan extends DataClass implements Insertable<Plan> {
       name: Value(name),
       area: Value(area),
       memo: Value(memo),
+      contentType: Value(contentType),
       currentGroupId: currentGroupId == null && nullToAbsent
           ? const Value.absent()
           : Value(currentGroupId),
@@ -282,6 +312,7 @@ class Plan extends DataClass implements Insertable<Plan> {
       name: serializer.fromJson<String>(json['name']),
       area: serializer.fromJson<String>(json['area']),
       memo: serializer.fromJson<String>(json['memo']),
+      contentType: serializer.fromJson<String>(json['contentType']),
       currentGroupId: serializer.fromJson<String?>(json['currentGroupId']),
       active: serializer.fromJson<bool>(json['active']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
@@ -296,6 +327,7 @@ class Plan extends DataClass implements Insertable<Plan> {
       'name': serializer.toJson<String>(name),
       'area': serializer.toJson<String>(area),
       'memo': serializer.toJson<String>(memo),
+      'contentType': serializer.toJson<String>(contentType),
       'currentGroupId': serializer.toJson<String?>(currentGroupId),
       'active': serializer.toJson<bool>(active),
       'createdAt': serializer.toJson<DateTime>(createdAt),
@@ -308,6 +340,7 @@ class Plan extends DataClass implements Insertable<Plan> {
     String? name,
     String? area,
     String? memo,
+    String? contentType,
     Value<String?> currentGroupId = const Value.absent(),
     bool? active,
     DateTime? createdAt,
@@ -317,6 +350,7 @@ class Plan extends DataClass implements Insertable<Plan> {
     name: name ?? this.name,
     area: area ?? this.area,
     memo: memo ?? this.memo,
+    contentType: contentType ?? this.contentType,
     currentGroupId: currentGroupId.present
         ? currentGroupId.value
         : this.currentGroupId,
@@ -330,6 +364,9 @@ class Plan extends DataClass implements Insertable<Plan> {
       name: data.name.present ? data.name.value : this.name,
       area: data.area.present ? data.area.value : this.area,
       memo: data.memo.present ? data.memo.value : this.memo,
+      contentType: data.contentType.present
+          ? data.contentType.value
+          : this.contentType,
       currentGroupId: data.currentGroupId.present
           ? data.currentGroupId.value
           : this.currentGroupId,
@@ -346,6 +383,7 @@ class Plan extends DataClass implements Insertable<Plan> {
           ..write('name: $name, ')
           ..write('area: $area, ')
           ..write('memo: $memo, ')
+          ..write('contentType: $contentType, ')
           ..write('currentGroupId: $currentGroupId, ')
           ..write('active: $active, ')
           ..write('createdAt: $createdAt, ')
@@ -360,6 +398,7 @@ class Plan extends DataClass implements Insertable<Plan> {
     name,
     area,
     memo,
+    contentType,
     currentGroupId,
     active,
     createdAt,
@@ -373,6 +412,7 @@ class Plan extends DataClass implements Insertable<Plan> {
           other.name == this.name &&
           other.area == this.area &&
           other.memo == this.memo &&
+          other.contentType == this.contentType &&
           other.currentGroupId == this.currentGroupId &&
           other.active == this.active &&
           other.createdAt == this.createdAt &&
@@ -384,6 +424,7 @@ class PlansCompanion extends UpdateCompanion<Plan> {
   final Value<String> name;
   final Value<String> area;
   final Value<String> memo;
+  final Value<String> contentType;
   final Value<String?> currentGroupId;
   final Value<bool> active;
   final Value<DateTime> createdAt;
@@ -394,6 +435,7 @@ class PlansCompanion extends UpdateCompanion<Plan> {
     this.name = const Value.absent(),
     this.area = const Value.absent(),
     this.memo = const Value.absent(),
+    this.contentType = const Value.absent(),
     this.currentGroupId = const Value.absent(),
     this.active = const Value.absent(),
     this.createdAt = const Value.absent(),
@@ -405,6 +447,7 @@ class PlansCompanion extends UpdateCompanion<Plan> {
     required String name,
     required String area,
     this.memo = const Value.absent(),
+    this.contentType = const Value.absent(),
     this.currentGroupId = const Value.absent(),
     this.active = const Value.absent(),
     required DateTime createdAt,
@@ -420,6 +463,7 @@ class PlansCompanion extends UpdateCompanion<Plan> {
     Expression<String>? name,
     Expression<String>? area,
     Expression<String>? memo,
+    Expression<String>? contentType,
     Expression<String>? currentGroupId,
     Expression<bool>? active,
     Expression<DateTime>? createdAt,
@@ -431,6 +475,7 @@ class PlansCompanion extends UpdateCompanion<Plan> {
       if (name != null) 'name': name,
       if (area != null) 'area': area,
       if (memo != null) 'memo': memo,
+      if (contentType != null) 'content_type': contentType,
       if (currentGroupId != null) 'current_group_id': currentGroupId,
       if (active != null) 'active': active,
       if (createdAt != null) 'created_at': createdAt,
@@ -444,6 +489,7 @@ class PlansCompanion extends UpdateCompanion<Plan> {
     Value<String>? name,
     Value<String>? area,
     Value<String>? memo,
+    Value<String>? contentType,
     Value<String?>? currentGroupId,
     Value<bool>? active,
     Value<DateTime>? createdAt,
@@ -455,6 +501,7 @@ class PlansCompanion extends UpdateCompanion<Plan> {
       name: name ?? this.name,
       area: area ?? this.area,
       memo: memo ?? this.memo,
+      contentType: contentType ?? this.contentType,
       currentGroupId: currentGroupId ?? this.currentGroupId,
       active: active ?? this.active,
       createdAt: createdAt ?? this.createdAt,
@@ -477,6 +524,9 @@ class PlansCompanion extends UpdateCompanion<Plan> {
     }
     if (memo.present) {
       map['memo'] = Variable<String>(memo.value);
+    }
+    if (contentType.present) {
+      map['content_type'] = Variable<String>(contentType.value);
     }
     if (currentGroupId.present) {
       map['current_group_id'] = Variable<String>(currentGroupId.value);
@@ -503,6 +553,7 @@ class PlansCompanion extends UpdateCompanion<Plan> {
           ..write('name: $name, ')
           ..write('area: $area, ')
           ..write('memo: $memo, ')
+          ..write('contentType: $contentType, ')
           ..write('currentGroupId: $currentGroupId, ')
           ..write('active: $active, ')
           ..write('createdAt: $createdAt, ')
@@ -7849,6 +7900,7 @@ typedef $$PlansTableCreateCompanionBuilder =
       required String name,
       required String area,
       Value<String> memo,
+      Value<String> contentType,
       Value<String?> currentGroupId,
       Value<bool> active,
       required DateTime createdAt,
@@ -7861,6 +7913,7 @@ typedef $$PlansTableUpdateCompanionBuilder =
       Value<String> name,
       Value<String> area,
       Value<String> memo,
+      Value<String> contentType,
       Value<String?> currentGroupId,
       Value<bool> active,
       Value<DateTime> createdAt,
@@ -7954,6 +8007,11 @@ class $$PlansTableFilterComposer extends Composer<_$AppDatabase, $PlansTable> {
 
   ColumnFilters<String> get memo => $composableBuilder(
     column: $table.memo,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get contentType => $composableBuilder(
+    column: $table.contentType,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -8082,6 +8140,11 @@ class $$PlansTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get contentType => $composableBuilder(
+    column: $table.contentType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get currentGroupId => $composableBuilder(
     column: $table.currentGroupId,
     builder: (column) => ColumnOrderings(column),
@@ -8123,6 +8186,11 @@ class $$PlansTableAnnotationComposer
 
   GeneratedColumn<String> get memo =>
       $composableBuilder(column: $table.memo, builder: (column) => column);
+
+  GeneratedColumn<String> get contentType => $composableBuilder(
+    column: $table.contentType,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get currentGroupId => $composableBuilder(
     column: $table.currentGroupId,
@@ -8250,6 +8318,7 @@ class $$PlansTableTableManager
                 Value<String> name = const Value.absent(),
                 Value<String> area = const Value.absent(),
                 Value<String> memo = const Value.absent(),
+                Value<String> contentType = const Value.absent(),
                 Value<String?> currentGroupId = const Value.absent(),
                 Value<bool> active = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
@@ -8260,6 +8329,7 @@ class $$PlansTableTableManager
                 name: name,
                 area: area,
                 memo: memo,
+                contentType: contentType,
                 currentGroupId: currentGroupId,
                 active: active,
                 createdAt: createdAt,
@@ -8272,6 +8342,7 @@ class $$PlansTableTableManager
                 required String name,
                 required String area,
                 Value<String> memo = const Value.absent(),
+                Value<String> contentType = const Value.absent(),
                 Value<String?> currentGroupId = const Value.absent(),
                 Value<bool> active = const Value.absent(),
                 required DateTime createdAt,
@@ -8282,6 +8353,7 @@ class $$PlansTableTableManager
                 name: name,
                 area: area,
                 memo: memo,
+                contentType: contentType,
                 currentGroupId: currentGroupId,
                 active: active,
                 createdAt: createdAt,

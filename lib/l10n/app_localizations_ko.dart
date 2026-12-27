@@ -5048,4 +5048,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get kdramaStillsNote => '스틸컷은 TMDB 제공이며, 해당 회차의 장면으로 이 장소가 아닐 수 있습니다.';
+
+  @override
+  String get krAddToPlan => '순례 계획에 추가';
+
+  @override
+  String get krAddedToPlan => '드라마 순례 계획에 추가했습니다';
+
+  @override
+  String get krAddToPlanFailed => '추가하지 못했습니다. 다시 시도하세요.';
+
+  @override
+  String get krNotInKorea => '한국에 있지 않아 서울을 보여 줍니다.';
+
+  @override
+  String get krPlanDefaultName => '드라마 순례 계획';
+
+  @override
+  String get krPlanDefaultArea => '한국';
 }

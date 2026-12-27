@@ -2253,5 +2253,11 @@
   "kdramaStillsTitle": "Fotogrammi",
   "kdramaEpisodeStill": "Fotogramma ep. {n}",
   "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaStillsNote": "I fotogrammi provengono da TMDB. Mostrano l'episodio, non per forza questo luogo."
+  "kdramaStillsNote": "I fotogrammi provengono da TMDB. Mostrano l'episodio, non per forza questo luogo.",
+  "krAddToPlan": "Aggiungi al viaggio",
+  "krAddedToPlan": "Aggiunto al viaggio K-Drama",
+  "krAddToPlanFailed": "Impossibile aggiungere. Riprova.",
+  "krNotInKorea": "Non sei in Corea: la mappa mostra Seul.",
+  "krPlanDefaultName": "Viaggio K-Drama",
+  "krPlanDefaultArea": "Corea"
 }

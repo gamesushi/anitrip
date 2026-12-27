@@ -5021,6 +5021,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get kdramaStillsNote => '剧照来自 TMDB，是这一集的画面，不一定是这个地点。';
+
+  @override
+  String get krAddToPlan => '加入巡礼计划';
+
+  @override
+  String get krAddedToPlan => '已加入韩剧巡礼计划';
+
+  @override
+  String get krAddToPlanFailed => '没能加入计划，请稍后再试';
+
+  @override
+  String get krNotInKorea => '你现在不在韩国，地图回到首尔';
+
+  @override
+  String get krPlanDefaultName => '韩剧巡礼计划';
+
+  @override
+  String get krPlanDefaultArea => '韩国';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -10016,4 +10034,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get kdramaStillsNote => '劇照來自 TMDB，是這一集的畫面，不一定是這個地點。';
+
+  @override
+  String get krAddToPlan => '加入巡禮計畫';
+
+  @override
+  String get krAddedToPlan => '已加入韓劇巡禮計畫';
+
+  @override
+  String get krAddToPlanFailed => '沒能加入計畫，請稍後再試';
+
+  @override
+  String get krNotInKorea => '你現在不在韓國，地圖回到首爾';
+
+  @override
+  String get krPlanDefaultName => '韓劇巡禮計畫';
+
+  @override
+  String get krPlanDefaultArea => '韓國';
 }

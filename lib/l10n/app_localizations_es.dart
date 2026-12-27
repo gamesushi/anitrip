@@ -5206,4 +5206,22 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get kdramaStillsNote =>
       'Los fotogramas son de TMDB. Muestran el episodio, no necesariamente este lugar.';
+
+  @override
+  String get krAddToPlan => 'Añadir a mi viaje';
+
+  @override
+  String get krAddedToPlan => 'Añadido a tu viaje K-Drama';
+
+  @override
+  String get krAddToPlanFailed => 'No se pudo añadir. Inténtalo de nuevo.';
+
+  @override
+  String get krNotInKorea => 'No estás en Corea; el mapa muestra Seúl.';
+
+  @override
+  String get krPlanDefaultName => 'Viaje K-Drama';
+
+  @override
+  String get krPlanDefaultArea => 'Corea';
 }

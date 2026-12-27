@@ -10,10 +10,16 @@ import 'kr_spots_controller.dart';
 
 /// 地图上的韩剧取景地标记（放进 FlutterMap 的 children）。
 /// 附近的合并成数字，点数字放大，点单个标记弹出详情。
+/// 把一个地点加进当前的韩剧计划；返回 true 表示加上了（已在计划里也算）。
+typedef KrAddToPlan = Future<bool> Function(KrPlace place);
+
 class KrSpotLayer extends StatefulWidget {
-  const KrSpotLayer({required this.controller, super.key});
+  const KrSpotLayer({required this.controller, this.onAddToPlan, super.key});
 
   final KrSpotsController controller;
+
+  /// 地点弹窗里的「加入计划」；为空就不显示按钮。
+  final KrAddToPlan? onAddToPlan;
 
   @override
   State<KrSpotLayer> createState() => _KrSpotLayerState();
@@ -96,8 +102,11 @@ class _KrSpotLayerState extends State<KrSpotLayer> {
                   )
                 : _PlacePin(
                     key: ValueKey('kr-pin-${cluster.items.single.id}'),
-                    onTap: () =>
-                        showKrPlaceSheet(context, cluster.items.single),
+                    onTap: () => showKrPlaceSheet(
+                      context,
+                      cluster.items.single,
+                      onAddToPlan: widget.onAddToPlan,
+                    ),
                   ),
           ),
       ],
@@ -249,17 +258,22 @@ class _FilterChipBox extends StatelessWidget {
 }
 
 /// 地点详情：名称、所属剧和集数、地址（可复制）、三个导航入口。
-Future<void> showKrPlaceSheet(BuildContext context, KrPlace place) {
+Future<void> showKrPlaceSheet(
+  BuildContext context,
+  KrPlace place, {
+  KrAddToPlan? onAddToPlan,
+}) {
   return showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
-    builder: (_) => KrPlaceSheet(place: place),
+    builder: (_) => KrPlaceSheet(place: place, onAddToPlan: onAddToPlan),
   );
 }
 
 class KrPlaceSheet extends StatelessWidget {
-  const KrPlaceSheet({required this.place, super.key});
+  const KrPlaceSheet({required this.place, this.onAddToPlan, super.key});
   final KrPlace place;
+  final KrAddToPlan? onAddToPlan;
 
   @override
   Widget build(BuildContext context) {
@@ -339,6 +353,27 @@ class KrPlaceSheet extends StatelessWidget {
                 ),
               ],
             ),
+            if (onAddToPlan != null) ...[
+              const SizedBox(height: 8),
+              TextButton.icon(
+                key: const ValueKey('kr-add-to-plan'),
+                icon: const Icon(Icons.playlist_add),
+                label: Text(l10n.krAddToPlan),
+                onPressed: () async {
+                  final messenger = ScaffoldMessenger.of(context);
+                  final navigator = Navigator.of(context);
+                  final ok = await onAddToPlan!(place);
+                  navigator.pop();
+                  messenger.showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        ok ? l10n.krAddedToPlan : l10n.krAddToPlanFailed,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
           ],
         ),
       ),

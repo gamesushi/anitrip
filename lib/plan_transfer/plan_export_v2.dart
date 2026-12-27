@@ -511,6 +511,7 @@ Map<String, Object?> _planJson({
       'name': plan.name,
       'area': plan.area,
       'memo': plan.memo,
+      'contentType': plan.contentType,
       'createdAt': plan.createdAt.toIso8601String(),
       'updatedAt': plan.updatedAt.toIso8601String(),
       'currentPointId': plan.currentPointId,
@@ -678,10 +679,24 @@ String _pointsCsv(
   return _csv(lines);
 }
 
-String _recordsCsv(PilgrimagePlan plan, List<PilgrimageVisitRecord> records, AppLocalizations l10n) {
+String _recordsCsv(
+  PilgrimagePlan plan,
+  List<PilgrimageVisitRecord> records,
+  AppLocalizations l10n,
+) {
   final pointById = {for (final point in plan.points) point.id: point};
   final lines = <List<Object?>>[
-    [l10n.csvHeaderWork, l10n.csvHeaderArea, l10n.csvHeaderPointName, l10n.csvHeaderRecordId, l10n.csvHeaderCapturedAt, l10n.csvHeaderRefMode, l10n.csvHeaderColorGraded, l10n.csvHeaderPhotoFile, l10n.csvHeaderGradedPhotoFile],
+    [
+      l10n.csvHeaderWork,
+      l10n.csvHeaderArea,
+      l10n.csvHeaderPointName,
+      l10n.csvHeaderRecordId,
+      l10n.csvHeaderCapturedAt,
+      l10n.csvHeaderRefMode,
+      l10n.csvHeaderColorGraded,
+      l10n.csvHeaderPhotoFile,
+      l10n.csvHeaderGradedPhotoFile,
+    ],
     for (final record in records)
       [
         pointById[record.pointId]?.work.title ??

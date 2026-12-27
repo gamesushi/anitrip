@@ -2253,5 +2253,11 @@
   "kdramaStillsTitle": "ภาพนิ่ง",
   "kdramaEpisodeStill": "ภาพจากตอนที่ {n}",
   "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaStillsNote": "ภาพจาก TMDB เป็นภาพของตอนนั้น ไม่จำเป็นต้องเป็นสถานที่นี้"
+  "kdramaStillsNote": "ภาพจาก TMDB เป็นภาพของตอนนั้น ไม่จำเป็นต้องเป็นสถานที่นี้",
+  "krAddToPlan": "เพิ่มในแผนเดินทาง",
+  "krAddedToPlan": "เพิ่มในแผนตามรอยซีรีส์แล้ว",
+  "krAddToPlanFailed": "เพิ่มไม่สำเร็จ โปรดลองอีกครั้ง",
+  "krNotInKorea": "คุณไม่ได้อยู่ในเกาหลี แผนที่จึงแสดงโซล",
+  "krPlanDefaultName": "ทริปตามรอยซีรีส์",
+  "krPlanDefaultArea": "เกาหลี"
 }

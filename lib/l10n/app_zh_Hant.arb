@@ -2532,5 +2532,11 @@
   "kdramaStillsTitle": "劇照",
   "kdramaEpisodeStill": "第 {n} 集畫面",
   "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaStillsNote": "劇照來自 TMDB，是這一集的畫面，不一定是這個地點。"
+  "kdramaStillsNote": "劇照來自 TMDB，是這一集的畫面，不一定是這個地點。",
+  "krAddToPlan": "加入巡禮計畫",
+  "krAddedToPlan": "已加入韓劇巡禮計畫",
+  "krAddToPlanFailed": "沒能加入計畫，請稍後再試",
+  "krNotInKorea": "你現在不在韓國，地圖回到首爾",
+  "krPlanDefaultName": "韓劇巡禮計畫",
+  "krPlanDefaultArea": "韓國"
 }

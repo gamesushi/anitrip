@@ -2532,5 +2532,11 @@
   "kdramaStillsTitle": "場面写真",
   "kdramaEpisodeStill": "第{n}話の場面",
   "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaStillsNote": "場面写真は TMDB 提供です。その話の場面で、この場所とは限りません。"
+  "kdramaStillsNote": "場面写真は TMDB 提供です。その話の場面で、この場所とは限りません。",
+  "krAddToPlan": "巡礼プランに追加",
+  "krAddedToPlan": "韓国ドラマの巡礼プランに追加しました",
+  "krAddToPlanFailed": "追加できませんでした。もう一度お試しください。",
+  "krNotInKorea": "韓国にいないため、ソウルを表示します。",
+  "krPlanDefaultName": "韓国ドラマ巡礼",
+  "krPlanDefaultArea": "韓国"
 }

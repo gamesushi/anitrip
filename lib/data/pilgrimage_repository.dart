@@ -15,6 +15,7 @@ abstract interface class PilgrimageRepository {
   Future<PilgrimagePlan> createPlan({
     required String name,
     required String area,
+    String contentType,
   });
 
   Future<PilgrimagePlan> importPlanPackage({

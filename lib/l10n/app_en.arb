@@ -2532,5 +2532,11 @@
   "kdramaStillsTitle": "Stills",
   "kdramaEpisodeStill": "Episode {n} still",
   "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaStillsNote": "Stills are from TMDB. An episode still shows that episode, not necessarily this place."
+  "kdramaStillsNote": "Stills are from TMDB. An episode still shows that episode, not necessarily this place.",
+  "krAddToPlan": "Add to my trip",
+  "krAddedToPlan": "Added to your K-Drama trip",
+  "krAddToPlanFailed": "Could not add it. Please try again.",
+  "krNotInKorea": "You are not in Korea, so the map shows Seoul.",
+  "krPlanDefaultName": "K-Drama trip",
+  "krPlanDefaultArea": "Korea"
 }

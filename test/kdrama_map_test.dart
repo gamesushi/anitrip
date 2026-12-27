@@ -183,6 +183,44 @@ void main() {
     expect(find.byKey(const ValueKey('kr-nav-google')), findsOneWidget);
   });
 
+  testWidgets('地点弹窗的「加入巡礼计划」调用回调并提示', (tester) async {
+    final c = _controller();
+    await c.load();
+    final place = c.places.firstWhere((p) => p.id == 'a');
+    KrPlace? added;
+    await tester.pumpWidget(
+      host(
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showKrPlaceSheet(
+              context,
+              place,
+              onAddToPlan: (p) async {
+                added = p;
+                return true;
+              },
+            ),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('kr-add-to-plan')));
+    await tester.pumpAndSettle();
+
+    expect(added?.id, 'a');
+    expect(find.text('已加入韩剧巡礼计划'), findsOneWidget);
+  });
+
+  testWidgets('没有回调时不显示「加入巡礼计划」', (tester) async {
+    final c = _controller();
+    await c.load();
+    await tester.pumpWidget(host(KrPlaceSheet(place: c.places.first)));
+    expect(find.byKey(const ValueKey('kr-add-to-plan')), findsNothing);
+  });
+
   testWidgets('筛选条能选剧，两个以上地点时有规划路线', (tester) async {
     final c = _controller();
     await c.load();
