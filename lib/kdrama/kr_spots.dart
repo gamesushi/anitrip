@@ -6,6 +6,10 @@ import 'package:http/http.dart' as http;
 import 'package:latlong2/latlong.dart';
 
 import '../account/supabase_api.dart' show BackendConfig;
+import 'kr_stills.dart';
+
+/// TMDB has two records for Can't Lose (2011). Our scenes use the older import.
+int? krSceneDramaId(int? id) => id == 42015 ? 208164 : id;
 
 /// 一处韩剧取景地（已核实）。
 @immutable
@@ -26,6 +30,10 @@ class KrSpot {
     this.sceneDescription = '',
     this.dramaTmdbId,
     this.dramaTitle = '',
+    this.still,
+    this.guide,
+    this.placePhoto,
+    this.artwork = const [],
   });
 
   final String locationId;
@@ -47,12 +55,18 @@ class KrSpot {
   /// 这个场景属于哪部剧。
   final int? dramaTmdbId;
   final String dramaTitle;
+  final KrFrame? still;
+  final KrLocationGuide? guide;
+  // Display-only images are kept out of the camera, map filter and plan.
+  final KrPlacePhoto? placePhoto;
+  final List<KrStill> artwork;
+  KrStill? get preview => still ?? placePhoto ?? artwork.firstOrNull;
 
   /// 一行"地区 · 城市"。
   String get area => [region, city].where((e) => e.isNotEmpty).join(' · ');
 
   /// 从 `drama_scenes` 的一行（内嵌 `kr_locations`）解析。解析不了返回 null。
-  static KrSpot? fromSceneRow(Map<String, dynamic> row) {
+  static KrSpot? fromSceneRow(Map<String, dynamic> row, {KrStillIndex? index}) {
     final loc = row['kr_locations'];
     if (loc is! Map<String, dynamic>) return null;
     final lat = loc['latitude'];
@@ -62,10 +76,25 @@ class KrSpot {
     final drama = row['dramas'] is Map<String, dynamic>
         ? row['dramas'] as Map<String, dynamic>
         : const <String, dynamic>{};
+    final id = drama['tmdb_id'] as int?;
+    final episode =
+        row['episode_number'] as int? ??
+        index?.knownEpisode(id, text(loc['slug']));
+    final frame = index?.lookup(id, episode, text(loc['slug']));
     return KrSpot(
+      still: frame,
+      placePhoto: frame == null
+          ? index?.placePhoto(id, text(loc['slug']))
+          : null,
+      guide: index?.guide(id, episode, text(loc['slug'])),
+      artwork: frame == null
+          ? index?.artwork(id, episode) ?? const []
+          : const [],
       locationId: loc['id'] as String,
       slug: text(loc['slug']),
-      name: text(loc['name']),
+      name: loc['name'] == loc['name_ko']
+          ? index?.placeNames[loc['name']] ?? text(loc['name'])
+          : text(loc['name']),
       nameKo: text(loc['name_ko']),
       nameEn: text(loc['name_en']),
       addressKo: text(loc['address_ko']),
@@ -73,10 +102,10 @@ class KrSpot {
       region: text(loc['region']),
       city: text(loc['city']),
       category: text(loc['category']),
-      episodeNumber: row['episode_number'] as int?,
+      episodeNumber: episode,
       sceneTitle: text(row['scene_title']),
       sceneDescription: text(row['scene_description']),
-      dramaTmdbId: drama['tmdb_id'] as int?,
+      dramaTmdbId: id,
       // 界面上优先显示中文名；没有就用库里的标题。
       dramaTitle: text(drama['translated_title']).isNotEmpty
           ? text(drama['translated_title'])
@@ -97,7 +126,8 @@ class KrSpotRepository {
   bool get isConfigured => _backend.isConfigured;
 
   /// 某部剧（按 TMDB id）的取景地，按集数排序。没配置后端就返回空。
-  Future<List<KrSpot>> spotsForDrama(int tmdbId) => _fetch(tmdbId: tmdbId);
+  Future<List<KrSpot>> spotsForDrama(int tmdbId) =>
+      _fetch(tmdbId: krSceneDramaId(tmdbId));
 
   /// 所有已核实的取景地（地图用）。
   Future<List<KrSpot>> allSpots() => _fetch();
@@ -107,6 +137,7 @@ class KrSpotRepository {
 
   Future<List<KrSpot>> _fetch({int? tmdbId}) async {
     if (!isConfigured) return const [];
+    final index = await KrStillIndex.load();
     final spots = <KrSpot>[];
     for (var offset = 0; ; offset += pageSize) {
       final uri = Uri.parse('${_backend.url}/rest/v1/drama_scenes').replace(
@@ -140,11 +171,56 @@ class KrSpotRepository {
       if (decoded is! List) return spots;
       for (final row in decoded) {
         if (row is Map<String, dynamic>) {
-          final spot = KrSpot.fromSceneRow(row);
+          final spot = KrSpot.fromSceneRow(row, index: index);
           if (spot != null) spots.add(spot);
         }
       }
-      if (decoded.length < pageSize) return spots;
+      if (decoded.length < pageSize) break;
     }
+    // Only extend works returned by this query. Keep the live ID and coordinates
+    // when another episode at the same location is already in the database.
+    final extras = spots
+        .map((s) => s.dramaTmdbId)
+        .nonNulls
+        .toSet()
+        .expand(index.extraScenes);
+    for (final row in extras) {
+      final loc = row['kr_locations'] as Map<String, dynamic>;
+      final matches = spots.where((s) => s.slug == loc['slug']);
+      if (matches.any(
+        (s) =>
+            s.dramaTmdbId == row['dramas']['tmdb_id'] &&
+            s.episodeNumber == row['episode_number'],
+      )) {
+        continue;
+      }
+      final live = matches.firstOrNull;
+      final spot = KrSpot.fromSceneRow({
+        ...row,
+        if (live != null)
+          'kr_locations': {
+            ...loc,
+            'id': live.locationId,
+            'latitude': live.position.latitude,
+            'longitude': live.position.longitude,
+          },
+      }, index: index);
+      if (spot != null) {
+        final at = spots.indexWhere(
+          (s) =>
+              (s.episodeNumber ?? double.infinity) >
+              (spot.episodeNumber ?? double.infinity),
+        );
+        spots.insert(at < 0 ? spots.length : at, spot);
+      }
+    }
+    if (tmdbId != null) {
+      spots.sort(
+        (a, b) => (a.episodeNumber ?? double.infinity).compareTo(
+          b.episodeNumber ?? double.infinity,
+        ),
+      );
+    }
+    return spots;
   }
 }

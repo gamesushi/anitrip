@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import '../plan/pilgrimage_models.dart';
 import 'anitabi_image_url.dart';
 import 'image_bytes.dart';
+import 'reference_panel.dart';
 
 typedef AnitabiImageHttpGetter =
     Future<http.Response> Function(Uri uri, {Duration? timeout});
@@ -24,13 +25,20 @@ Future<List<int>?> fetchAnitabiImageBytes(
       continue;
     }
     try {
-      final response = await httpGet(uri, timeout: timeout);
+      final guide = ReferencePanel.isGuide(candidate);
+      final panel = guide ? ReferencePanel.parse(uri) : null;
+      if (guide && (!krLocationPreview || panel == null)) return null;
+      final response = await httpGet(
+        guide ? uri.removeFragment() : uri,
+        timeout: timeout,
+      );
       if (response.statusCode < 200 || response.statusCode >= 300) {
         continue;
       }
       if (!isSupportedImageBytes(response.bodyBytes)) {
         continue;
       }
+      if (panel != null) return await panel.extract(response.bodyBytes);
       return response.bodyBytes;
     } catch (_) {
       continue;

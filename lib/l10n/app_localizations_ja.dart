@@ -5057,7 +5057,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get kdramaStillsNote => '場面写真は TMDB 提供です。その話の場面で、この場所とは限りません。';
+  String get kdramaStillsNote => 'タップして原寸で表示し、現地で目印を合わせましょう。';
 
   @override
   String get krAddToPlan => '巡礼プランに追加';
@@ -5076,4 +5076,31 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get krPlanDefaultArea => '韓国';
+
+  @override
+  String get kdramaPoster => 'ポスター';
+
+  @override
+  String get krFramesOnly => '参考画像あり';
+
+  @override
+  String get krMatchShot => '同じ構図で撮影';
+
+  @override
+  String get krPickShot => '画像を選んで撮影';
+
+  @override
+  String get krShotPlanNote => '撮影時に韓国ドラマのプランに追加されます。';
+
+  @override
+  String get krArtworkOnly => '作品の場面写真・この場所の構図は未確認です';
+
+  @override
+  String get krNoMatchingFrames => 'この条件に合う確認済みの構図はありません';
+
+  @override
+  String get krPlacePhoto => 'ロケ地の写真';
+
+  @override
+  String get krShotReference => '構図の参考';
 }

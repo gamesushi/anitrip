@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'app_theme.dart';
 import 'content/content_mode.dart';
 import 'favorites/favorites_store.dart';
+import 'kdrama/kr_spots_controller.dart';
 import 'data/anitabi_image_source_scope.dart';
 import 'data/pilgrimage_repository.dart';
 import 'explore/explore_screen.dart';
@@ -240,6 +241,17 @@ class _AppShellState extends State<AppShell> {
     final key =
         work.bangumiId?.toString() ??
         (work.key.startsWith('work:') ? work.key.substring(5) : work.key);
+    if (key.startsWith('kr-tmdb-')) {
+      final id = int.tryParse(key.substring('kr-tmdb-'.length));
+      if (id == null) return;
+      contentModeController.select(ContentMode.kDrama);
+      krSpotsController
+        ..filterFrames(false)
+        ..filterRegion(null)
+        ..filterDrama(id);
+      _openMap();
+      return;
+    }
     _mapFocusRequest.value = MapFocusRequest(key);
     _openMap();
   }

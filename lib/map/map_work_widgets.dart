@@ -32,6 +32,7 @@ class MapWorkFilterBar extends StatelessWidget {
     required this.label,
     required this.onTap,
     this.onClear,
+    this.actions = const [],
     super.key,
   });
 
@@ -40,6 +41,7 @@ class MapWorkFilterBar extends StatelessWidget {
 
   /// Shown when a single work is isolated; returns to "all works".
   final VoidCallback? onClear;
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
@@ -51,7 +53,7 @@ class MapWorkFilterBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(999),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+          padding: EdgeInsets.symmetric(horizontal: 12, vertical: actions.isEmpty ? 9 : 0),
           child: Row(
             children: [
               const Icon(Icons.movie_filter_outlined, size: 18),
@@ -67,6 +69,7 @@ class MapWorkFilterBar extends StatelessWidget {
                   ),
                 ),
               ),
+              ...actions,
               if (onClear != null)
                 InkResponse(
                   onTap: onClear,

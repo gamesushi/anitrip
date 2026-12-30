@@ -90,6 +90,12 @@ class ImportTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             g.promote_sql(items, "없는극", 1, "x")
 
+    def test_missing_hwa_episode_is_recovered_only_when_unambiguous(self):
+        self.assertEqual(g.episode_of("제12화에서 만난다"), 12)
+        self.assertEqual(g.episode_of("6화에서 ... 6화의 촬영지"), 6)
+        for text in ("2화장실", "7~9화", "2, 3화", "8화와 9화에서", "시즌 2 10화", "1화에서 3화에서"):
+            self.assertIsNone(g.single_hwa(text), text)
+
     def test_episode_extraction(self):
         self.assertEqual(g.episode_of("6회에서 김은희가 들린다"), 6)
         self.assertEqual(g.episode_of("1~2회 촬영"), 1)

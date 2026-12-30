@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:latlong2/latlong.dart';
 
 import 'kr_spots.dart';
+import 'kr_stills.dart';
 
 /// 地图上的一个地点：同一个地点可能出现在多部剧、多个场景里。
 @immutable
@@ -12,6 +13,10 @@ class KrPlace {
   final List<KrSpot> scenes;
 
   KrSpot get first => scenes.first;
+
+  KrSpot get featured =>
+      scenes.firstWhere((s) => s.still != null, orElse: () => first);
+
   String get id => first.locationId;
   LatLng get position => first.position;
   String get name => first.name;
@@ -32,6 +37,15 @@ class KrSpotsController extends ChangeNotifier {
   final KrSpotRepository _repository;
 
   List<KrSpot> _all = const [];
+  bool _framesOnly = false;
+  bool get framesOnly => _framesOnly;
+
+  void filterFrames(bool value) {
+    _framesOnly = value;
+    needsFit = true;
+    notifyListeners();
+  }
+
   bool _loading = false;
   bool _loaded = false;
   int? _dramaFilter;
@@ -61,19 +75,38 @@ class KrSpotsController extends ChangeNotifier {
     }
   }
 
+  /// 首页不受地图上一次的剧名或地区筛选影响。
+  List<KrSpot> get framedScenes => [
+    for (final s in _all)
+      if (s.still != null) s,
+  ];
+
   /// 数据里出现过的剧：tmdb id → 标题。
   Map<int, String> get dramas => {
     for (final s in _all)
       if (s.dramaTmdbId != null) s.dramaTmdbId!: s.dramaTitle,
   };
 
+  // A work filter keeps the selected region. A global search can move
+  // outside it, but must still respect the camera toggle.
+  Map<int, KrFrame> framePreviews({required bool search}) => {
+    for (final s in framedScenes)
+      if (s.dramaTmdbId != null &&
+          (search || _regionFilter == null || s.region == _regionFilter))
+        s.dramaTmdbId!: s.still!,
+  };
+
   List<String> get regions => {
-    for (final s in _all)
-      if (s.region.isNotEmpty) s.region,
+    for (final s in _framesOnly ? framedScenes : _all)
+      if (s.region.isNotEmpty &&
+          (!_framesOnly ||
+              _dramaFilter == null ||
+              s.dramaTmdbId == _dramaFilter))
+        s.region,
   }.toList(growable: false)..sort();
 
   void filterDrama(int? tmdbId) {
-    _dramaFilter = tmdbId;
+    _dramaFilter = krSceneDramaId(tmdbId);
     needsFit = true;
     notifyListeners();
   }
@@ -84,15 +117,69 @@ class KrSpotsController extends ChangeNotifier {
     notifyListeners();
   }
 
+  List<KrPlace>? _places;
+
+  @override
+  void notifyListeners() {
+    _places = null;
+    super.notifyListeners();
+  }
+
+  KrPlace? focusTarget;
+
+  void focus(KrPlace place) {
+    if (!places.any((p) => p.id == place.id)) {
+      _dramaFilter = null;
+      _regionFilter = null;
+      if (place.featured.still == null) _framesOnly = false;
+    }
+    focusTarget = place;
+    needsFit = true;
+    notifyListeners();
+  }
+
+  List<KrPlace> searchPlaces(String query) {
+    final needle = query.trim().toLowerCase();
+    final matches = <String, List<KrSpot>>{};
+    for (final s in _framesOnly ? framedScenes : _all) {
+      if ([
+        s.name,
+        s.nameKo,
+        s.nameEn,
+        s.city,
+        s.region,
+        s.addressKo,
+      ].any((v) => v.toLowerCase().contains(needle))) {
+        matches.putIfAbsent(s.locationId, () => []).add(s);
+      }
+    }
+    // A result already on the filtered map must retain the very same scene.
+    final visible = {for (final p in places) p.id: p};
+    return [
+      for (final e in matches.entries) visible[e.key] ?? KrPlace(e.value),
+    ];
+  }
+
+  void showAll({KrPlace? focusOn}) {
+    focusTarget = focusOn;
+    _dramaFilter = null;
+    _regionFilter = null;
+    _framesOnly = false;
+    needsFit = true;
+    notifyListeners();
+  }
+
   /// 按当前筛选分组后的地点。
   List<KrPlace> get places {
+    if (_places != null) return _places!;
     final byLocation = <String, List<KrSpot>>{};
     for (final s in _all) {
+      if (_framesOnly && s.still == null) continue;
       if (_dramaFilter != null && s.dramaTmdbId != _dramaFilter) continue;
       if (_regionFilter != null && s.region != _regionFilter) continue;
       byLocation.putIfAbsent(s.locationId, () => []).add(s);
     }
-    return [for (final scenes in byLocation.values) KrPlace(scenes)];
+    return _places = List.unmodifiable(byLocation.values.map(KrPlace.new));
   }
 }
 

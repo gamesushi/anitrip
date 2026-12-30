@@ -16,7 +16,7 @@ T = {
     "modeKDrama": t("韩剧", "韓劇", "K-Drama", "韓国ドラマ", "한국 드라마", "K-Drama", "K-Drama", "K-Drama", "K-Drama", "К-драма", "ซีรีส์เกาหลี", "Phim Hàn", "K-Drama"),
     "kdramaHeroTitle": t("韩剧圣地巡礼", "韓劇聖地巡禮", "K-Drama Pilgrimage", "韓国ドラマ聖地巡礼", "한국 드라마 성지순례", "Peregrinación K-Drama", "Pèlerinage K-Drama", "Pellegrinaggio K-Drama", "Peregrinação K-Drama", "Паломничество К-драм", "ตามรอยซีรีส์เกาหลี", "Hành hương phim Hàn", "Ziarah K-Drama"),
     "kdramaHeroSubtitle": t(
-        "走进你喜欢的韩剧里的那些地方。", "走進你喜歡的韓劇裡的那些地方。",
+        "发现韩剧里的真实场景", "發現韓劇裡的真實場景",
         "Visit the places behind your favorite Korean dramas.", "お気に入りの韓国ドラマの舞台を訪ねよう。",
         "좋아하는 한국 드라마의 촬영지를 찾아가 보세요.", "Visita los lugares de tus dramas coreanos favoritos.",
         "Visitez les lieux de vos dramas coréens préférés.", "Visita i luoghi dei tuoi drama coreani preferiti.",

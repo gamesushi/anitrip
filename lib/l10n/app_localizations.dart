@@ -8896,7 +8896,7 @@ abstract class AppLocalizations {
   /// No description provided for @kdramaHeroSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'走进你喜欢的韩剧里的那些地方。'**
+  /// **'发现韩剧里的真实场景'**
   String get kdramaHeroSubtitle;
 
   /// No description provided for @kdramaComingSoon.
@@ -8950,7 +8950,7 @@ abstract class AppLocalizations {
   /// No description provided for @kdramaSearchHint.
   ///
   /// In zh, this message translates to:
-  /// **'搜索韩剧（韩文、英文、中文都行）'**
+  /// **'搜索韩剧名称'**
   String get kdramaSearchHint;
 
   /// No description provided for @kdramaTokenMissing.
@@ -9094,7 +9094,7 @@ abstract class AppLocalizations {
   /// No description provided for @kdramaStillsNote.
   ///
   /// In zh, this message translates to:
-  /// **'剧照来自 TMDB，是这一集的画面，不一定是这个地点。'**
+  /// **'点击查看原图，到现场对齐画面中的地标。'**
   String get kdramaStillsNote;
 
   /// No description provided for @krAddToPlan.
@@ -9132,6 +9132,60 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'韩国'**
   String get krPlanDefaultArea;
+
+  /// No description provided for @kdramaPoster.
+  ///
+  /// In zh, this message translates to:
+  /// **'海报'**
+  String get kdramaPoster;
+
+  /// No description provided for @krFramesOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'只看有参考图的地点'**
+  String get krFramesOnly;
+
+  /// No description provided for @krMatchShot.
+  ///
+  /// In zh, this message translates to:
+  /// **'同机位拍摄'**
+  String get krMatchShot;
+
+  /// No description provided for @krPickShot.
+  ///
+  /// In zh, this message translates to:
+  /// **'选图对比拍摄'**
+  String get krPickShot;
+
+  /// No description provided for @krShotPlanNote.
+  ///
+  /// In zh, this message translates to:
+  /// **'拍摄时会将场景加入当前韩剧计划。'**
+  String get krShotPlanNote;
+
+  /// No description provided for @krArtworkOnly.
+  ///
+  /// In zh, this message translates to:
+  /// **'剧照仅供浏览，尚未核实此处机位'**
+  String get krArtworkOnly;
+
+  /// No description provided for @krNoMatchingFrames.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前筛选没有已核实机位'**
+  String get krNoMatchingFrames;
+
+  /// No description provided for @krPlacePhoto.
+  ///
+  /// In zh, this message translates to:
+  /// **'取景地实景'**
+  String get krPlacePhoto;
+
+  /// No description provided for @krShotReference.
+  ///
+  /// In zh, this message translates to:
+  /// **'同机位参考'**
+  String get krShotReference;
 }
 
 class _AppLocalizationsDelegate

@@ -4,6 +4,9 @@ import 'package:anitrip/account/supabase_api.dart';
 import 'package:anitrip/kdrama/drama.dart';
 import 'package:anitrip/kdrama/kdrama_detail_screen.dart';
 import 'package:anitrip/kdrama/kr_spots.dart';
+import 'package:anitrip/kdrama/kr_plan_points.dart';
+import 'package:anitrip/kdrama/kr_spots_controller.dart';
+import 'package:anitrip/kdrama/kr_stills.dart';
 import 'package:anitrip/kdrama/tmdb_client.dart';
 import 'package:anitrip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -45,7 +48,65 @@ KrSpotRepository _repo(List<Uri> seen, {int status = 200}) => KrSpotRepository(
 );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(KrStillIndex.load);
+
   group('KrSpotRepository', () {
+    test('寒碧隧道两集共用地图点，计划和参考图按集区分，线上数据优先', () async {
+      final rows = <Map<String, dynamic>>[
+        {
+          'episode_number': 2,
+          'dramas': {'tmdb_id': 129888, 'title': '二十五，二十一'},
+          'kr_locations': {
+            'id': 'live-tunnel',
+            'name': '한벽굴',
+            'name_ko': '한벽굴',
+            'slug': 'kr-ca500c4febf3',
+            'latitude': 35.8119,
+            'longitude': 127.1609,
+          },
+        },
+      ];
+      final repo = KrSpotRepository(
+        backend: _backend,
+        httpClient: MockClient(
+          (_) async => http.Response.bytes(utf8.encode(jsonEncode(rows)), 200),
+        ),
+      );
+      final spots = await repo.spotsForDrama(129888);
+      expect(spots.map((s) => s.episodeNumber), [2, 10, 16]);
+      final beach = spots[1];
+      expect(beach.nameKo, '삼포해변');
+      expect(beach.guide!.url.host, 'english.visitkorea.or.kr');
+      expect(beach.still!.hint('zh'), contains('松林'));
+      expect(spots.first.name, '寒碧隧道');
+      expect(beach.guide!.urlZh!.host, 'chinese.visitkorea.or.kr');
+      expect(spots.last.locationId, 'live-tunnel');
+      expect(spots.first.position, spots.last.position);
+      final a = krPlaceToPoint(KrPlace([spots.first]));
+      final b = krPlaceToPoint(KrPlace([spots.last]));
+      expect(a.id, isNot(b.id));
+      expect(a.referenceImageUrl, endsWith('/anaxig27VmbM1JNklRKuyGyqGYg.jpg'));
+      expect(b.referenceImageUrl, endsWith('/dflKi8NsPRe4SsHqvrxADNxguqp.jpg'));
+      rows.add({...rows.first, 'episode_number': 16, 'scene_title': 'live'});
+      final controller = KrSpotsController(repository: repo);
+      await controller.load();
+      controller.filterFrames(true);
+      expect(controller.places, hasLength(2));
+      expect(controller.framedScenes, hasLength(3));
+      expect(controller.framedScenes.last.sceneTitle, 'live');
+      controller.dispose();
+    });
+
+    test('沙川津海滩的官方记录不启用同机位，也不借给同地点其他作品', () async {
+      final index = await KrStillIndex.load();
+      const slug = 'kr-5492b6040dc6';
+      expect(index.guide(83941, null, slug)!.publisher('zh'), '韩国海洋水产部');
+      expect(index.lookup(83941, null, slug), isNull);
+      expect(index.guide(83941, 9, slug), isNull);
+      expect(index.guide(67802, null, slug), isNull);
+    });
+
     test('按 TMDB id 查，解析地点，跳过坏数据', () async {
       final seen = <Uri>[];
       final spots = await _repo(seen).spotsForDrama(67915);
@@ -161,7 +222,7 @@ void main() {
     expect(find.textContaining('第 1 集'), findsOneWidget);
   });
 
-  testWidgets('详情页显示剧照，并把第 N 集的画面放在该集的取景地旁边', (tester) async {
+  testWidgets('详情页保留作品图库，未核对的同集图片不能出现在取景地旁', (tester) async {
     final client = TmdbClient(
       token: 'x',
       backend: const BackendConfig(url: '', anonKey: ''),
@@ -213,9 +274,14 @@ void main() {
     expect(find.text('剧照'), findsOneWidget);
     expect(find.byKey(const ValueKey('kdrama-still-0')), findsOneWidget);
     expect(find.byKey(const ValueKey('kdrama-still-1')), findsOneWidget);
-    // 第 1 集的取景地旁边有这一集的画面，并标明
-    expect(find.text('第 1 集画面'), findsOneWidget);
-    expect(find.textContaining('不一定是这个地点'), findsOneWidget);
+    final row = find.byKey(
+      const ValueKey('kdrama-spot-deoksugung-stonewall-road-1'),
+    );
+    expect(row, findsOneWidget);
+    expect(
+      find.descendant(of: row, matching: find.byType(Image)),
+      findsNothing,
+    );
   });
 
   testWidgets('没有取景地时显示提示', (tester) async {

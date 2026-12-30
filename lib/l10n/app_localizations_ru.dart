@@ -5183,7 +5183,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get kdramaStillsNote =>
-      'Кадры из TMDB. Кадр серии показывает серию, а не обязательно это место.';
+      'Откройте кадр и совместите ориентиры на месте.';
 
   @override
   String get krAddToPlan => 'Добавить в поездку';
@@ -5202,4 +5202,31 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get krPlanDefaultArea => 'Корея';
+
+  @override
+  String get kdramaPoster => 'Постер';
+
+  @override
+  String get krFramesOnly => 'Только с кадром';
+
+  @override
+  String get krMatchShot => 'Повторить кадр';
+
+  @override
+  String get krPickShot => 'Выбрать кадр и снять';
+
+  @override
+  String get krShotPlanNote => 'При открытии камеры сцена добавится в план.';
+
+  @override
+  String get krArtworkOnly => 'Кадр сериала · Ракурс здесь не проверен';
+
+  @override
+  String get krNoMatchingFrames => 'Нет проверенных ракурсов по этим фильтрам';
+
+  @override
+  String get krPlacePhoto => 'Фото места съёмок';
+
+  @override
+  String get krShotReference => 'Образец кадра';
 }

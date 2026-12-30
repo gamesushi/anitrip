@@ -5169,8 +5169,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get kdramaStillsNote =>
-      'Ảnh lấy từ TMDB, là cảnh của tập đó, không nhất thiết là địa điểm này.';
+  String get kdramaStillsNote => 'Chạm để xem ảnh gốc và căn theo cảnh thực.';
 
   @override
   String get krAddToPlan => 'Thêm vào chuyến đi';
@@ -5189,4 +5188,32 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get krPlanDefaultArea => 'Hàn Quốc';
+
+  @override
+  String get kdramaPoster => 'Áp phích';
+
+  @override
+  String get krFramesOnly => 'Có ảnh mẫu';
+
+  @override
+  String get krMatchShot => 'Chụp cùng góc';
+
+  @override
+  String get krPickShot => 'Chọn ảnh để chụp';
+
+  @override
+  String get krShotPlanNote => 'Mở máy ảnh sẽ thêm cảnh vào kế hoạch.';
+
+  @override
+  String get krArtworkOnly => 'Ảnh phim · Chưa xác minh góc chụp tại đây';
+
+  @override
+  String get krNoMatchingFrames =>
+      'Không có góc chụp đã xác minh cho bộ lọc này';
+
+  @override
+  String get krPlacePhoto => 'Ảnh địa điểm thực tế';
+
+  @override
+  String get krShotReference => 'Góc máy tham khảo';
 }

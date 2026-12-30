@@ -7,6 +7,7 @@ import '../plan/pilgrimage_models.dart';
 import 'anitabi_image_fetcher.dart';
 import 'anitabi_image_url.dart';
 import 'image_bytes.dart';
+import 'reference_panel.dart';
 
 Future<String?> cacheReferenceThumbnail(
   PilgrimagePoint point, {
@@ -38,7 +39,7 @@ Future<String?> ensureReferenceThumbnailCached(
   final existingPath = point.referenceThumbnailPath;
   if (existingPath != null &&
       thumbnailUrl != null &&
-      _cachedPathMatchesUrl(existingPath, thumbnailUrl)) {
+      referenceCachePathMatchesUrl(existingPath, thumbnailUrl)) {
     final file = File(existingPath);
     if (file.existsSync() && file.lengthSync() > 0) {
       return existingPath;
@@ -109,11 +110,12 @@ String _stableUrlHash(String value) {
   return hash.toRadixString(16).padLeft(8, '0');
 }
 
-bool _cachedPathMatchesUrl(String path, String url) {
+bool referenceCachePathMatchesUrl(String path, String url) {
   return p.basename(path).contains('_${_stableUrlHash(url)}');
 }
 
 String _extensionFromUrl(String url) {
+  if (ReferencePanel.isGuide(url)) return '.png';
   final path = Uri.tryParse(url)?.path ?? '';
   final extension = p.extension(path).toLowerCase();
   return extension.isEmpty ? '.jpg' : extension;

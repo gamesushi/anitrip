@@ -3,6 +3,7 @@ import 'package:anitrip/data/local/app_database.dart';
 import 'package:anitrip/data/local/sqlite_pilgrimage_repository.dart';
 import 'package:anitrip/data/local_json_store.dart';
 import 'package:anitrip/data/sample_pilgrimage_repository.dart';
+import 'package:anitrip/kdrama/kr_explore_catalog.dart';
 import 'package:anitrip/kdrama/kr_plan_points.dart';
 import 'package:anitrip/kdrama/kr_spots.dart';
 import 'package:anitrip/kdrama/kr_spots_controller.dart';
@@ -10,7 +11,6 @@ import 'package:anitrip/main.dart';
 import 'package:anitrip/plan/pilgrimage_models.dart';
 import 'package:anitrip/plan_transfer/plan_package.dart';
 import 'package:drift/native.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -81,7 +81,7 @@ void main() {
 
   test('韩剧取景地变成计划点位：编号稳定、韩文名留给导航', () {
     final point = krPlaceToPoint(_place());
-    expect(point.id, 'kr-loc-1');
+    expect(point.id, 'kr-loc-1-67915-3');
     expect(krPointId(_place()), point.id);
     expect(point.name, '德寿宫石墙路');
     expect(point.subtitle, '덕수궁 돌담길');
@@ -108,6 +108,7 @@ void main() {
   testWidgets('切到韩剧：当前计划换成韩剧计划（没有就新建），切回动漫换回原来的', (
     tester,
   ) async {
+    await tester.runAsync(KrExploreCatalog.load);
     addTearDown(() => contentModeController.value = ContentMode.anime);
     final repository = SamplePilgrimageRepository(
       settings: const AppSettings(language: 'zh'),

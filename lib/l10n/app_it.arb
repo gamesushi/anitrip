@@ -2253,11 +2253,20 @@
   "kdramaStillsTitle": "Fotogrammi",
   "kdramaEpisodeStill": "Fotogramma ep. {n}",
   "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaStillsNote": "I fotogrammi provengono da TMDB. Mostrano l'episodio, non per forza questo luogo.",
+  "kdramaStillsNote": "Tocca per ingrandire e allineare i punti di riferimento.",
   "krAddToPlan": "Aggiungi al viaggio",
   "krAddedToPlan": "Aggiunto al viaggio K-Drama",
   "krAddToPlanFailed": "Impossibile aggiungere. Riprova.",
   "krNotInKorea": "Non sei in Corea: la mappa mostra Seul.",
   "krPlanDefaultName": "Viaggio K-Drama",
-  "krPlanDefaultArea": "Corea"
+  "krPlanDefaultArea": "Corea",
+  "kdramaPoster": "Locandina",
+  "krFramesOnly": "Con riferimento",
+  "krMatchShot": "Ricrea lo scatto",
+  "krPickShot": "Scegli foto e scatta",
+  "krShotPlanNote": "La fotocamera aggiunge la scena al piano corrente.",
+  "krArtworkOnly": "Fotogramma della serie · Inquadratura non verificata",
+  "krNoMatchingFrames": "Nessuna inquadratura verificata con questi filtri",
+  "krPlacePhoto": "Foto del luogo",
+  "krShotReference": "Inquadratura di riferimento"
 }

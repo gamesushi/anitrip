@@ -5160,7 +5160,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get kdramaStillsNote =>
-      'Gambar daripada TMDB. Ia menunjukkan episod itu, bukan semestinya tempat ini.';
+      'Ketik untuk melihat imej penuh dan sejajarkan latar di lokasi.';
 
   @override
   String get krAddToPlan => 'Tambah ke perjalanan';
@@ -5180,4 +5180,31 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get krPlanDefaultArea => 'Korea';
+
+  @override
+  String get kdramaPoster => 'Poster';
+
+  @override
+  String get krFramesOnly => 'Dengan rujukan';
+
+  @override
+  String get krMatchShot => 'Rakam sudut sama';
+
+  @override
+  String get krPickShot => 'Pilih imej dan rakam';
+
+  @override
+  String get krShotPlanNote => 'Membuka kamera menambah adegan pada pelan.';
+
+  @override
+  String get krArtworkOnly => 'Gambar drama · Sudut belum disahkan di sini';
+
+  @override
+  String get krNoMatchingFrames => 'Tiada sudut disahkan untuk penapis ini';
+
+  @override
+  String get krPlacePhoto => 'Foto lokasi';
+
+  @override
+  String get krShotReference => 'Rujukan sudut kamera';
 }

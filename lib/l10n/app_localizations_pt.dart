@@ -5194,7 +5194,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get kdramaStillsNote =>
-      'As imagens são do TMDB. Mostram o episódio, não necessariamente este lugar.';
+      'Toque para ampliar e alinhar a paisagem no local.';
 
   @override
   String get krAddToPlan => 'Adicionar à viagem';
@@ -5213,4 +5213,31 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get krPlanDefaultArea => 'Coreia';
+
+  @override
+  String get kdramaPoster => 'Pôster';
+
+  @override
+  String get krFramesOnly => 'Com referência';
+
+  @override
+  String get krMatchShot => 'Recriar cena';
+
+  @override
+  String get krPickShot => 'Escolher foto e fotografar';
+
+  @override
+  String get krShotPlanNote => 'A câmera adiciona a cena ao plano atual.';
+
+  @override
+  String get krArtworkOnly => 'Cena da série · Ângulo não confirmado aqui';
+
+  @override
+  String get krNoMatchingFrames => 'Nenhuma cena verificada com estes filtros';
+
+  @override
+  String get krPlacePhoto => 'Foto do local';
+
+  @override
+  String get krShotReference => 'Enquadramento de referência';
 }

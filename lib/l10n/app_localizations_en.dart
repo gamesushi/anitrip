@@ -5178,7 +5178,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kdramaStillsNote =>
-      'Stills are from TMDB. An episode still shows that episode, not necessarily this place.';
+      'Tap for the full image and align landmarks on site.';
 
   @override
   String get krAddToPlan => 'Add to my trip';
@@ -5197,4 +5197,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get krPlanDefaultArea => 'Korea';
+
+  @override
+  String get kdramaPoster => 'Poster';
+
+  @override
+  String get krFramesOnly => 'With reference only';
+
+  @override
+  String get krMatchShot => 'Match this shot';
+
+  @override
+  String get krPickShot => 'Choose a reference to shoot';
+
+  @override
+  String get krShotPlanNote =>
+      'Opening the camera adds this scene to your K-drama plan.';
+
+  @override
+  String get krArtworkOnly => 'Drama still · Camera angle unverified here';
+
+  @override
+  String get krNoMatchingFrames => 'No verified shots for these filters';
+
+  @override
+  String get krPlacePhoto => 'Location photo';
+
+  @override
+  String get krShotReference => 'Shot reference';
 }

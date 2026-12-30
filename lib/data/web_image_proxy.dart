@@ -31,6 +31,15 @@ String webImageProxy(String url, {int? width}) {
     return url;
   }
 
+  // Keep Flutter's CORS requests separate from ordinary HTML <img> requests.
+  // Browsers can otherwise reuse a response cached without CORS headers.
+  final host = Uri.tryParse(url)?.host;
+  if (host == 'image.tmdb.org' ||
+      host == 'static.tvmaze.com' ||
+      host == 'i.ytimg.com') {
+    return url.contains('?') ? url : '$url?anitrip=flutter';
+  }
+
   final encoded = Uri.encodeComponent(url);
   if (width != null) {
     return '$kWebImageProxyBase?url=$encoded&w=$width&output=jpg';

@@ -1,0 +1,3691 @@
+{
+  "kr-87aef49eb6e6": {
+    "place": "346커피스토리 (구 커피스토리)",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/00/3571800_image2_1.jpg",
+    "sha256": "fa11ea254476946d83784b4524e57558ebd6c47be06cc9631f791739a1082960",
+    "source": "https://www.filme-p.com/places/2471",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-c4a48f37690b": {
+    "place": "가드너스",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/28/2846028_image2_1.JPG",
+    "sha256": "78a60c67166ef864ab32cdeafae6f95bd9265f72944b44ecef3e6a18f07ce430",
+    "source": "https://www.filme-p.com/places/1403",
+    "distance_m": 175,
+    "pending_review": true
+  },
+  "kr-f8aeadaa3dca": {
+    "place": "겸재정선미술관",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/03/4078203_image2_1.jpg",
+    "sha256": "9bf951cc8b545387fc5cab073ab4483bb6e3e8360c75ab51e46099c732aa5158",
+    "source": "https://www.filme-p.com/places/3383",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-de5179c0101f": {
+    "place": "경주월드",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/73/3550073_image2_1.jpg",
+    "sha256": "296c6a69f6f309928e23764a54640d62803a9d15096f8e2dc7cb93eb7da09a41",
+    "source": "https://www.filme-p.com/places/1020",
+    "distance_m": 149,
+    "pending_review": true
+  },
+  "kr-eec4289a3a1f": {
+    "place": "고구려 대장간 마을",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/35/4075435_image2_1.jpg",
+    "sha256": "873bf7f50bb390348b1125e4c9f8d05df39542bdb3f7c5563c156f5426d4347d",
+    "source": "https://www.filme-p.com/places/3562",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-6c505b93d1ea": {
+    "place": "고성장산숲",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/86/3499386_image2_1.JPG",
+    "sha256": "9c2e7e1e5c09762fa6dc2eee3c000c42f3fddbbdb5edec12f4f49929819c3860",
+    "source": "https://www.filme-p.com/places/3629",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-bc1a2812cb74": {
+    "place": "고양아람누리",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/16/2892116_image2_1.jpg",
+    "sha256": "5894d7bbcbc3f069102afb7de26e3bf4e3c23ac679895862209d1e2c5a69419d",
+    "source": "https://www.filme-p.com/places/1444",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-367e489d361c": {
+    "place": "광흥창역",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/93/4028593_image2_1.jpg",
+    "sha256": "9bc5430ad01cc26e2a6def00cc4840d53072a0c97cf4dec2a2b98ac823f822f1",
+    "source": "https://www.filme-p.com/places/1465",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-72d094b7abd4": {
+    "place": "구서도역 영상촬영장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/42/4054742_image2_1.jpg",
+    "sha256": "05db0b706244758b7838a32f3206fb4722e8c56e8ff750c0027446105c895a9d",
+    "source": "https://www.filme-p.com/places/3996",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-65e262e7897c": {
+    "place": "국립중앙박물관.용산가족공원 정류장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/12/3495012_image2_1.jpg",
+    "sha256": "359ff35b93413abc83b4ae8a7ad731ec79714aa1fdb582b4ab4b8905725ba8ef",
+    "source": "https://www.filme-p.com/places/1479",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-58015a6277d8": {
+    "place": "국립현대미술관 덕수궁",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/44/3584644_image2_1.jpg",
+    "sha256": "1e931711bbec4ee7512d6876369e45b34064e68bf824fc38c094241baa55419f",
+    "source": "https://www.filme-p.com/places/4057",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-001975bdb00f": {
+    "place": "국립현대미술관 서울",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/13/2991513_image2_1.jpeg",
+    "sha256": "c02e52cc043f55eb78e5d49189cf8b94d9a03716fbae04d791dce7e1db2715d6",
+    "source": "https://www.filme-p.com/places/690",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-f0b31d4d2483": {
+    "place": "국회의사당역",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/46/4028746_image2_1.jpeg",
+    "sha256": "b72a184a7c16bb18a6c3bd79796f8acb2720fbfac7235092cece8aa08a1f304f",
+    "source": "https://www.filme-p.com/places/1042",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-a6d1fc35f8a2": {
+    "place": "굴다리식당",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/45/2914745_image2_1.jpg",
+    "sha256": "67b83c7823c7389ab0bbb042fddeb3f0a2537101f45c365d2e5882ada83d72c4",
+    "source": "https://www.filme-p.com/places/4120",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-37cbaee45404": {
+    "place": "그랜드머큐어앰배서더 창원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/51/3525451_image2_1.jpg",
+    "sha256": "cfa018e19fe41863daf1a1bb1f03792c44273da8375e2e6d19a5fb5256e5ab20",
+    "source": "https://www.filme-p.com/places/1486",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-1ab80393eec0": {
+    "place": "내를건너서숲으로도서관",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/61/3450461_image2_1.jpg",
+    "sha256": "f4ac2638bd4711aa18d32d20e78f43d48b8f7ecffb0975f28fc7a30c29139993",
+    "source": "https://www.filme-p.com/places/4662",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-f3ff4a3ee0aa": {
+    "place": "노량진역",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/68/4028568_image2_1.jpg",
+    "sha256": "f5d51e41c3e8d134c2155a9547ea25fa1b68fb70401eb9fdc318f4ce8d551c0e",
+    "source": "https://www.filme-p.com/places/615",
+    "distance_m": 51,
+    "pending_review": true
+  },
+  "kr-cfcfd2359efd": {
+    "place": "노보텔 앰배서더 서울 강남",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/30/3534330_image2_1.jpg",
+    "sha256": "23b95d69602546fce8e73ac57387de5bf6afd750810252f3edbb9fd0e6366edb",
+    "source": "https://www.filme-p.com/places/1058",
+    "distance_m": 3,
+    "pending_review": true
+  },
+  "kr-bf4bf4b84b66": {
+    "place": "대전대학교",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/47/3008947_image2_1.JPG",
+    "sha256": "89eb48e5da06f0e5bcb1079ee8ff99fc0eb3c7faf1e1ca790c2903b1c23c57a3",
+    "source": "https://www.filme-p.com/places/1069",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-db2c852ad5fd": {
+    "place": "대전예술의전당",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/91/1092591_image2_1.jpg",
+    "sha256": "efa58c97b6b3514060169c629b0dcdfdcc1e17cf64788d3ca7aa5cc6a939f64a",
+    "source": "https://www.filme-p.com/places/5213",
+    "distance_m": 382,
+    "pending_review": true
+  },
+  "kr-b9c70dee379b": {
+    "place": "대조사",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/71/3565171_image2_1.jpg",
+    "sha256": "b23b3b0e056a04e3a60e835a4c3381fcbed75b521a252a39e4eec271fa1e69bb",
+    "source": "https://www.filme-p.com/places/1561",
+    "distance_m": 20,
+    "pending_review": true
+  },
+  "kr-300bd3f95dc7": {
+    "place": "대통령기록관",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/43/3505143_image2_1.jpg",
+    "sha256": "b1b43269e550c4f3b9a49e34fae3cb5328cf7b5a218e9282b056c1f1211a7fe0",
+    "source": "https://www.filme-p.com/places/5247",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-5a707ca5be17": {
+    "place": "대학로 JTN 아트홀",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/66/3012966_image2_1.jpg",
+    "sha256": "865de48942b62ec20a2adaaf0d2993a9289761ab6fc687bdab4d8d66a2d776f9",
+    "source": "https://www.filme-p.com/places/5256",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-554b8a3663f8": {
+    "place": "대현문화공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/79/3456379_image2_1.jpg",
+    "sha256": "a93c19d84b82a0e040bebd61e9210018c68fa85188fae885f8c2c3e8b42ad886",
+    "source": "https://www.filme-p.com/places/1076",
+    "distance_m": 4,
+    "pending_review": true
+  },
+  "kr-f20bcdeaf4d6": {
+    "place": "더츠커피팩토리",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/34/2875434_image2_1.jpeg",
+    "sha256": "69fa045275a105cbcee0ae13fcddfb801767aee1fe0e5fcb134b729970699d55",
+    "source": "https://www.filme-p.com/places/1078",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-cbb32e505c4b": {
+    "place": "도곡역",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/49/4044549_image2_1.jpg",
+    "sha256": "0cfe03b2eb8a0d29805222be233c20fe8b76e33372765519a8d946393955a98d",
+    "source": "https://www.filme-p.com/places/1586",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-4cae668f6f00": {
+    "place": "돌산대교",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/38/3350938_image2_1.jpg",
+    "sha256": "2cc143d137bedd1ca7869eeccceb924249ac740871fd5006bb130ebbb0d41006",
+    "source": "https://www.filme-p.com/places/5602",
+    "distance_m": 208,
+    "pending_review": true
+  },
+  "kr-0e49b43661b6": {
+    "place": "동대문역사문화공원 정류장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/38/3566338_image2_1.jpg",
+    "sha256": "b0621de39cac746a71dc37cbaed2616aa37197a688a3b83f97ab4aeca3bbb3ec",
+    "source": "https://www.filme-p.com/places/5653",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-4a2541e8d022": {
+    "place": "떼레노시떼",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/56/3081956_image2_1.JPG",
+    "sha256": "a74b45a0361b480fec87ec16dcb377b5b3d7393e89d96dbedb844535e4908392",
+    "source": "https://www.filme-p.com/places/5962",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-000f03e2e372": {
+    "place": "라페스타",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/05/3466605_image2_1.JPG",
+    "sha256": "9d11332c8ad314fa4838b564a800b896e30992cd3c111febb56bce65e0e34e98",
+    "source": "https://www.filme-p.com/places/443",
+    "distance_m": 15,
+    "pending_review": true
+  },
+  "kr-132e37c2652a": {
+    "place": "레스케이프 호텔",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/22/2821122_image2_1.jpg",
+    "sha256": "809a1eb72d2200a50fb5760793d6a4d642f1e9320ac1330a1f8b240b63d17043",
+    "source": "https://www.filme-p.com/places/624",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-4a59093ad902": {
+    "place": "롤링힐스호텔",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/67/2721267_image2_1.jpg",
+    "sha256": "824fad44cb40d621ebe78cde22ab2016612b273e7b9e310bebcda6a34ccffc32",
+    "source": "https://www.filme-p.com/places/6195",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-371376b217d9": {
+    "place": "롯데몰 은평점",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/40/4043040_image2_1.png",
+    "sha256": "dc40fce01ea8526fdd88835e9411b7eec049e525acbe9fba9e041b82e1b949f8",
+    "source": "https://www.filme-p.com/places/6211",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-8a8dd8a5c10e": {
+    "place": "롯데백화점 강남점",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/86/4018686_image2_1.jpg",
+    "sha256": "ea01179a9ee3603fda15120c86259096cfcbd4b4ea6a263da3521bd31a577b9d",
+    "source": "https://www.filme-p.com/places/6215",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-b85267a2ccb7": {
+    "place": "마두역",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/92/4027492_image2_1.png",
+    "sha256": "082b7a92d568d4276b199ccec2a9509976e7398b116a78a90f986c16af6a789c",
+    "source": "https://www.filme-p.com/places/504",
+    "distance_m": 152,
+    "pending_review": true
+  },
+  "kr-dc09001f3e02": {
+    "place": "마들역",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/35/4028535_image2_1.jpg",
+    "sha256": "777fd22368b638f64455f0954f67113b9fee1b8cb673da903157108e8f254fba",
+    "source": "https://www.filme-p.com/places/6370",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-d6f6d5c6be75": {
+    "place": "마이산탑사",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/38/4080038_image2_1.jpg",
+    "sha256": "645ffe1f4e1b4149ffd75a68e7b68e0658902256e7d9487adcc7e5dc1888a0f3",
+    "source": "https://www.filme-p.com/places/1657",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-8a7de266772b": {
+    "place": "명성황후생가",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/92/3565792_image2_1.jpg",
+    "sha256": "87e606894fe55f3354fd42e6ebb7143dfac1087479425b620796ce7ee35cb4b7",
+    "source": "https://www.filme-p.com/places/6742",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-c45cc00ebf4c": {
+    "place": "문경새재 도립공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/15/4063415_image2_1.jpg",
+    "sha256": "6382d07f9ca6782cfb068feceb6b868cd53bb1e4ff36242d567568e2e098d6ec",
+    "source": "https://www.filme-p.com/places/707",
+    "distance_m": 23,
+    "pending_review": true
+  },
+  "kr-6eb29d4776c0": {
+    "place": "반야사",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/86/3577086_image2_1.jpg",
+    "sha256": "7c2a98a74f018ba63360cab6b6e550db0563f4862c26f9ffe7ea9f2ee7c747cf",
+    "source": "https://www.filme-p.com/places/861",
+    "distance_m": 191,
+    "pending_review": true
+  },
+  "kr-2f53a5854431": {
+    "place": "배다리헌책방거리",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/29/3370329_image2_1.jpg",
+    "sha256": "4189ce90646b47391110d718c2b8d241e1e6d8d9857b08cc611f1f679ab11577",
+    "source": "https://www.filme-p.com/places/1120",
+    "distance_m": 98,
+    "pending_review": true
+  },
+  "kr-732fd1926e1c": {
+    "place": "베어트리파크",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/79/3491279_image2_1.jpg",
+    "sha256": "0771ef4a81f2330a74062a50ee2481d129cca6d4eec2552813768f5963c2fcdc",
+    "source": "https://www.filme-p.com/places/635",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-57cf35ac5a8b": {
+    "place": "봉은사",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/30/3493330_image2_1.jpg",
+    "sha256": "d207e58a40418e7de543b12eda20c293093f6c8acb272a24874975094ee635bb",
+    "source": "https://www.filme-p.com/places/869",
+    "distance_m": 3,
+    "pending_review": true
+  },
+  "kr-70471f0329eb": {
+    "place": "부귀 메타세쿼이아길",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/66/3520666_image2_1.jpg",
+    "sha256": "238a6773da3b72571a833ed7b69998d6cf178475966f4f13d3f9a63c87bb1837",
+    "source": "https://www.filme-p.com/places/7697",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-3d2b8b82fcf1": {
+    "place": "북악팔각정",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/34/2667334_image2_1.jpg",
+    "sha256": "a9f6257e13d9673a5c7616a96e703a7e56f023367ca2c66e01d3dc70fafbaa2b",
+    "source": "https://www.filme-p.com/places/1134",
+    "distance_m": 54,
+    "pending_review": true
+  },
+  "kr-9985015a281f": {
+    "place": "비밀의숲",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/87/3354187_image2_1.jpg",
+    "sha256": "f5f620c2841b6a720f03f5f620386f16635e0d48613d3448ecad8f26a6b286d5",
+    "source": "https://www.filme-p.com/places/1762",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-5cb4990d2e34": {
+    "place": "상암월드컵경기장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/71/3435971_image2_1.jpg",
+    "sha256": "58a2bddc2993f7f5875b6b235af1b56f045e6c0e9936e2e3030f95f1087dc4b7",
+    "source": "https://www.filme-p.com/places/1792",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-a31b0738b10a": {
+    "place": "서울웨이브아트센터",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/56/3095756_image2_1.jpg",
+    "sha256": "6e58506132ef021c7d584900e664d8a639f7b5c7023a566ebba034568ae67eaa",
+    "source": "https://www.filme-p.com/places/1165",
+    "distance_m": 58,
+    "pending_review": true
+  },
+  "kr-d5cffd62288c": {
+    "place": "세종마을 음식문화거리",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/64/3535064_image2_1.jpg",
+    "sha256": "27d8e4869d73e40b064c88f433c74b1d39ee2e207a15e6aa4d3aeb32d2c6b59d",
+    "source": "https://www.filme-p.com/places/1176",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-4e5b2577b70b": {
+    "place": "소노캄 고양",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/58/4070458_image2_1.jpg",
+    "sha256": "86c90bc28fa2e86f3bead620067427260b56cc6d75081bb772f9a6aeb07fcc31",
+    "source": "https://www.filme-p.com/places/1177",
+    "distance_m": 9,
+    "pending_review": true
+  },
+  "kr-83343a1ea9bc": {
+    "place": "송도컨벤시아",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/72/3037272_image2_1.jpg",
+    "sha256": "8285a165de45df7944a7efa9a1365a0ff9a2e13f7d8eb7e2bb2dea571ca40007",
+    "source": "https://www.filme-p.com/places/653",
+    "distance_m": 112,
+    "pending_review": true
+  },
+  "kr-27934dde163c": {
+    "place": "수연산방",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/76/3445676_image2_1.JPEG",
+    "sha256": "55bfe337bb29990cf90b38fc57f6e2e3697732cc59155d44f725022c13369136",
+    "source": "https://www.filme-p.com/places/9613",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-de8083d12745": {
+    "place": "수원화성박물관",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/75/3020675_image2_1.jpeg",
+    "sha256": "7890e4f239dbf62d04b977389f5c3250a49682db8483d8c9b2248df0971ec48c",
+    "source": "https://www.filme-p.com/places/9646",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-d700b9ca4958": {
+    "place": "수협강서수산물도매시장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/46/3520646_image2_1.jpg",
+    "sha256": "07e8c531cc26a092cc095583392dc3e90fb86413a5b0b2b7d44e5bdd21b99170",
+    "source": "https://www.filme-p.com/places/9678",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-3006eeee6439": {
+    "place": "식물감각",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/51/2830051_image2_1.jpg",
+    "sha256": "cce6e6dc4de9c90c59b24fde79c17ea353e61b328455af9ab14c093558b18afd",
+    "source": "https://www.filme-p.com/places/9952",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-a85bcd2bde56": {
+    "place": "신성리 갈대밭",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/65/3533665_image2_1.jpg",
+    "sha256": "63674836d6c455d261020767494e0f5e044ad3701c8045db7120f1cc21d301ba",
+    "source": "https://www.filme-p.com/places/655",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-c5951280489e": {
+    "place": "신세계센트럴시티",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/86/3463386_image2_1.jpg",
+    "sha256": "d7b9ab68528377c71ae37c86c3a6476ff1942c64b4584af8ec7d1bd4deef7a78",
+    "source": "https://www.filme-p.com/places/1195",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-2db36947ddfd": {
+    "place": "십리포해수욕장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/39/2743439_image2_1.JPG",
+    "sha256": "be0dc7967204a49620e019a222ffa375b7af06f70cb22b41f3112ef71d231ec0",
+    "source": "https://www.filme-p.com/places/10217",
+    "distance_m": 122,
+    "pending_review": true
+  },
+  "kr-6fa2841e2ec9": {
+    "place": "아차산역",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/06/4028506_image2_1.jpg",
+    "sha256": "b5a5cd4bc565f4b51ab8b1c0fccc4d0b35b7faadd31c6cc36f97b8bdc0ffdb8e",
+    "source": "https://www.filme-p.com/places/10497",
+    "distance_m": 384,
+    "pending_review": true
+  },
+  "kr-d4ba98f15a01": {
+    "place": "안중근의사기념관",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/64/3504764_image2_1.jpg",
+    "sha256": "067275747836d702f6e6b98ba00f73570d85334acda4828e5f6d1bb5cd5d5400",
+    "source": "https://www.filme-p.com/places/901",
+    "distance_m": 23,
+    "pending_review": true
+  },
+  "kr-d37614c7a0d7": {
+    "place": "어거스트 힐",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/33/2870633_image2_1.jpg",
+    "sha256": "564cebe52137b97d4508d5ef49cd1e9b9ca76459041f62f5fbecf942d334625f",
+    "source": "https://www.filme-p.com/places/1218",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-d46f84f5cd9d": {
+    "place": "여수갯벌노을마을",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/54/3008354_image2_1.jpg",
+    "sha256": "87764d668438c9ea78e4697be17a8d27f6928ede434e6b4cce004cddf2ff7928",
+    "source": "https://www.filme-p.com/places/11034",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-0da6dba5852f": {
+    "place": "여차몽돌해수욕장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/81/3519181_image2_1.jpg",
+    "sha256": "ab561182ff92be939be1333a8b936f5fbe9d8070cb486fa9b1e5297376a479b2",
+    "source": "https://www.filme-p.com/places/2013",
+    "distance_m": 32,
+    "pending_review": true
+  },
+  "kr-bc9eda60553d": {
+    "place": "연희숲속쉼터",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/64/3544764_image2_1.jpg",
+    "sha256": "ef5f24415570466148e18ca607003f13166fb1c514f1679c76c3f7f595e80815",
+    "source": "https://www.filme-p.com/places/2029",
+    "distance_m": 92,
+    "pending_review": true
+  },
+  "kr-db8bbea2b23b": {
+    "place": "영주선비촌",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/04/3500904_image2_1.JPG",
+    "sha256": "405207f7abbf8e2605a47eba09cdfa9158808db9040b29e8d7193ac430e05a83",
+    "source": "https://www.filme-p.com/places/660",
+    "distance_m": 2,
+    "pending_review": true
+  },
+  "kr-b1b1482982ef": {
+    "place": "오라카이 송도파크호텔",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/31/3533631_image2_1.jpg",
+    "sha256": "17a7a2009ab83991eb7090ebf6920998a3cfd5ef9f40be85b7ae15d4b83267e3",
+    "source": "https://www.filme-p.com/places/2043",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-9858d1d933b0": {
+    "place": "오이도빨강등대",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/62/3002362_image2_1.jpg",
+    "sha256": "999ec8234bbec3a16facebd47137fd6399ed30b717183bd1f0bae16e5edf301b",
+    "source": "https://www.filme-p.com/places/2049",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-0d80b738d189": {
+    "place": "오크밸리 리조트",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/18/3513018_image2_1.jpg",
+    "sha256": "86e4d4bc71efbc1d19209d919e2bffd60109786799aacd458e1ace338086aabc",
+    "source": "https://www.filme-p.com/places/521",
+    "distance_m": 14,
+    "pending_review": true
+  },
+  "kr-4866a45c5dd2": {
+    "place": "올림픽체조경기장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/12/3533812_image2_1.jpg",
+    "sha256": "737c54ea7e3f34a6adb5e60280271b3e5374d28ed1a88cb4e93d15e5fe85b3d8",
+    "source": "https://www.filme-p.com/places/2062",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-ca27edbf52b9": {
+    "place": "와우정사",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/28/4106428_image2_1.jpg",
+    "sha256": "bcee8386a4578eedd753b772b870000b88f26907b4e7c274be3510efb8e434d1",
+    "source": "https://www.filme-p.com/places/2064",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-fe2f8582827f": {
+    "place": "웅진플레이도시",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/91/3300191_image2_1.jpg",
+    "sha256": "32ada60acf4e138accde2cd72d31962d1713881d89f8f64e50ae9a64571583f7",
+    "source": "https://www.filme-p.com/places/11939",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-7b6ef844b1e8": {
+    "place": "웨스턴돔",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/90/4027490_image2_1.jpg",
+    "sha256": "697b3f82e8412cb7d762fb4ad659646dfa37e13078504a9ca1140025cb4ddd16",
+    "source": "https://www.filme-p.com/places/12102",
+    "distance_m": 199,
+    "pending_review": true
+  },
+  "kr-7a6a8df1052b": {
+    "place": "육심원 가로수길점",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/93/4024493_image2_1.jpeg",
+    "sha256": "b5a7df4e34e172a7a631c3975e4519285a960b9d4a73e62232893f62d4c4d255",
+    "source": "https://www.filme-p.com/places/12210",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-121cf1bdead8": {
+    "place": "의림지",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/93/3416193_image2_1.jpg",
+    "sha256": "54afd627bfa7314bf9d09efdad714ee38e1c37a2b8d7450f8dcb1f4ee60ce396",
+    "source": "https://www.filme-p.com/places/2111",
+    "distance_m": 177,
+    "pending_review": true
+  },
+  "kr-49995e0b77a8": {
+    "place": "인천개항박물관",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/38/4056138_image2_1.jpg",
+    "sha256": "239eb6d7033b889eed4bec9248c6cfbe769be46e10337bd107a68d0e076855e9",
+    "source": "https://www.filme-p.com/places/12620",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-78e1594d46aa": {
+    "place": "일민미술관",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/30/3412030_image2_1.JPG",
+    "sha256": "93bc875946b1cfbe1b7c2e431b8b09eb5de1998131fe124cab1eb7e08c0370f3",
+    "source": "https://www.filme-p.com/places/589",
+    "distance_m": 8,
+    "pending_review": true
+  },
+  "kr-ed01e712dba0": {
+    "place": "일산스프링힐스CC",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/03/2736503_image2_1.jpg",
+    "sha256": "9968952c98eea64319ab07aa8b8ca47b99dc3e45b3c3ef2d216d67b85d523439",
+    "source": "https://www.filme-p.com/places/12762",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-b9435fc49589": {
+    "place": "자미궁 제빵소",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/71/3578371_image2_1.jpg",
+    "sha256": "f9effd54eeb1a320589701bb1f42af1758961162d6a81a4320aa79db6255a171",
+    "source": "https://www.filme-p.com/places/2163",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-05f08c6fd095": {
+    "place": "정동진해수욕장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/82/3534482_image2_1.jpg",
+    "sha256": "307a53294dca61600951c4d343787c9010abac7132bbc006dd8da2aab5a3bc32",
+    "source": "https://www.filme-p.com/places/2193",
+    "distance_m": 117,
+    "pending_review": true
+  },
+  "kr-465237748200": {
+    "place": "주문진방파제",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/54/2929754_image2_1.jpg",
+    "sha256": "677c02e033cf798f484f285a07f7a35d84ca0505745acfa10c5f7ddfb6826879",
+    "source": "https://www.filme-p.com/places/2205",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-131bae0c2a09": {
+    "place": "주엽역",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/98/4027498_image2_1.jpg",
+    "sha256": "a327fe536b11e44b0cc3c2656ed76e6844a2fcd10b0086ab25b9edefa0d3cc0b",
+    "source": "https://www.filme-p.com/places/2206",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-549d1c61b56e": {
+    "place": "직탕폭포",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/40/3575440_image2_1.jpg",
+    "sha256": "eae909960e185a13c84e5af30d62e75c56d8959939d9190fd5368fdac462caa5",
+    "source": "https://www.filme-p.com/places/2221",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-1dc43402750f": {
+    "place": "창경궁",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/97/3536797_image2_1.jpg",
+    "sha256": "a5b32784c90be19a69f8bb85018c8970eba219c5d1a2a7926c4ec86f547f717a",
+    "source": "https://www.filme-p.com/places/1305",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-f5afa29523dd": {
+    "place": "청와대",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/96/3525396_image2_1.jpg",
+    "sha256": "2d38a009a2dd78850e672059d4b4d639c226b648400c498b3b7b2d8ec0910f4b",
+    "source": "https://www.filme-p.com/places/1309",
+    "distance_m": 38,
+    "pending_review": true
+  },
+  "kr-e01e5f990a51": {
+    "place": "칠지공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/37/3568137_image2_1.jpg",
+    "sha256": "5686d4d913e110ceed0bfb6e09b490b45ea9c64c3db29b284df9c441a759e4fb",
+    "source": "https://www.filme-p.com/places/14138",
+    "distance_m": 248,
+    "pending_review": true
+  },
+  "kr-135b0b54c137": {
+    "place": "카페온더데스크",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/23/2911223_image2_1.jpg",
+    "sha256": "e66062737f0470e1f3e8a49f72b9432442ae5a5b459c549f31f36ac700bbb4d0",
+    "source": "https://www.filme-p.com/places/2270",
+    "distance_m": 3,
+    "pending_review": true
+  },
+  "kr-821733f409af": {
+    "place": "카포레",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/81/3529981_image2_1.jpg",
+    "sha256": "f02204fa9de401a843b323b3d7c35835bd748faac23a8d8b32f1238c8192caf2",
+    "source": "https://www.filme-p.com/places/963",
+    "distance_m": 55,
+    "pending_review": true
+  },
+  "kr-f39a6891d87e": {
+    "place": "코트야드 메리어트 서울 남대문",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/96/4054596_image2_1.jpg",
+    "sha256": "7bbcba50ed4886d675f20e353282daf2bd9acad75abaf7147ecc96720217c47b",
+    "source": "https://www.filme-p.com/places/14456",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-48e46dde43d7": {
+    "place": "탑골공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/40/4056540_image2_1.jpg",
+    "sha256": "be27e9efca7001781bddc0183421cd07aa0c9dc3ff314e961fe1ad9706f45c4a",
+    "source": "https://www.filme-p.com/places/972",
+    "distance_m": 43,
+    "pending_review": true
+  },
+  "kr-de0d90a813ea": {
+    "place": "파도리해수욕장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/58/3096658_image2_1.jpg",
+    "sha256": "658bfaea9d56c52cc2bbd1db57f28c26e83e63e2bd9869aeca0afde8683a9696",
+    "source": "https://www.filme-p.com/places/1331",
+    "distance_m": 69,
+    "pending_review": true
+  },
+  "kr-ea9b903a33eb": {
+    "place": "팔달공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/66/3412166_image2_1.JPG",
+    "sha256": "dbcea01e4c93a1854aed62148e6d88e8e157141d37595188fac5e873d9b5526b",
+    "source": "https://www.filme-p.com/places/14922",
+    "distance_m": 207,
+    "pending_review": true
+  },
+  "kr-aa8e44692d76": {
+    "place": "퍼들하우스",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/58/2866058_image2_1.jpg",
+    "sha256": "af2b475a7f8a02b6047af7c73e8a990a38295c7b737f7f8ad7ed056a639e44a2",
+    "source": "https://www.filme-p.com/places/2327",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-040d8d6dcffc": {
+    "place": "평창동북악정 본관",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/73/819173_image2_1.jpg",
+    "sha256": "42e48f46fcaf65e89d8a9c1b45440bea0b03c7f0af71c41e1912d93e90c9938b",
+    "source": "https://www.filme-p.com/places/15011",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-c9ee1c42f4a9": {
+    "place": "포시즌스호텔서울 찰스H",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/32/3339632_image2_1.jpg",
+    "sha256": "222292ecfd909f6f10f6a5299c5e27fdf6df80f248b3648edaa7f4cfec0027b7",
+    "source": "https://www.filme-p.com/places/15059",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-97adb34468f9": {
+    "place": "프로방스마을",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/92/4057592_image2_1.jpg",
+    "sha256": "57069a28d7f7f3e8045259ecd40778214a1ee8f44cfcb6d54e37b7cd3befd0cc",
+    "source": "https://www.filme-p.com/places/2347",
+    "distance_m": 24,
+    "pending_review": true
+  },
+  "kr-364a043dc97a": {
+    "place": "플랫폼엘",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/26/3548926_image2_1.jpg",
+    "sha256": "7c3e1cbd80ae1d71e31a3dba4d9f75af8805a35ee3aa9ce11f74c8ce0cb94cde",
+    "source": "https://www.filme-p.com/places/1340",
+    "distance_m": 2,
+    "pending_review": true
+  },
+  "kr-295141d21e69": {
+    "place": "하슬라아트월드",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/79/3349679_image2_1.JPG",
+    "sha256": "2230f4c5fe771274bdcc09beb9ccf6d8d1291fc30d8898b53c94e54c93fef16f",
+    "source": "https://www.filme-p.com/places/2360",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-3c68bf4d848f": {
+    "place": "한화리조트 설악 쏘라노",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/92/3071292_image2_1.jpg",
+    "sha256": "a5814c4abbf5cdf384df130ec3f8265a4ad0ffc3a384eefe6ac63369c43252da",
+    "source": "https://www.filme-p.com/places/15686",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-ee9afb4d8666": {
+    "place": "해양드라마세트장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/93/4073593_image2_1.jpg",
+    "sha256": "00de6176e86513f53de8e3240cb35b022b0148d28d951c2f0b5ac15bf64c2d9c",
+    "source": "https://www.filme-p.com/places/2384",
+    "distance_m": 19,
+    "pending_review": true
+  },
+  "kr-85e5cec43596": {
+    "place": "행주산성공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/27/3021027_image2_1.jpg",
+    "sha256": "57d69a315ab658d9a03aeda3ce5ae64c2cb86a46772c8b59997735da017c8a2b",
+    "source": "https://www.filme-p.com/places/1353",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-b9be85b473b1": {
+    "place": "홍대입구역",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/81/4024681_image2_1.jpeg",
+    "sha256": "7895b648211ce61e569db91e37078b06331004473e3f321b941b825848a4f59c",
+    "source": "https://www.filme-p.com/places/2405",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-9f200e73c55c": {
+    "place": "AK플라자 수원점",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/26/4024726_image2_1.jpeg",
+    "sha256": "0d9b1589c3d7006ec9f0ae54726bab78fefff29c1ce0cca5318b5e22cd5b4b67",
+    "source": "https://www.filme-p.com/places/1371",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-8ae03da73887": {
+    "place": "JCC 아트센터",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/14/4081014_image2_1.JPG",
+    "sha256": "b0318f0f1dfe7ec677c3178f1844aa21ee7a873502a946d4bee056f4fcbce1dc",
+    "source": "https://www.filme-p.com/places/1383",
+    "distance_m": 0,
+    "pending_review": true
+  },
+  "kr-b5f431765a73": {
+    "place": "누죤패션몰",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/81/1984381_image2_1.jpg",
+    "sha256": "f5c98803f401ae4ebb9fe58764438fd629e3a015b4ada09bc4ebf1ac83728338",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 987071,
+    "distance_m": 2,
+    "source_name": "누죤패션몰"
+  },
+  "kr-5149338e8919": {
+    "place": "이태원시장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/32/1984432_image2_1.jpg",
+    "sha256": "3170ecb6aad43c830c0daddfa4243ecf4071e5760a84554de56129db60250700",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1253279,
+    "distance_m": 2,
+    "source_name": "이태원시장"
+  },
+  "kr-4f458d5d7ad3": {
+    "place": "전주전동성당",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/89/2641989_image2_1.jpg",
+    "sha256": "419840a3f701848bd8d35eee4a1229e90bcdd8e017cf002e3f87f24feeb29fcd",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 250331,
+    "distance_m": 2,
+    "source_name": "전주전동성당"
+  },
+  "kr-866ab6901114": {
+    "place": "수암골 벽화마을",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/50/2036150_image2_1.jpg",
+    "sha256": "2e04c5199ce579491eaa2ddb314243feabd4fbabce7a4ad7be14d3deb4bda9bf",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1938398,
+    "distance_m": 2,
+    "source_name": "수암골 벽화마을"
+  },
+  "kr-71434eedf044": {
+    "place": "국립중앙박물관",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/72/2658572_image2_1.jpg",
+    "sha256": "9e329a691c7f148e904331ea1dab02b6d8d3120bd4f5c62e32a693d38ff81c7e",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 129703,
+    "distance_m": 3,
+    "source_name": "국립중앙박물관"
+  },
+  "kr-c5e0b1ccd01f": {
+    "place": "쌈지길",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/58/2530758_image2_1.jpg",
+    "sha256": "bf31106b566c589a48634f8c2be318f9a2ce9d880fd70854ba395eba2b7afb8e",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 128553,
+    "distance_m": 3,
+    "source_name": "쌈지길"
+  },
+  "kr-c6ff5ba7f1e2": {
+    "place": "파툼",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/78/1901178_image2_1.jpg",
+    "sha256": "3d85243df1007232cf472c0f2ad95a9ae926c545c6f22b3dab792598abe8cff3",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1154331,
+    "distance_m": 3,
+    "source_name": "파툼(FATUM)"
+  },
+  "kr-528e7c092e45": {
+    "place": "채그로",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/90/2741490_image2_1.jpg",
+    "sha256": "1d293db6dd6ca9ca05894a9c202981312dfa01f9e60b0b715f900b1559431ee0",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2741499,
+    "distance_m": 4,
+    "source_name": "채그로"
+  },
+  "kr-665af8e90560": {
+    "place": "가나아트센터",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/19/1570619_image2_1.jpg",
+    "sha256": "2a54f9eea389c766151e508186d1149ad6cd2d96084f92356f83ce664f851978",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 129854,
+    "distance_m": 4,
+    "source_name": "가나아트센터"
+  },
+  "kr-00e6f01208a7": {
+    "place": "뀌숑",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/76/2752876_image2_1.jpg",
+    "sha256": "0127f28ac68c41eb718f33a683706a9a79b51269aad49473ba6dd5dae7b2a7bd",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2752883,
+    "distance_m": 4,
+    "source_name": "뀌숑"
+  },
+  "kr-1ba0bc5fd9f8": {
+    "place": "갤러리현대",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/50/1570450_image2_1.jpg",
+    "sha256": "3a5c6c6a1b53c8b6e7e5fa1687f539b567b87511cf17fdb39b327b5c2723ff58",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 129917,
+    "distance_m": 4,
+    "source_name": "갤러리 현대"
+  },
+  "kr-f871b1e32d39": {
+    "place": "두모마을",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/54/2630954_image2_1.bmp",
+    "sha256": "181452d19f51f88d5b6825620fb4fe74e360f13ba9813fdf5c28e379c5874cc9",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2630959,
+    "distance_m": 5,
+    "source_name": "두모마을"
+  },
+  "kr-b4aefa8651f4": {
+    "place": "베누스",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/57/1785757_image2_1.jpg",
+    "sha256": "398240feef9594524264110d31d6563485335e24f23224f42aa4c6fa76c3bbe5",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 792965,
+    "distance_m": 5,
+    "source_name": "베누스"
+  },
+  "kr-5d893f73d12c": {
+    "place": "학전블루소극장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/40/697040_image2_1.jpg",
+    "sha256": "91be08982a1b27ebc48313c373546e55d92104252b90ea758c5d122d7185ff3d",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 757027,
+    "distance_m": 5,
+    "source_name": "학전블루 소극장"
+  },
+  "kr-7fb81783a8b0": {
+    "place": "아이노스",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/51/2836051_image2_1.jpg",
+    "sha256": "71cec5dd1a179cdda0f463f174406a8b72aa8eeab8e7592b0e2c78ffa4e241d6",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2836057,
+    "distance_m": 6,
+    "source_name": "아이노스"
+  },
+  "kr-202cf4c9c59f": {
+    "place": "한채당",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/67/2355167_image2_1.jpg",
+    "sha256": "7e118a7e452c1572d7ac6acac250dea627fa72c0b672ede79a8d7b100b15a01b",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 845051,
+    "distance_m": 6,
+    "source_name": "한채당"
+  },
+  "kr-612fe9978457": {
+    "place": "고흥우주발사전망대",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/90/2662690_image2_1.bmp",
+    "sha256": "a22fc9f6aaa78c711905e45e34b04516fd16aaa90adbea22d1243b150ed7298f",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2380835,
+    "distance_m": 7,
+    "source_name": "고흥우주발사전망대"
+  },
+  "kr-8094da1f6aac": {
+    "place": "일영허브랜드",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/50/2795350_image2_1.jpg",
+    "sha256": "b4e60129b14f9876093819c093d639a579c4db306c7feb2c85a38879f37d1b80",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2789674,
+    "distance_m": 7,
+    "source_name": "일영허브랜드 (숲길정원)"
+  },
+  "kr-44d28bc1e6c9": {
+    "place": "카페루헤",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/14/2833614_image2_1.jpeg",
+    "sha256": "692be6ffd0204bfdaf9a7966ce98c97bf4f5646d97fcd8006fea0668e28c2dde",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2833617,
+    "distance_m": 7,
+    "source_name": "카페루헤"
+  },
+  "kr-337b09761341": {
+    "place": "경주신문왕릉",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/24/179724_image2_1.jpg",
+    "sha256": "a4aca7b65640f905379e686c09965c934864a6dd7ed9cdfa32c61d46775169f6",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 128681,
+    "distance_m": 8,
+    "source_name": "경주 신문왕릉"
+  },
+  "kr-2ed62c393a08": {
+    "place": "위즈호텔",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/70/1873870_image2_1.jpg",
+    "sha256": "9ef0ae007a4834a57dab10b52d7c073bec24d0f34cbcc703047c3a7214b46339",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1873876,
+    "distance_m": 8,
+    "source_name": "위즈호텔"
+  },
+  "kr-7d35e4ee3867": {
+    "place": "홍대조폭떡볶이",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/34/2853834_image2_1.jpg",
+    "sha256": "6d4655a01ad2ee00c053290e15156ddd5f4448f0c9b2311c460b4a9922a3aa8c",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2853847,
+    "distance_m": 8,
+    "source_name": "홍대 조폭 떡볶이"
+  },
+  "kr-cc5e2541fdee": {
+    "place": "문화역서울284",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/32/1985332_image2_1.jpg",
+    "sha256": "2debc72e0efe8ddebdb343f1b6d53a95c3699d8178107b83b2a849b39c7a6534",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 250364,
+    "distance_m": 8,
+    "source_name": "문화역 서울 284"
+  },
+  "kr-cef7551a4370": {
+    "place": "세상의 모든아침",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/53/2779853_image2_1.png",
+    "sha256": "5e140f1d8a454f07df6427cbd8c2862f902db0a4c025f4d01420802e5344b84a",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2745542,
+    "distance_m": 8,
+    "source_name": "세상의모든아침"
+  },
+  "kr-f6fd4a79966e": {
+    "place": "뇨끼바",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/54/2851954_image2_1.jpg",
+    "sha256": "89b5d188f4f351ba04ff2d96cd422295f141ee612a2d40c0749044ba547705af",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2851970,
+    "distance_m": 8,
+    "source_name": "뇨끼바"
+  },
+  "kr-fe9d00dd96d0": {
+    "place": "보헤미안박이추커피",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/80/2688080_image2_1.jpg",
+    "sha256": "267e35cc4253a55fab82c6fd1c5c2817ad10b551b7d54d8eba4fc13380da49ef",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2662628,
+    "distance_m": 9,
+    "source_name": "보헤미안 박이추커피"
+  },
+  "kr-df53b7b427b6": {
+    "place": "안녕인사동",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/36/2666736_image2_1.jpg",
+    "sha256": "cb870b9f344f079d74388f6ca335367ae6dbae95eae29a392be007db4bfb2b84",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2666751,
+    "distance_m": 9,
+    "source_name": "안녕인사동"
+  },
+  "kr-8e38d2e1f803": {
+    "place": "스태픽스",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/84/2790084_image2_1.jpg",
+    "sha256": "d62bdd89784db47f63f58c0e08d1ea8315128bf5acd46c1744786e1b9ba1d97e",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2783352,
+    "distance_m": 10,
+    "source_name": "스태픽스"
+  },
+  "kr-42f10d591f11": {
+    "place": "오이도수산물직판장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/16/2797516_image2_1.jpg",
+    "sha256": "1a4ba69d64b88ceaf6938bf0022c9ef832eb6d2cc550b02283ba418c59bba6b3",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2797014,
+    "distance_m": 10,
+    "source_name": "오이도수산물직판장"
+  },
+  "kr-ddaa35e8cb9a": {
+    "place": "호메오",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/58/1915758_image2_1.jpg",
+    "sha256": "fa62a29c7cc47141fd0a4f0e189f4da0c321ec7507e25dfd8435eafe41c75daa",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1021370,
+    "distance_m": 11,
+    "source_name": "호메오 (Homeo)"
+  },
+  "kr-cb177c6dafdb": {
+    "place": "도성사",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/82/2752882_image2_1.jpg",
+    "sha256": "a8fdcee523d678753cf087ffc4e953fa05195bddbb503865e19ed3aba61c97f9",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2752705,
+    "distance_m": 11,
+    "source_name": "도성사"
+  },
+  "kr-9e950b63cba1": {
+    "place": "르지우",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/51/2856651_image2_1.jpg",
+    "sha256": "1d20ce2b17cd811632d8af3f60930a11974c7c42b7aeb5e720a34ee53157aa06",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2856652,
+    "distance_m": 12,
+    "source_name": "르지우"
+  },
+  "kr-c59365c1ffbe": {
+    "place": "브라운핸즈 개항로",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/79/2848179_image2_1.jpg",
+    "sha256": "41867614a95b7d64a3c6938fc64fe88d65a3d77e7a2487b04a2b46aa69f67dad",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2805968,
+    "distance_m": 12,
+    "source_name": "브라운핸즈 개항로"
+  },
+  "kr-3b3647471161": {
+    "place": "녹수원글램핑",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/97/2728697_image2_1.jpg",
+    "sha256": "738c5761e033dcdd960ff9dfd46574b96712c6510ee32919ef4b10d3f5f0cb78",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2728565,
+    "distance_m": 12,
+    "source_name": "녹수원글램핑"
+  },
+  "kr-3702cf7f4d60": {
+    "place": "용산전자랜드",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/08/669208_image2_1.jpg",
+    "sha256": "9f0a8ba42de49115ae7247c2b687328c7a83229a0eff94cb81c5260ff938d445",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 132229,
+    "distance_m": 14,
+    "source_name": "용산전자랜드"
+  },
+  "kr-b25e855b7268": {
+    "place": "24시 나인식양평해장국",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/55/2841355_image2_1.png",
+    "sha256": "bb138aa509b1911d9a96e9a3d22265e028626a93b9735695d7b72d124bc6932b",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2841379,
+    "distance_m": 14,
+    "source_name": "24시 나인식양평해장국"
+  },
+  "kr-d696a6fc416e": {
+    "place": "대창반점",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/92/728492_image2_1.jpg",
+    "sha256": "abc33473bc64f3211838bb4927104393903253aa8ec030715cd026cfa8bd2529",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 724036,
+    "distance_m": 14,
+    "source_name": "대창반점"
+  },
+  "kr-e8020786541b": {
+    "place": "그랜드플라자 청주호텔",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/04/2370704_image2_1.jpg",
+    "sha256": "993cb5f20a02ed006f8687a6b66644aea88606481a9f464e308ad8535b95d9f9",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1992755,
+    "distance_m": 14,
+    "source_name": "그랜드플라자 청주호텔"
+  },
+  "kr-66de3bd8e67b": {
+    "place": "라멘트럭 상수본점",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/07/2853807_image2_1.jpg",
+    "sha256": "69d1e47ecf1bd4d37098e6c4a275ccb5ecf2c6487b4bd2ae07328ee875b27999",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2853819,
+    "distance_m": 14,
+    "source_name": "라멘트럭 상수본점"
+  },
+  "kr-b6cb8449bcf0": {
+    "place": "한강뮤지엄",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/62/2773862_image2_1.jpg",
+    "sha256": "06dd3a734420e8538fcff3fca8f825f631452cf549cc070c06799a979d2da6b6",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2773766,
+    "distance_m": 15,
+    "source_name": "한강뮤지엄"
+  },
+  "kr-1f693bc6cc03": {
+    "place": "컴프에비뉴",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/23/2841823_image2_1.JPG",
+    "sha256": "e9bc08dbc6477a224299adeb76bdebb5c1adf633f63909e1940c29e64694b888",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2841834,
+    "distance_m": 16,
+    "source_name": "컴프에비뉴"
+  },
+  "kr-bb2a7de01ba6": {
+    "place": "국회의사당",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/61/1811361_image2_1.jpg",
+    "sha256": "d0efb5465dddc494360a3d0ba30565350e97a591f156a6daeb5d2cc83680c816",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 126827,
+    "distance_m": 17,
+    "source_name": "국회의사당"
+  },
+  "kr-f4344e5ffc92": {
+    "place": "서울광장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/57/186057_image2_1.jpg",
+    "sha256": "000eecb9642e6d06023aa006eccb11160619334e57f2ac2a9734adaf87fa2752",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 128968,
+    "distance_m": 18,
+    "source_name": "서울광장"
+  },
+  "kr-3688355db341": {
+    "place": "우저서원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/97/1591697_image2_1.jpg",
+    "sha256": "3d3409e3d942d9f57592914071c423690fef52847970df3c25582d2c19a81d16",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 753822,
+    "distance_m": 18,
+    "source_name": "우저서원"
+  },
+  "kr-ae1f6a261f5c": {
+    "place": "파머스빌리지 플러스",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/12/2829912_image2_1.jpg",
+    "sha256": "908e5bdffc4703b59548dabe1a1bb364345260f66a17eefe302216d3be28e1e9",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2829922,
+    "distance_m": 18,
+    "source_name": "파머스빌리지플러스"
+  },
+  "kr-e75c1986dac1": {
+    "place": "충장로",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/06/1587606_image2_1.jpg",
+    "sha256": "e4788288a32029d5fd0402995941719190e3fc4be664a24c63d89dd56e0f95f5",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1330521,
+    "distance_m": 18,
+    "source_name": "충장로"
+  },
+  "kr-e909b0fb1b7e": {
+    "place": "인현시장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/29/2522029_image2_1.jpg",
+    "sha256": "031f6d149a763fd714b7f9e202c9bf62e382ec227e5800d665e2f1fa7b0e728b",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2522037,
+    "distance_m": 20,
+    "source_name": "인현시장"
+  },
+  "kr-3ebdc7529a00": {
+    "place": "김유정역 폐역",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/81/2748481_image2_1.jpg",
+    "sha256": "57d35e42b93211ce580684664ab2aa9231001f37831cc87a7b4db3822abf5bd1",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2667888,
+    "distance_m": 20,
+    "source_name": "김유정역 폐역"
+  },
+  "kr-1becd2b2b264": {
+    "place": "밀레니엄 힐튼 서울",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/36/2719536_image2_1.jpg",
+    "sha256": "be4b04eea1623ae0a5f06479a306c395910f25676dd85789e2247abc7c4ed52e",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 142726,
+    "distance_m": 21,
+    "source_name": "밀레니엄 힐튼 서울"
+  },
+  "kr-754f5cb6f0a6": {
+    "place": "세종로공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/97/1568197_image2_1.jpg",
+    "sha256": "53ce129f5155c314c10efb04b5492530c2579e69670f7abdc75f4349299d99a3",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1604697,
+    "distance_m": 21,
+    "source_name": "세종로공원"
+  },
+  "kr-553884274db1": {
+    "place": "삐노꼴레",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/16/1789616_image2_1.jpg",
+    "sha256": "4d78bf7915d19bcc783f799ee51ba08dd1d1d8cfee00312d7bacf7d542f88363",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 135522,
+    "distance_m": 22,
+    "source_name": "삐노꼴레"
+  },
+  "kr-02b8324bcc24": {
+    "place": "문헌서원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/66/2022266_image2_1.jpg",
+    "sha256": "e407a635ffe79a48183af8d417e780103fde60e220960d0a8759d1d11c2e6731",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 125986,
+    "distance_m": 31,
+    "source_name": "문헌서원"
+  },
+  "kr-9d5991061fff": {
+    "place": "필무드",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/64/2764464_image2_1.jpg",
+    "sha256": "24f4b5f29c3a3cdab48fe2bc4d94486374e0dad393cc0fd215589789f0e055af",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2764311,
+    "distance_m": 31,
+    "source_name": "필무드(FILLMOOD)"
+  },
+  "kr-7e921aacd8bd": {
+    "place": "더피아노",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/13/2733613_image2_1.jpg",
+    "sha256": "2985979319b277ab402b68e417cb128680f6c2e78567cbe8a24ee103a2ed8959",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2735147,
+    "distance_m": 31,
+    "source_name": "더 피아노"
+  },
+  "kr-e37a0631ca80": {
+    "place": "엔그릴",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/87/1872587_image2_1.jpg",
+    "sha256": "9618181c3960c4ee23f1dbef928c88ba66d3a0c33b0dcd90731d2975ed2b8f5a",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 135684,
+    "distance_m": 32,
+    "source_name": "엔그릴"
+  },
+  "kr-e095672d721b": {
+    "place": "세라믹팔레스홀",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/32/1865332_image2_1.jpg",
+    "sha256": "0bed9c3fe2b534b0555619d8ed6e0dbe8cb16e3a6aefb687c8ec293f2455090d",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 130610,
+    "distance_m": 33,
+    "source_name": "세라믹 팔레스 홀"
+  },
+  "kr-3f09096a248d": {
+    "place": "마리오아울렛",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/10/1923610_image2_1.jpg",
+    "sha256": "45d1d8e31ded28c5a0d374ed03cdbe40308efd14d391811ad9f9dc46fb4043e1",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 132593,
+    "distance_m": 35,
+    "source_name": "마리오아울렛"
+  },
+  "kr-eb42c976c7e9": {
+    "place": "훈련원공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/99/1986099_image2_1.jpg",
+    "sha256": "f4b688d5c734aebb7273250e7d612dc0b086d1147f1b4c0f323f774536d0e66c",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1605966,
+    "distance_m": 35,
+    "source_name": "훈련원공원"
+  },
+  "kr-6a7b6889d2bb": {
+    "place": "아지동 테마파크",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/70/2601170_image2_1.bmp",
+    "sha256": "024f824807393c5a31d14ab9ea016f08cea8e0e61201c7e02f13488bc6cda5a5",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2601179,
+    "distance_m": 36,
+    "source_name": "아지동테마파크(헤이리마을)"
+  },
+  "kr-9ddae557c1e1": {
+    "place": "자유공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/92/1193592_image2_1.jpg",
+    "sha256": "e81d33dab8bccb8a77594d9c3982b014ea0e84814ee6fa3b6b1e34a71b45119c",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 125519,
+    "distance_m": 38,
+    "source_name": "자유공원(인천)"
+  },
+  "kr-4c11332d64c3": {
+    "place": "아프리카박물관",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/36/573936_image2_1.jpg",
+    "sha256": "26547140c6bf2df3611c2db328f6b9a7a57b1edf09d4183461c42feafa4003c5",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 130180,
+    "distance_m": 38,
+    "source_name": "아프리카 박물관"
+  },
+  "kr-16b910225625": {
+    "place": "뱀부15-8",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/61/2732561_image2_1.jpg",
+    "sha256": "f79be748cc7d7d22f5176e9e22d97bd677404287aa0e45d2239ca6e4f3ae62f2",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2732309,
+    "distance_m": 39,
+    "source_name": "뱀부15-8"
+  },
+  "kr-efc826f6de6d": {
+    "place": "스카이라인짚와이어",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/33/2433833_image2_1.JPG",
+    "sha256": "0b74c7fefa1636877e13c56efd312984e3fadd21cf8d77b9af9923da337b8f8a",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1905660,
+    "distance_m": 39,
+    "source_name": "스카이라인 짚와이어"
+  },
+  "kr-1b6db981e5c7": {
+    "place": "서울혁신파크",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/84/2780484_image2_1.png",
+    "sha256": "a3465b09f1778bb7e01264e69bb19577959e548bacfcf8cbbbdb41366efaaeca",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2773340,
+    "distance_m": 39,
+    "source_name": "서울혁신파크"
+  },
+  "kr-70c5f63940ac": {
+    "place": "온달관광지",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/93/2366293_image2_1.jpg",
+    "sha256": "ec4002388e0b4822575996a908b54837c8ef8213ce927da234d1105c4edad9c5",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2616453,
+    "distance_m": 44,
+    "source_name": "온달관광지"
+  },
+  "kr-c6869e38e822": {
+    "place": "나인블럭 기흥점",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/33/2835933_image2_1.jpg",
+    "sha256": "730fb3567aafc973a9d24bf8661e0d0cbafb61d3c9c36d81a0c2faa12c94e7be",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2835947,
+    "distance_m": 47,
+    "source_name": "나인블럭 기흥점"
+  },
+  "kr-166c0ebdd6ec": {
+    "place": "석남사(안성)",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/24/1221924_image2_1.jpg",
+    "sha256": "b876e0b7b34d2ef2bbaff56839df2822f54c14432d583ddc2fc84370fd6dcb27",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 127453,
+    "distance_m": 48,
+    "source_name": "석남사(안성)"
+  },
+  "kr-3126bfc70ee9": {
+    "place": "삼청각",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/42/2684742_image2_1.jpg",
+    "sha256": "15b38dfe8f0f1be14f0e32e6193845029c0fb9df449cdd0a7ebe91cfce1c4a06",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2685594,
+    "distance_m": 50,
+    "source_name": "삼청각"
+  },
+  "kr-c2408e9415ca": {
+    "place": "동명동성당",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/98/2792798_image2_1.jpg",
+    "sha256": "1be15a8c60b835d1a8225afd94a89b0335731c098286a2abf4e033d30ecd2ccf",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2788927,
+    "distance_m": 51,
+    "source_name": "동명동성당"
+  },
+  "kr-9d04fdd6511b": {
+    "place": "엔터식스 왕십리역점",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/85/1930185_image2_1.jpg",
+    "sha256": "ced4693896dba89b1ba1e7f2b56563e092139a443258ca019052739d07014580",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 679686,
+    "distance_m": 59,
+    "source_name": "엔터식스 왕십리역점"
+  },
+  "kr-7e117d6cab8f": {
+    "place": "용마폭포공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/13/1569213_image2_1.jpg",
+    "sha256": "f13b1e4d018a9b5142de981f57a86a3911bc065f799171ad6840a1a450b5d2ac",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 126825,
+    "distance_m": 67,
+    "source_name": "용마폭포공원"
+  },
+  "kr-aa93db6dca8a": {
+    "place": "성남아트센터",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/02/1786002_image2_1.jpg",
+    "sha256": "28463f674a203fcbe6586e27cf5260616106e30cdb5cfee226783742178cf6b4",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 130845,
+    "distance_m": 67,
+    "source_name": "성남아트센터"
+  },
+  "kr-d1afe4a7543c": {
+    "place": "국립중앙도서관",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/70/1865270_image2_1.jpg",
+    "sha256": "55ba1b80ae33e3456033dcb690581531eab6cd6efa958c977f74a3becb1f615e",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 130303,
+    "distance_m": 71,
+    "source_name": "국립중앙도서관"
+  },
+  "kr-c50ecb4b3d7f": {
+    "place": "JW 메리어트 호텔 서울",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/24/2564524_image2_1.png",
+    "sha256": "aee381ec550f2b7b2741a4a6f06bd9c7f166d16e2aaad297840eab2442d29f16",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 143033,
+    "distance_m": 77,
+    "source_name": "JW 메리어트 호텔 서울(JW Marriott Hotel Seoul)"
+  },
+  "deoksugung-stonewall-road": {
+    "place": "덕수궁 돌담길",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/50/2658350_image2_1.jpg",
+    "sha256": "bb75e4a71797974e974976fd92d292761a110405f1b322227f4dbc6d8f787b1d",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 129186,
+    "distance_m": 78,
+    "source_name": "덕수궁 돌담길"
+  },
+  "kr-f2f372dbccb0": {
+    "place": "바람의언덕",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/04/2612904_image2_1.jpg",
+    "sha256": "31e2cfb7220dea0516bb57b95535a37d57bd605684834f5e7923b75a8cce94ed",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 129479,
+    "distance_m": 80,
+    "source_name": "바람의 언덕"
+  },
+  "kr-bd76dc44345a": {
+    "place": "벡스코",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/34/183634_image2_1.jpg",
+    "sha256": "826527d26704c78de3200e1f976df59610dc971742863744a982254a1841ab7d",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 130668,
+    "distance_m": 82,
+    "source_name": "벡스코(BEXCO)"
+  },
+  "kr-f4405df2d987": {
+    "place": "서곶근린공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/78/2780578_image2_1.jpg",
+    "sha256": "f085d8e6d7bfc65b6529c10d9687baea17afca6ab857c81c2cc5ba153c94490e",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2767590,
+    "distance_m": 83,
+    "source_name": "서곶근린공원"
+  },
+  "kr-d59cdcabfb84": {
+    "place": "국립중앙과학관",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/36/2646336_image2_1.bmp",
+    "sha256": "9feaddcc901973acad4d4640413a6fcffb6ed5e5d1c72709f52b2729c237c448",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 129785,
+    "distance_m": 84,
+    "source_name": "국립중앙과학관"
+  },
+  "kr-78aeec6606f0": {
+    "place": "구룡포 일본인 가옥거리",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/95/2716295_image2_1.jpg",
+    "sha256": "71f329ee5c944e849e08691ec9596fbabb59b72a5a24499d256396002a4c939f",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1909659,
+    "distance_m": 85,
+    "source_name": "구룡포 일본인 가옥거리"
+  },
+  "kr-fb253f7298be": {
+    "place": "청량사",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/43/222043_image2_1.jpg",
+    "sha256": "5ac3dcb6d96f06870f850778831a8affa5328207c3c6458af589474fc5c06c28",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 126173,
+    "distance_m": 89,
+    "source_name": "청량사(봉화)"
+  },
+  "kr-5629a2f9be29": {
+    "place": "울기등대",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/17/1588117_image2_1.jpg",
+    "sha256": "8de57269cd34333950c76b9b9b3381b2dad9a3c550f8b5490dc25cad811a4327",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 129165,
+    "distance_m": 91,
+    "source_name": "울기등대"
+  },
+  "kr-b7745eae69d2": {
+    "place": "메이필드 호텔",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/16/1867816_image2_1.jpg",
+    "sha256": "42ffe05993540aee9e4131860cc1f61d8a124b9f58c8d0eca47334525404a22a",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 143066,
+    "distance_m": 93,
+    "source_name": "메이필드호텔"
+  },
+  "kr-cdb9ad18fc5d": {
+    "place": "보리나라 학원농장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/92/2378792_image2_1.jpg",
+    "sha256": "75032a7124eaab20e0be02e4002024e04143610950b89d7203f1b0c7dfb69349",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 125447,
+    "distance_m": 98,
+    "source_name": "보리나라 학원농장"
+  },
+  "kr-c309fd7b2d14": {
+    "place": "지중해마을",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/37/2654737_image2_1.jpg",
+    "sha256": "34f68bfdab7afdf5dde443b4164ea49151e53aed56f7436f51f3e20153ee732a",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2606741,
+    "distance_m": 100,
+    "source_name": "지중해마을"
+  },
+  "kr-fca572d1e4ca": {
+    "place": "허브빌리지",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/39/2393439_image2_1.jpg",
+    "sha256": "2fa927a3517fe20b7f239215cacaba1d1c4cbf356d00a7e171c328b76d061ca2",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2569457,
+    "distance_m": 121,
+    "source_name": "허브빌리지"
+  },
+  "kr-d2a401f781dd": {
+    "place": "방화대교",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/68/1985168_image2_1.jpg",
+    "sha256": "b5674f882fdcd59f633ba5957ec1cc3daff750690c716f7de6062e2e8af5fc71",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 250166,
+    "distance_m": 124,
+    "source_name": "방화대교"
+  },
+  "kr-241519d1996b": {
+    "place": "평택호관광단지",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/94/2482994_image2_1.jpg",
+    "sha256": "60e87f2b76bd748a1f488bb14525c2dcd27027ab1fef19d304f9557c9e6c6bda",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 127562,
+    "distance_m": 125,
+    "source_name": "평택호관광단지"
+  },
+  "kr-17b4901ac9a6": {
+    "place": "아난티 남해",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/80/1210080_image2_1.jpg",
+    "sha256": "2bfb0213dccf4a600e053dd5efc7b148f514d84383a70f5e82c83095766515b0",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 232298,
+    "distance_m": 129,
+    "source_name": "아난티 남해"
+  },
+  "kr-d3f0c3872810": {
+    "place": "하조대 해수욕장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/73/2745273_image2_1.jpg",
+    "sha256": "7bbb797a963b2f63fe1b24efa3e1218a2424a1e916aa899ba607c32c8253a6a8",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 125701,
+    "distance_m": 156,
+    "source_name": "하조대해수욕장"
+  },
+  "kr-07bd63728c0c": {
+    "place": "통도환타지아",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/82/2489482_image2_1.jpg",
+    "sha256": "de06d4b4b76ddb9c721cf208f7d97106e805f7b59bd707ab8f96de1b47454fdc",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 126926,
+    "distance_m": 175,
+    "source_name": "통도환타지아"
+  },
+  "kr-147ae78b1bf4": {
+    "place": "제주 민속촌",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/78/2659578_image2_1.bmp",
+    "sha256": "b1090ffb1540dfed1ca784569e7310b27b32e444d66bcb61ff9bf4b647447d0a",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 130474,
+    "distance_m": 179,
+    "source_name": "제주민속촌"
+  },
+  "kr-43f738317d6b": {
+    "place": "대천해수욕장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/71/1830271_image2_1.jpg",
+    "sha256": "36e032d03c13fe084765b7a4c4eb0f3fc1ad47454add2037ad17b2e6bc7ac5ff",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 127866,
+    "distance_m": 183,
+    "source_name": "대천해수욕장"
+  },
+  "kr-c013b9bdd327": {
+    "place": "설문커피",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/92/2799892_image2_1.jpg",
+    "sha256": "b2749aeeeba4633c17f4fc5a9e6f38bb1205e85776138515b88347e77b59cebf",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2799624,
+    "distance_m": 183,
+    "source_name": "설문커피"
+  },
+  "kr-259e14c43398": {
+    "place": "코엑스 아쿠아리움",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/86/2433886_image2_1.JPG",
+    "sha256": "bccf88682a1d05b9534b1553f1b172ead07112e9cf146305d112d24a6aad9cd9",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 130284,
+    "distance_m": 186,
+    "source_name": "코엑스 아쿠아리움"
+  },
+  "kr-405bd5eb89bc": {
+    "place": "대림동차이나타운",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/89/2029889_image2_1.jpg",
+    "sha256": "e9727b3f4072f2dba37c399f01c0b6773c1fbc649ffaeafc398c62e5682c2b03",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2402981,
+    "distance_m": 187,
+    "source_name": "대림동 차이나타운"
+  },
+  "kr-c01b76449fa0": {
+    "place": "송악산",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/30/1620230_image2_1.jpg",
+    "sha256": "4057ed6d9d6a455d728a2b01d740177c03a7a7dbb5b629564020eb6317105ed2",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 126672,
+    "distance_m": 192,
+    "source_name": "송악산"
+  },
+  "kr-4953e9233bd9": {
+    "place": "일비앙코",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/90/2840390_image2_1.jpg",
+    "sha256": "d861662c0a84092b12eeebca39e78cc0d1b82404724a53a659e960767f69ce99",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2840392,
+    "distance_m": 199,
+    "source_name": "일비앙코"
+  },
+  "kr-a8be2cc660dd": {
+    "place": "평강랜드",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/52/2713752_image2_1.jpg",
+    "sha256": "33e5ca3f65400353a1468a78e0ec06af50c40ad9be73d09232b3854bfcc55c71",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2713757,
+    "distance_m": 211,
+    "source_name": "평강랜드"
+  },
+  "kr-879ff894bc6d": {
+    "place": "용추폭포",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/78/218878_image2_1.jpg",
+    "sha256": "9a39817888618b9a25056895d6d99ac3405cfe792e8ec14a0d30ac47360862cf",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 129633,
+    "distance_m": 211,
+    "source_name": "용추폭포"
+  },
+  "kr-a5691abe5eca": {
+    "place": "카페코인",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/77/2660977_image2_1.jpg",
+    "sha256": "28dbcc97be1873dffcc9b64b4d3486179c8790e25fa21ee3c874b956525950a8",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2660887,
+    "distance_m": 235,
+    "source_name": "카페코인"
+  },
+  "kr-63dee28bd36b": {
+    "place": "설봉공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/07/1591107_image2_1.jpg",
+    "sha256": "fbfcbe4c4adb35686231ae6a512aa648057981ad6f74605dae097013d7b1d95d",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1624755,
+    "distance_m": 253,
+    "source_name": "설봉공원"
+  },
+  "kr-9b3882371e48": {
+    "place": "인사아트 프라자",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/49/994749_image2_1.jpg",
+    "sha256": "bd3b86fbf0ecc17006f550d0d96b15f37e2ddcb1f49ff4b17cb512a528433833",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 985267,
+    "distance_m": 258,
+    "source_name": "인사아트프라자"
+  },
+  "kr-bc10781f9b8a": {
+    "place": "구룡마을 대나무숲",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/53/2755553_image2_1.jpg",
+    "sha256": "b9bc93aba79e3acc9b7db7dc60342e6787586e2b101c4aca9dac19919c6f4028",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2755545,
+    "distance_m": 261,
+    "source_name": "구룡마을 대나무 숲"
+  },
+  "kr-66b24def01ab": {
+    "place": "남양주 어린이비전센터",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/00/2507000_image2_1.JPG",
+    "sha256": "f17a1962c17929516adef2d498b618a6f1469a4860309fa0b021eda095ba9a28",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2507011,
+    "distance_m": 268,
+    "source_name": "남양주 어린이비전센터"
+  },
+  "kr-13c8789de529": {
+    "place": "케이슨24",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/38/2780838_image2_1.jpg",
+    "sha256": "a822aa1a8281706a707a2f82b631bc5f2c132028d4359e65737983ff1841dc11",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2766447,
+    "distance_m": 268,
+    "source_name": "케이슨24"
+  },
+  "kr-76447e6773eb": {
+    "place": "을왕리해수욕장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/66/2512766_image2_1.jpg",
+    "sha256": "7ef39ec064c4154a4360ec15184a06366116b7459184f1113a72b8318f063960",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 128767,
+    "distance_m": 297,
+    "source_name": "을왕리해수욕장"
+  },
+  "kr-3d4555a4ea2f": {
+    "place": "백도해변",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/96/1581396_image2_1.jpg",
+    "sha256": "5f012b4b3c869a7fca28653b4a9a54b97f09fbc7e01d3e42c06d69d169fffa41",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 127873,
+    "distance_m": 325,
+    "source_name": "백도해변"
+  },
+  "kr-7286822d1375": {
+    "place": "청라호수공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/89/2464789_image2_1.jpg",
+    "sha256": "97f09b233156ee7cd4c61db5448abcc05c2c179810f7060d5b606ff54421a689",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2465152,
+    "distance_m": 370,
+    "source_name": "청라호수공원"
+  },
+  "kr-ec66162ebda6": {
+    "place": "뮤지엄 산",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/79/1853479_image2_1.jpg",
+    "sha256": "290b4be6bbcefc78f51a5293fa8fc5201a4c3b57f91fcddda1cfc2584ad2d9d1",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2633832,
+    "distance_m": 384,
+    "source_name": "뮤지엄산"
+  },
+  "kr-e4ac2ce6322f": {
+    "place": "소양강댐",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/19/2742919_image2_1.jpg",
+    "sha256": "7e52f92def81425b66fcd54eba1b4057a1c5d646b33946052485b8762100cdc6",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 127476,
+    "distance_m": 396,
+    "source_name": "소양강댐"
+  },
+  "kr-c2255404479c": {
+    "place": "삼성궁",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/78/177178_image2_1.jpg",
+    "sha256": "fb9be87e007d8b8a9a15a726551e25618e17c89193b522326e493633a1b0229b",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 126631,
+    "distance_m": 402,
+    "source_name": "삼성궁"
+  },
+  "kr-b781b623a71b": {
+    "place": "교하중앙공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/07/2765007_image2_1.JPG",
+    "sha256": "84e875d79c8c740b60ef847d25c5b96d79e589df4cdeb4c82e38f29267e1c81a",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2764911,
+    "distance_m": 405,
+    "source_name": "교하중앙공원"
+  },
+  "kr-15d65e84ebbf": {
+    "place": "반포한강공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/16/2385816_image2_1.jpg",
+    "sha256": "2900aef4df405096c6350cd2061b1f8ccc7078149cb7dd1b6072a1e1a837a853",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 970138,
+    "distance_m": 424,
+    "source_name": "반포한강공원"
+  },
+  "kr-6e119120d636": {
+    "place": "운정호수공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/99/2764499_image2_1.JPG",
+    "sha256": "17a75827c552e5c0f07b86f258ce0a3e44ec6f1bfc12f6e999ad12cb278d1327",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2738713,
+    "distance_m": 458,
+    "source_name": "운정호수공원"
+  },
+  "kr-9d31b9c543e5": {
+    "place": "양화한강공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/85/2530785_image2_1.jpg",
+    "sha256": "3b872811bba6349086d80336832bbbbf3bf0143c4ac51d2dc8bae6547028c783",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1059877,
+    "distance_m": 501,
+    "source_name": "양화한강공원"
+  },
+  "kr-6597171156cc": {
+    "place": "고려산",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/07/2003407_image2_1.jpg",
+    "sha256": "ecea6ef7822a0bbcf794b491081785bd2abc90e7980c9dd95e8d461ab35e6828",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 531469,
+    "distance_m": 508,
+    "source_name": "고려산"
+  },
+  "kr-b3df30f2392b": {
+    "place": "원당종마목장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/83/1148983_image2_1.jpg",
+    "sha256": "f7101f162ff15c6b922b7b00a893e11089702e949f8d5b5e2b46cccc4447fbb6",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 128138,
+    "distance_m": 547,
+    "source_name": "원당종마목장 (렛츠런팜 원당)"
+  },
+  "kr-f7793365eba6": {
+    "place": "내소사",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/36/2678636_image2_1.jpg",
+    "sha256": "7475e7a91281be059efaba6f5120d125c17ed58ae88f3c0001aa987f07f9e0a0",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 126352,
+    "distance_m": 647,
+    "source_name": "내소사(부안)"
+  },
+  "kr-a1d4b32200d8": {
+    "place": "화랑의 언덕 (OK그린오토캠핑장)",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/23/2756623_image2_1.JPG",
+    "sha256": "3240468e53b019866bf90cd7788c50f4f196a3dedbba7c54e97e5a9a94b6ec10",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2756647,
+    "distance_m": 658,
+    "source_name": "화랑의 언덕"
+  },
+  "kr-30a1deb03c14": {
+    "place": "디마떼오 대학로점",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/56/1183856_image2_1.jpg",
+    "sha256": "eb39426d44a8a9f1bea64be07a07ecbdb99c98a2f22dce96a77cbcf4db40a3fe",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 686363,
+    "distance_m": 2,
+    "source_name": "디마떼오"
+  },
+  "kr-b4c177f4300c": {
+    "place": "세연정",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/03/815203_image2_1.jpg",
+    "sha256": "41896830761fdbd69af14ec76f572a274ea680e0ac0c17438277d291d0dc8dfa",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1704536,
+    "distance_m": 2,
+    "source_name": "보길도 세연정"
+  },
+  "kr-83429e97f322": {
+    "place": "카페일루소",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/13/1915813_image2_1.jpg",
+    "sha256": "df2681175d1beba7430f19f07a02a5b287b8049bc127d7ceedea191e88f44a1a",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1915930,
+    "distance_m": 3,
+    "source_name": "일루소"
+  },
+  "kr-e98147e1c492": {
+    "place": "평화시장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/61/614361_image2_1.jpg",
+    "sha256": "fa9918200f28074acfaa62fe8fafe6af661d267a623e078af5dc34fbe8339363",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 132182,
+    "distance_m": 3,
+    "source_name": "서울 평화시장"
+  },
+  "kr-1c7c5100c339": {
+    "place": "누브티스 성북동점",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/74/2495174_image2_1.JPG",
+    "sha256": "b4b9789e7ee75e6350f7e49c4c6f90f00dfa4c87dcabc89a1a56cb673856f2b4",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2495232,
+    "distance_m": 4,
+    "source_name": "누브티스"
+  },
+  "kr-64f1cee497bd": {
+    "place": "미구스타 갤러리&카페",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/94/2737494_image2_1.jpg",
+    "sha256": "c9d641e04224b229b71bac44e1b38f574f38846feef430c5c6c067508da96a41",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2737271,
+    "distance_m": 6,
+    "source_name": "미구스타"
+  },
+  "kr-3adf6e7ccbeb": {
+    "place": "중국요리 미광",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/76/2846776_image2_1.jpg",
+    "sha256": "30d1bfa876d3971d24d2070fd8f777a0d30d5f62a79a8e225402ab5f15d72e6a",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2846783,
+    "distance_m": 8,
+    "source_name": "미광"
+  },
+  "kr-1de4256603a9": {
+    "place": "닭실마을",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/47/2652547_image2_1.jpg",
+    "sha256": "1066aa4335460bf266acd9ab23f4b2dea25b63d3706a0d652ffdf19fa5fdb031",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 127035,
+    "distance_m": 9,
+    "source_name": "봉화 닭실마을"
+  },
+  "kr-711547429189": {
+    "place": "현대블룸비스타",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/81/2358781_image2_1.jpg",
+    "sha256": "05941c5cabd970abd1fa61280f973088971304049628d451b50b9df88cb1e805",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2358790,
+    "distance_m": 18,
+    "source_name": "블룸비스타"
+  },
+  "kr-5fcd898cb5e1": {
+    "place": "월정사",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/16/1840816_image2_1.jpg",
+    "sha256": "d08fb2c609da06dddb99f557e47eb7671a2e00a06cdcbad30adda5bbed0673f4",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 125772,
+    "distance_m": 20,
+    "source_name": "월정사·월정사 전나무숲"
+  },
+  "kr-74354bed3574": {
+    "place": "최참판댁 촬영지",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/02/2716602_image2_1.jpg",
+    "sha256": "26172383b6bd736664e4f70efdff272bcc30a6fdb16d5ba5c3123b67004090a3",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 127664,
+    "distance_m": 25,
+    "source_name": "최참판댁"
+  },
+  "kr-845e5fc31d14": {
+    "place": "부산 차이나타운",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/25/1571125_image2_1.jpg",
+    "sha256": "42327751e2f8274c8447a7914aa2133165b1ae1591f40ae34aec317185c73251",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 127151,
+    "distance_m": 78,
+    "source_name": "부산 차이나타운특구(상해문.상해거리)"
+  },
+  "kr-b4a2b03e6476": {
+    "place": "강릉 소돌항",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/18/2775518_image2_1.jpg",
+    "sha256": "00b86977f300ee04b0c11afb21585881deddacdb66e767c4883f42e3131e7c04",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2775494,
+    "distance_m": 134,
+    "source_name": "소돌항"
+  },
+  "kr-1b57315c09f5": {
+    "place": "수원 팔달산 산책로",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/78/2404878_image2_1.jpg",
+    "sha256": "6bd28a13386a2f0c669d4c67ea8a5f47379b6e5fa6c63778095b573b1b6b18de",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2714556,
+    "distance_m": 194,
+    "source_name": "팔달산"
+  },
+  "kr-9c53dd14d5fd": {
+    "place": "세종호수공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/95/2704995_image2_1.jpg",
+    "sha256": "55cc457f8834f19470be1e7610ea3714b6e2825bc8331b2c2fc737f52bf20d90",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1946955,
+    "distance_m": 227,
+    "source_name": "세종호수공원 일원"
+  },
+  "kr-0d434c0a4e7e": {
+    "place": "부소산성",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/33/2366333_image2_1.jpg",
+    "sha256": "b72574cba849712b1545b8322dbbc5291e2b5c5b0175e9ec0263a21879d6d7d2",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 125988,
+    "distance_m": 239,
+    "source_name": "관북리유적과 부소산성 [유네스코 세계유산]"
+  },
+  "kr-d036a7c8341b": {
+    "place": "소풍정원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/22/2608322_image2_1.jpg",
+    "sha256": "165114db5b7e8821c0e8df41f252fb4dedbce5728b3bdae843654142be0c079a",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2606226,
+    "distance_m": 271,
+    "source_name": "바람새마을 소풍정원"
+  },
+  "kr-38bbc31f85d9": {
+    "place": "서천 마량포구",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/68/2786268_image2_1.jpg",
+    "sha256": "7cd6764ee29b089284614448e175ebc81e8cc576ac9302ac152d168af2333e5f",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2782229,
+    "distance_m": 290,
+    "source_name": "마량포구"
+  },
+  "kr-4145190cd699": {
+    "place": "광안대교",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/84/2612484_image2_1.jpg",
+    "sha256": "2df7ed45c34412d02217a8c2899905adfbe201a40917526debab108eeb37b674",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 128164,
+    "distance_m": 400,
+    "source_name": "부산광안대교"
+  },
+  "kr-3dde0194c0eb": {
+    "place": "인천개항누리길",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/74/1869674_image2_1.jpg",
+    "sha256": "78a5f9c91b30510f411293dc753dafcdc8b4f2d459e66a27586e6ba45b5c7dbc",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1025685,
+    "distance_m": 445,
+    "source_name": "[인천 개항 누리길] 1시간 코스"
+  },
+  "kr-0c95482baea6": {
+    "place": "헬로우apm",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/61/1000561_image2_1.jpg",
+    "sha256": "dc07b3446522d810c72c89d6f98b0ffe99a3eebf934d12479f33675ca5c2175b",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 984585,
+    "distance_m": 8,
+    "source_name": "헬로우 에이피엠 (Hello apm)"
+  },
+  "kr-ac406f5bdf46": {
+    "place": "카메라타아트스페이스",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/86/2744286_image2_1.jpg",
+    "sha256": "58ec3c1cc0ee241bd093761e1b8d9b125abd2f5ef0566b67f9a5ebc6a0175542",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2744398,
+    "distance_m": 8,
+    "source_name": "황인용 뮤직 스페이스 <카메라타>"
+  },
+  "kr-2e53354f1dae": {
+    "place": "서강8경",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/18/2780918_image2_1.jpg",
+    "sha256": "09d2bebd9b3aea95c2288c1cfd89a24ee5ba0de6d74725df186d5ae256c29f66",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2733861,
+    "distance_m": 10,
+    "source_name": "서강팔경"
+  },
+  "kr-94fa29708355": {
+    "place": "션샤인랜드",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/36/2608436_image2_1.jpg",
+    "sha256": "b3db04a21a642dbcd5d485ce8aebfec15502de57d514ecb75f4db9811b6dfb5f",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2606192,
+    "distance_m": 69,
+    "source_name": "선샤인랜드"
+  },
+  "kr-3b000debed39": {
+    "place": "유니버셜아트센터",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/14/720514_image2_1.jpg",
+    "sha256": "6b43dd70d59ed48f75b31f459159ccd03edb9da582d61931f1758282aee18f4e",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 129730,
+    "distance_m": 88,
+    "source_name": "유니버설아트센터"
+  },
+  "kr-dbc88edc7346": {
+    "place": "뚝섬한강공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/84/1570784_image2_1.jpg",
+    "sha256": "50424904c5bab19d34948e8ddf71020c60c92a3c2d448eb2dd13cf41c552d2da",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1030763,
+    "distance_m": 6,
+    "source_name": "한강시민공원 뚝섬지구(뚝섬한강공원)"
+  },
+  "kr-1b93b98c6a35": {
+    "place": "인천종합문화예술회관",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/90/1577490_image2_1.jpg",
+    "sha256": "6621c9e4136477a3f816a100e85cf7ae3b98b950072245dc5950546ae6705573",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 129726,
+    "distance_m": 21,
+    "source_name": "인천문화예술회관"
+  },
+  "kr-39bfb6c772dd": {
+    "place": "잠실종합운동장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/68/629668_image2_1.jpg",
+    "sha256": "3d735cce43c97cda9c5029147a8fa6e815142efc18c7120c3d75a3bbb15b7673",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1093200,
+    "distance_m": 153,
+    "source_name": "서울종합운동장(잠실종합운동장)"
+  },
+  "kr-32337e74444b": {
+    "place": "군헌갯벌체험학습장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/64/2751164_image2_1.jpg",
+    "sha256": "a57b8cb9c9d6e211c4daf40358de411393f31b41e39709856d5626178c39e134",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2750932,
+    "distance_m": 101,
+    "source_name": "군헌갯벌체험장"
+  },
+  "kr-eca8e7c9cda2": {
+    "place": "궁항 전라좌수영",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/59/2564659_image2_1.bmp",
+    "sha256": "3b2149aa34e6ef3bb4a31c3e92944da773dec7a964228e2a5ba4769d7167f618",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2564148,
+    "distance_m": 13,
+    "source_name": "전라좌수영세트장"
+  },
+  "kr-158c5775edda": {
+    "place": "통리탄탄파크 (태양의 후예 태백세트장)",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/58/2610058_image2_1.bmp",
+    "sha256": "b1cdd409e7ffe4ce55a3bcf176fd2bb755cd62de69026aacf8d82a7f06132fdd",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2610062,
+    "distance_m": 36,
+    "source_name": "태양의 후예 촬영지"
+  },
+  "kr-bcbaa31ae136": {
+    "place": "죽성드림세트장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/85/2704685_image2_1.jpg",
+    "sha256": "b18ea61ae8915501be2b699a79b71748e07e21e80264621f7579b29a41bbb5e9",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2663155,
+    "distance_m": 56,
+    "source_name": "죽성성당(드림세트장)"
+  },
+  "kr-2314c2934eef": {
+    "place": "망원한강공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/23/2527123_image2_1.jpg",
+    "sha256": "946b282ec28fe822fbdb23509b0b46d3a9eabe7783b35ae27e43aa44bac8e736",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1059638,
+    "distance_m": 195,
+    "source_name": "한강시민공원 망원지구(망원한강공원)"
+  },
+  "kr-760e7138be6f": {
+    "place": "명동실탄사격장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/74/1813074_image2_1.jpg",
+    "sha256": "bd9e5d6fea18db12453ba366825e87204f3c83401535db0efa4e42cedcafe2af",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 131901,
+    "distance_m": 16,
+    "source_name": "명동사격장"
+  },
+  "kr-bea4dde199c6": {
+    "place": "광복로 패션거리",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/02/1804802_image2_1.jpg",
+    "sha256": "6b07d7843aa4e0ee703a3f5ebdfe033af8744399fe4c3c2d8ea534100ca89be5",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 126857,
+    "distance_m": 145,
+    "source_name": "광복로문화패션거리"
+  },
+  "kr-349da3d3773a": {
+    "place": "아일랜드컨트리클럽",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/19/2773919_image2_1.jpg",
+    "sha256": "f52051e24b4263065ec505e2d0dc55adc96266e2d8fafdfbbc6907b749925c26",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2773729,
+    "distance_m": 154,
+    "source_name": "아일랜드cc"
+  },
+  "kr-b6e446c816ee": {
+    "place": "느랭이골 글램핑캠핑장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/22/2844622_image2_1.jpg",
+    "sha256": "6a3918fe3f9b7de8e9c9eaa9318e38cd0f52bbc1fd411f9161bc56b498a0f43b",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2481694,
+    "distance_m": 571,
+    "source_name": "느랭이골 글램핑"
+  },
+  "kr-d5ee00f7e021": {
+    "place": "오죽헌 경내",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/15/1185615_image2_1.jpg",
+    "sha256": "18d3f8bea083b7ef9515917b1cb9ccd9c036b58241510dfd10e36934e7282f52",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 129784,
+    "distance_m": 97,
+    "source_name": "강릉시 오죽헌/시립박물관"
+  },
+  "kr-5492b6040dc6": {
+    "place": "사천진해수욕장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/97/1581197_image2_1.jpg",
+    "sha256": "1fab0bd6b3571e9f6d08fd045925804514b3fcd37a4a4120922f6c53223d3e8e",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 585526,
+    "distance_m": 119,
+    "source_name": "사천진해변(사천뒷불해수욕장)"
+  },
+  "kr-c99d53b882e1": {
+    "place": "가평탑랜드",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/86/1900086_image2_1.jpg",
+    "sha256": "3b8a3bbeef5045d27f910e8ecd5fed6c18c32341a99f8e092d8e9a8a5001df5f",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 131940,
+    "distance_m": 5,
+    "source_name": "가평TOP랜드 번지점프"
+  },
+  "kr-d7ec69b37d74": {
+    "place": "계산전통시장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/30/2780930_image2_1.jpg",
+    "sha256": "96a55df663159a3ba09f0db6bafd577e9ef9b75b10b1fd2f46e26ba5fbca124d",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2766193,
+    "distance_m": 12,
+    "source_name": "계산시장"
+  },
+  "kr-a512fa34901f": {
+    "place": "천주교 서울대교구 주교좌명동대성당",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/03/1987703_image2_1.jpg",
+    "sha256": "73690366cd187c357de6371f15d2c04e69afcd42ce77abb8154877ed3faa501d",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 126804,
+    "distance_m": 41,
+    "source_name": "서울 명동성당"
+  },
+  "kr-d3ecd57cc958": {
+    "place": "홀통캠핑장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/85/2731085_image2_1.JPG",
+    "sha256": "3863faa2be3f0f0ac0e45afefca6627a016a2994172f3a01773efc0186b0cb43",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2730870,
+    "distance_m": 467,
+    "source_name": "홀통해수욕장캠핑장"
+  },
+  "kr-959713e99ad6": {
+    "place": "김녕해수욕장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/72/221572_image2_1.jpg",
+    "sha256": "aea61d875a9fe63e333df822cc25187f2ec44bd986e0a77320b6957e2ade739d",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 129400,
+    "distance_m": 116,
+    "source_name": "김녕성세기해변 (김녕해수욕장)"
+  },
+  "kr-57b7cb44b594": {
+    "place": "내연산 12폭포",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/40/2367640_image2_1.jpg",
+    "sha256": "1072938861cafd87bddbcf4706738543c302a9e034a6152d35bd3aa34752f6c1",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 126067,
+    "distance_m": 565,
+    "source_name": "보경사 12폭포"
+  },
+  "kr-db62e0589786": {
+    "place": "순천만 국가정원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/18/2791418_image2_1.JPG",
+    "sha256": "defb3d2d2168afb2b2f03d9117a1838cd1d9e5a197d5f4c25349b11a7f44d437",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2791413,
+    "distance_m": 949,
+    "source_name": "순천만국가정원 지구동문"
+  },
+  "kr-24351d5a4d48": {
+    "place": "서원밸리CC",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/19/1956119_image2_1.jpg",
+    "sha256": "a900ddab8a867bca5dac5b2338878d905776a66ff87daf39e98ec8672788d1b8",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 131666,
+    "distance_m": 807,
+    "source_name": "서원밸리 컨트리클럽"
+  },
+  "kr-f49a26d8c15e": {
+    "place": "만성리 해수욕장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/82/1607882_image2_1.jpg",
+    "sha256": "8a6fb979e580f7acd92b855bf5f986ba47551a95ddc0eb22f4253d837cbabe56",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 127547,
+    "distance_m": 768,
+    "source_name": "만성리 검은모래해변"
+  },
+  "kr-fd3c8e1e27d2": {
+    "place": "어쩌다 산책",
+    "url": "https://kasioda.com/wp-content/uploads/2024/01/%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89.jpeg",
+    "sha256": "57cc6642594e000b87d23787ef805a94c4a976e6870dc431d9b1e7228a0be2bb",
+    "source": "https://kasioda.com/drama/melancholia-ost-location/",
+    "pending_review": true
+  },
+  "kr-f426ea07e355": {
+    "place": "주문초등학교 삼덕분교장",
+    "url": "https://kasioda.com/wp-content/uploads/2024/01/94ojsbjlkjgd.jpg",
+    "sha256": "d1df360369dace4941c3e3d02766071bde842ccba4cfb6760517b5bda5aba948",
+    "source": "https://kasioda.com/drama/melancholia-ost-location/",
+    "pending_review": true
+  },
+  "kr-291f77c929be": {
+    "place": "그랜드하얏트 서울",
+    "url": "https://koreandramalocation.com/wp-content/uploads/%E3%82%AD%E3%83%A0%E7%A7%98%E6%9B%B8%E3%81%8C%E3%81%AA%E3%81%9C%E3%81%9D%E3%81%86%E3%81%8B/1-4.jpg",
+    "sha256": "d4e6e621c619240e0f9ddbf1bcd81224e9784dd4c0c75da2baa3e60a21a1d860",
+    "source": "https://koreandramalocation.com/whats-wrong-with-secretary-kim",
+    "pending_review": true
+  },
+  "kr-f36953ca796e": {
+    "place": "서울어린이대공원",
+    "url": "https://koreandramalocation.com/wp-content/uploads/%E3%83%8F%E3%83%99%E3%82%AF%E3%81%AE%E6%96%B0%E5%A9%A6/Daum4-1024x549.jpg",
+    "sha256": "9b6f4aaf26e8ffeb94611be2bbdc05371340c12e249c78e51cc58f06bb94bc1c",
+    "source": "https://koreandramalocation.com/bride-of-the-water-god",
+    "pending_review": true
+  },
+  "kr-e6d513bc7088": {
+    "place": "써밋 갤러리",
+    "url": "https://koreandramalocation.com/wp-content/uploads/%E5%BD%BC%E5%A5%B3%E3%81%AE%E7%A7%81%E7%94%9F%E6%B4%BB/9-2-1-1024x449.png",
+    "sha256": "382ae9eefb24fbf23c4c32bec3e7d6030ce6ded1eeec131e751ebdf6a7bf939a",
+    "source": "https://koreandramalocation.com/her-private-life",
+    "pending_review": true
+  },
+  "kr-b0f54f87bcff": {
+    "place": "일산문화공원",
+    "url": "https://koreandramalocation.com/wp-content/uploads/%E3%81%82%E3%81%AA%E3%81%9F%E3%81%8C%E7%9C%A0%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E9%96%93%E3%81%AB/%E3%81%82%E3%81%AA%E3%81%9F%E3%81%8C%E7%9C%A0%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B%E9%96%93%E3%81%AB85-1024x481.png",
+    "sha256": "117a2c00ab88493e05d99e372d8d16ce746d41fdec27aeedf03088ffaad90d28",
+    "source": "https://koreandramalocation.com/while-you-were-sleeping",
+    "pending_review": true
+  },
+  "kr-a9f9b893a111": {
+    "place": "s459",
+    "url": "https://koreandramalocation.com/wp-content/uploads/%EC%86%90%20the%20guest/%EC%86%90-the-guest8-7-1024x449.png",
+    "sha256": "283a58976d33cc5d47fec416b3e7700741a3c24b0e195d2bf5ace9d245a415db",
+    "source": "https://koreandramalocation.com/the-guest",
+    "pending_review": true
+  },
+  "kr-48ef4ed98dda": {
+    "place": "라베니체 마치에비뉴",
+    "url": "https://stat.ameba.jp/user_images/20210530/16/colleen8159/8c/36/j/o1655074014949745770.jpg?caw=800",
+    "sha256": "65fd1436c705737b424c58a261d76da0ac42e36890b9fc3c03d97fcf7df54942",
+    "source": "https://ameblo.jp/colleen8159/entry-12677601162.html",
+    "pending_review": true
+  },
+  "kr-e293d04ccd0f": {
+    "place": "샛강역",
+    "url": "https://stat.ameba.jp/user_images/20211017/13/colleen8159/fd/be/j/o1198087915017145806.jpg?caw=800",
+    "sha256": "bf98e42f3245224d88f948b528aa762b8c3acfe9724537006fc41cdcd7b3c7c5",
+    "source": "https://ameblo.jp/colleen8159/entry-12704373236.html",
+    "pending_review": true
+  },
+  "kr-0d58b1e39a4a": {
+    "place": "서울마포경찰서",
+    "url": "https://stat.ameba.jp/user_images/20220313/14/colleen8159/61/be/j/o1920089915087135723.jpg?caw=800",
+    "sha256": "28f1532aabd4e23b3b2b7153e21c9ee047b1d0b0a850b845c1cedfb02018073f",
+    "source": "https://ameblo.jp/colleen8159/entry-12731666431.html",
+    "pending_review": true
+  },
+  "kr-b030225aad7f": {
+    "place": "김포국제공항",
+    "url": "https://stat.ameba.jp/user_images/20220417/12/colleen8159/4a/26/j/o1920090115104121704.jpg?caw=800",
+    "sha256": "724508622ed0ecc26f48eec54aea1208f3ad9639ebfb11c338cf269a28f3cd90",
+    "source": "https://ameblo.jp/colleen8159/entry-12737904694.html",
+    "pending_review": true
+  },
+  "kr-0c5e75c982db": {
+    "place": "구둔역 폐역",
+    "url": "https://stat.ameba.jp/user_images/20230430/13/colleen8159/70/6e/j/o1600075115277461119.jpg?caw=800",
+    "sha256": "c9f2533925851d334e2e5e880f01ccc03a991381aac7d0bbfb0a779996643633",
+    "source": "https://ameblo.jp/colleen8159/entry-12800877899.html",
+    "pending_review": true
+  },
+  "kr-81f1671b1acb": {
+    "place": "코오롱레이크폴리스1차",
+    "url": "https://stat.ameba.jp/user_images/20231203/11/colleen8159/2e/79/j/o1920089915372266192.jpg?caw=800",
+    "sha256": "7b27ef3f9e7994f42510c218e91eab34b35a9638db093db54962118ccb915bac",
+    "source": "https://ameblo.jp/colleen8159/entry-12831065127.html",
+    "pending_review": true
+  },
+  "kr-34563ec811ba": {
+    "place": "물뛴다",
+    "url": "https://stat.ameba.jp/user_images/20231209/12/colleen8159/0a/b5/j/o1195087715374725011.jpg?caw=800",
+    "sha256": "236c8349b5721a5dfe2d07fee79175fef1e8e14e9102da862786a45fb6a75178",
+    "source": "https://ameblo.jp/colleen8159/entry-12831852601.html",
+    "pending_review": true
+  },
+  "kr-0ab59dfa4020": {
+    "place": "도래울초등학교",
+    "url": "https://stat.ameba.jp/user_images/20240804/13/colleen8159/70/82/j/o1920090015470900156.jpg?caw=800",
+    "sha256": "cfc37a671be3e33546d9b7ee485e37014a532b0f102a779b09da9e7fae61a695",
+    "source": "https://ameblo.jp/colleen8159/entry-12862430645.html",
+    "pending_review": true
+  },
+  "kr-14ed74748255": {
+    "place": "홍원연수원",
+    "url": "https://stat.ameba.jp/user_images/20261030/20/colleen8159/65/ae/j/o0867054315836767111.jpg?caw=800",
+    "sha256": "385adf92ce2bd80c5a3602373faa439d26b2c6bc1c145a69246792f91e3a8647",
+    "source": "https://ameblo.jp/colleen8159/entry-12983129436.html",
+    "pending_review": true
+  },
+  "kr-781884d9bc6c": {
+    "place": "대륭테크노타운",
+    "url": "https://stat.ameba.jp/user_images/20211017/13/colleen8159/ec/7d/j/o1920089015017147214.jpg?caw=800",
+    "sha256": "317fcdc1b396331e4ba3477b719c64043ce5b9932d66a9c2bc219d26f494a63d",
+    "source": "https://ameblo.jp/colleen8159/entry-12704373236.html",
+    "pending_review": true
+  },
+  "kr-1b9766f2cd03": {
+    "place": "메디테리움",
+    "url": "https://stat.ameba.jp/user_images/20220701/12/gohanclub/62/22/p/o1832092215140785734.png?caw=800",
+    "sha256": "eb5d2164a096550edec23cca53a436e2e4ae85342f0b8da63fcd3361895a97bf",
+    "source": "https://ameblo.jp/gohanclub/entry-12751039442.html",
+    "pending_review": true
+  },
+  "kr-3db212b33565": {
+    "place": "MBC일산드림센터",
+    "url": "https://stat.ameba.jp/user_images/20230115/20/gohanclub/ec/c4/p/o1840087715230329983.png?caw=800",
+    "sha256": "d23b4623997bed5e344a7854bb18f468aa91e2a035b2b7dc0e2042ebfe71d22c",
+    "source": "https://ameblo.jp/gohanclub/entry-12778792133.html",
+    "pending_review": true
+  },
+  "kr-af647c058a5c": {
+    "place": "영은미술관",
+    "url": "https://stat.ameba.jp/user_images/20230522/21/gohanclub/3b/ca/p/o1920108015288010438.png?caw=800",
+    "sha256": "ffaede78dcca75f043e9264d385bfadbc6ee09cb0ed1eefb5538bf2e14277d28",
+    "source": "https://ameblo.jp/gohanclub/entry-12804063261.html",
+    "pending_review": true
+  },
+  "kr-982418318153": {
+    "place": "명지병원",
+    "url": "https://stat.ameba.jp/user_images/20231114/17/gohanclub/4d/26/p/o1748086215364391323.png?caw=800",
+    "sha256": "cbfa8e66a95c8d604a9be00bd8be662c4eecb84e6724586997f7f89406b4dd74",
+    "source": "https://ameblo.jp/gohanclub/entry-12828627504.html",
+    "pending_review": true
+  },
+  "kr-55a180c0829d": {
+    "place": "현담원빌딩",
+    "url": "https://stat.ameba.jp/user_images/20240115/13/gohanclub/b1/58/p/o1820087015389740048.png?caw=800",
+    "sha256": "6a28b1ae25302b7cd920b787830f13346e49c33ef73d23bf47f131e6e4623482",
+    "source": "https://ameblo.jp/gohanclub/entry-12832044497.html",
+    "pending_review": true
+  },
+  "kr-0ea56b960df0": {
+    "place": "레이지민트",
+    "url": "https://stat.ameba.jp/user_images/20240115/00/gohanclub/10/db/p/o1817087715389599895.png?caw=800",
+    "sha256": "1e96f747dedda458c667694fbe25cece7fe50d6fee3b806ae405cae56917d0db",
+    "source": "https://ameblo.jp/gohanclub/entry-12832044497.html",
+    "pending_review": true
+  },
+  "kr-f514d3d0463a": {
+    "place": "센터필드WEST",
+    "url": "https://stat.ameba.jp/user_images/20240519/19/gohanclub/e8/cb/p/o1822087315440811452.png?caw=800",
+    "sha256": "40f5dede6e53bee37a1580235cdb854c6b83f021e6f251bd5fef0b2eefdc7175",
+    "source": "https://ameblo.jp/gohanclub/entry-12852771153.html",
+    "pending_review": true
+  },
+  "kr-dbbe78585b1e": {
+    "place": "당산철교",
+    "url": "https://stat.ameba.jp/user_images/20240602/17/gohanclub/95/50/p/o1820085915446558728.png?caw=800",
+    "sha256": "3f29e262b8b72e80c1cd70b666a1c35b5c499256a7476874ecfb7fcf8b666daf",
+    "source": "https://ameblo.jp/gohanclub/entry-12853761397.html",
+    "pending_review": true
+  },
+  "kr-5aa8d5862935": {
+    "place": "용인공원",
+    "url": "https://stat.ameba.jp/user_images/20230918/09/tiganyan/ae/f8/j/o0696046615339491459.jpg?caw=800",
+    "sha256": "fdb13c4eb731b76a601905022df5d0e11208f906046ff13f9aaa8a366d19e46f",
+    "source": "https://ameblo.jp/tiganyan/entry-12820919254.html",
+    "pending_review": true
+  },
+  "kr-1645b25b0858": {
+    "place": "장암저수지",
+    "url": "https://stat.ameba.jp/user_images/20230923/21/tiganyan/a3/a6/j/o1913096415341888801.jpg?caw=800",
+    "sha256": "4a411a402e9e80889b9a2dc8e2c9e38a08e2837354610e6152f2663a3a842cf3",
+    "source": "https://ameblo.jp/tiganyan/entry-12821687677.html",
+    "pending_review": true
+  },
+  "kr-b292415b0ae6": {
+    "place": "삼성화재 글로벌캠퍼스",
+    "url": "https://stat.ameba.jp/user_images/20231001/16/tiganyan/34/f0/j/o1908096315345209798.jpg?caw=800",
+    "sha256": "b13cfc3a32be4f564033ac31c1e3d1383fcd0e136399bcb166a16e3d981c2487",
+    "source": "https://ameblo.jp/tiganyan/entry-12822754995.html",
+    "pending_review": true
+  },
+  "kr-cf9eb95e4437": {
+    "place": "고양종합터미널",
+    "url": "https://stat.ameba.jp/user_images/20231112/13/tiganyan/77/c7/j/o1911095215363428310.jpg?caw=800",
+    "sha256": "30366ede2eff64635cf6683f6d10b0ee5a8b85c420c3dd7bc903c6713a770c4c",
+    "source": "https://ameblo.jp/tiganyan/entry-12828362795.html",
+    "pending_review": true
+  },
+  "kr-303777bde606": {
+    "place": "스포엔샤웨딩",
+    "url": "https://stat.ameba.jp/user_images/20240204/14/tiganyan/17/c9/p/o1861095315397384369.png?caw=800",
+    "sha256": "6ef7a93e1e7b5b5837fae523405216b018d47f98edb629f68828f74519510054",
+    "source": "https://ameblo.jp/tiganyan/entry-12839273485.html",
+    "pending_review": true
+  },
+  "kr-b5a00b3d510b": {
+    "place": "연세대학교 연희관",
+    "url": "https://stat.ameba.jp/user_images/20240504/18/tiganyan/9a/c2/p/o1862094915434312523.png?caw=800",
+    "sha256": "0d302dafe0c03cff8390f4582a4f24c2f889531282dd4cfebdaef5fed7d3ae5c",
+    "source": "https://ameblo.jp/tiganyan/entry-12850825640.html",
+    "pending_review": true
+  },
+  "kr-00f3c5e51d73": {
+    "place": "드래곤힐스파",
+    "url": "https://stat.ameba.jp/user_images/20240616/09/tiganyan/97/c8/p/o1861094715452065993.png?caw=800",
+    "sha256": "9a772b12f629d39de0b1a53bfc51dc2f0c01687b1c9c6c29152226b09b249421",
+    "source": "https://ameblo.jp/tiganyan/entry-12856315625.html",
+    "pending_review": true
+  },
+  "kr-2b5f3e8d7e1b": {
+    "place": "더스토리",
+    "url": "https://stat.ameba.jp/user_images/20250202/15/colleen8159/ea/d8/j/o1918085715539814998.jpg?caw=800",
+    "sha256": "54851dcbc51e95a23d031ecdc8b1e1c148d8596a7d9fc27411e0a488753cfd17",
+    "source": "https://ameblo.jp/colleen8159/entry-12884851816.html",
+    "pending_review": true
+  },
+  "kr-ccbd2a7f6b94": {
+    "place": "카페스콘",
+    "url": "https://stat.ameba.jp/user_images/20250202/15/colleen8159/2b/a0/j/o1918086215539815050.jpg?caw=800",
+    "sha256": "daadcf75aeb7b4490ca7ba3f2c860620b46adc28a1b5fdfff026d37630de026d",
+    "source": "https://ameblo.jp/colleen8159/entry-12884851816.html",
+    "pending_review": true
+  },
+  "kr-1d2cfcdba19e": {
+    "place": "용인대학교",
+    "url": "https://stat.ameba.jp/user_images/20251220/16/colleen8159/96/20/j/o1918086315732016449.jpg?caw=800",
+    "sha256": "3295b38040c984d69623a5e4b94d64b20492aca8cafa71a7a3c88c6e902ee994",
+    "source": "https://ameblo.jp/colleen8159/entry-12950687633.html",
+    "pending_review": true
+  },
+  "kr-e367068930fd": {
+    "place": "제장마을",
+    "url": "https://stat.ameba.jp/user_images/20260509/15/colleen8159/c2/e6/j/o1003064715780330063.jpg?caw=800",
+    "sha256": "76257222b31c5e57f9854fecba96c91fa0453547570c301f1c2cfd8eaae78ebc",
+    "source": "https://ameblo.jp/colleen8159/entry-12965607621.html",
+    "pending_review": true
+  },
+  "kr-81a9b413770b": {
+    "place": "범한기술원",
+    "url": "https://stat.ameba.jp/user_images/20260802/15/colleen8159/71/91/j/o1918086215808391149.jpg?caw=800",
+    "sha256": "c0739ab1908791112125eb8e5149aa016b3913a188f1c85ab3965d5f5c84ca69",
+    "source": "https://ameblo.jp/colleen8159/entry-12974468694.html",
+    "pending_review": true
+  },
+  "kr-87ee59161da1": {
+    "place": "수노래연습장 홍대 본점",
+    "url": "https://stat.ameba.jp/user_images/20240616/12/tiganyan/fc/5d/p/o1863094815452134060.png?caw=800",
+    "sha256": "d07c410385b2ca13aa65a8c4a3424a073b49e559b4ee5597e0b01360d39cbdde",
+    "source": "https://ameblo.jp/tiganyan/entry-12856328069.html",
+    "pending_review": true
+  },
+  "kr-0dd85e20c5d1": {
+    "place": "청려수련원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/93/1860993_image2_1.jpg",
+    "sha256": "2b4a843fc867e11a92304b78b63ce2a8316aceb23d83de419fe6c38c336886ce",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 131152,
+    "source_name": "새싹동산 청려수련원",
+    "distance_m": 25,
+    "context_name": "새싹동산 청려수련원"
+  },
+  "kr-1df82c008e3e": {
+    "place": "센트럴시티터미널",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/45/1205345_image2_1.jpg",
+    "sha256": "df144a1b7eaaf0eef10885309462045992c950227b503c2fdbe5567859c3b039",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1221790,
+    "source_name": "센트럴시티",
+    "distance_m": 116,
+    "context_name": "센트럴시티"
+  },
+  "kr-28f838eb3239": {
+    "place": "버디카라반캠핑장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/28/2753028_image2_1.jpg",
+    "sha256": "9bdc9164700bc3ae5707a6dae4de3b16a0f045ba890c903fa8741f42fe0ab146",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2753276,
+    "source_name": "버디버디캠핑",
+    "distance_m": 47,
+    "context_name": "버디버디캠핑"
+  },
+  "kr-2f1907feb79d": {
+    "place": "청주첨단문화산업단지",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/14/2671114_image2_1.jpg",
+    "sha256": "5d45c38e786b8785bb0fbcec339b46aa834947564912c0db1a8a05d8e11514b5",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2671122,
+    "source_name": "청주시한국공예관",
+    "distance_m": 131,
+    "context_name": "청주시한국공예관"
+  },
+  "kr-3f896d96cb0e": {
+    "place": "서울 포스트타워",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/16/1570916_image2_1.jpg",
+    "sha256": "0329024469cc956d859351272fe573553fce8dae96ce7ab3f76b99680b6252d1",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 660640,
+    "source_name": "우표박물관 (구.우표문화누리)",
+    "distance_m": 13,
+    "context_name": "우표박물관 (구.우표문화누리)"
+  },
+  "kr-4bcfef97a5b0": {
+    "place": "CTS기독교TV",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/17/1895117_image2_1.jpg",
+    "sha256": "3f09e40e0e01d6b994aae5e4539deda06ae8e7949ec76c256f8e38d01fe46bfc",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 1250301,
+    "source_name": "CTS아트홀",
+    "distance_m": 5,
+    "context_name": "CTS아트홀"
+  },
+  "kr-663f11e1c7c4": {
+    "place": "콘코디언 빌딩",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/08/572308_image2_1.jpg",
+    "sha256": "df4852fe26a76c47538748f3c72aedc5ae0fd60550ce631dc2b31d43e7f83b71",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 130346,
+    "source_name": "금호아트홀",
+    "distance_m": 9,
+    "context_name": "금호아트홀"
+  },
+  "kr-82e3627234a9": {
+    "place": "한양대학교 서울캠퍼스",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/05/1512305_image2_1.jpg",
+    "sha256": "3d7432bfdb06a51754dbaac86508be1d8015e2a943cecfbd0912f4cfac7afbfe",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 130958,
+    "source_name": "한양대학교박물관",
+    "distance_m": 126,
+    "context_name": "한양대학교박물관"
+  },
+  "kr-9e521424355d": {
+    "place": "제주신화월드",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/61/2561861_image2_1.jpg",
+    "sha256": "3a38630c729a6522cc4dbad32770f249b475a05295be81c8b5a2b7e42777a507",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 2561880,
+    "source_name": "랜딩관 제주신화월드 호텔 앤 리조트",
+    "distance_m": 262,
+    "context_name": "랜딩관 제주신화월드 호텔 앤 리조트"
+  },
+  "kr-b9509017aae0": {
+    "place": "서울대학교",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/21/1570721_image2_1.jpg",
+    "sha256": "24efbcc2821383a9f3329449a1c68b4346bfa89f1639abe0aab081722b469c3b",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 130881,
+    "source_name": "서울대학교 미술관",
+    "distance_m": 267,
+    "context_name": "서울대학교 미술관"
+  },
+  "kr-f3274439e58c": {
+    "place": "한국학중앙연구원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/30/1786030_image2_1.jpg",
+    "sha256": "2354afc8ef2960550437ac911be66a4bc77c5411656124c1556c233c9347c30b",
+    "source": "https://www.data.go.kr/data/15101578/openapi.do",
+    "pending_review": true,
+    "content_id": 761929,
+    "source_name": "한국학중앙연구원 한국학학술정보관.장서각",
+    "distance_m": 148,
+    "context_name": "한국학중앙연구원 한국학학술정보관.장서각"
+  },
+  "kr-86723ad30ef0": {
+    "place": "가산디지털단지역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Gasan_digital_complex_station.jpg/960px-Gasan_digital_complex_station.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "6052c7eaa7424fc90085045dc3b208e70fda2546cdbb051b909bd92142bdfbe1",
+    "source": "https://ko.wikipedia.org/wiki/%EA%B0%80%EC%82%B0%EB%94%94%EC%A7%80%ED%84%B8%EB%8B%A8%EC%A7%80%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-460e32e6cec6": {
+    "place": "산본역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/444_Sanbon_03.JPG/250px-444_Sanbon_03.JPG?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "994797bd1ff5e20950ba6d0e7cc4e83c63bbb8a11064937cb70992b2f0f92150",
+    "source": "https://ko.wikipedia.org/wiki/%EC%82%B0%EB%B3%B8%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-dd66231fa5af": {
+    "place": "동대문역사문화공원(DDP)역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Ddmstdm03.jpg/330px-Ddmstdm03.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "7637a5124791b2d1a9d6e622c3ea4342ab7471a6be599cbd6e4aba01a3017783",
+    "source": "https://ko.wikipedia.org/wiki/%EB%8F%99%EB%8C%80%EB%AC%B8%EC%97%AD%EC%82%AC%EB%AC%B8%ED%99%94%EA%B3%B5%EC%9B%90%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-d8f4996b12a9": {
+    "place": "구래역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Gurae_Station2.JPG/250px-Gurae_Station2.JPG?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "e56b279934b1d0b540758e0fa99157af2ff3355c87453f92ec3022a7da3521c3",
+    "source": "https://ko.wikipedia.org/wiki/%EA%B5%AC%EB%9E%98%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-35b981b45855": {
+    "place": "인천대입구역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/20230708_%EC%9D%B8%EC%B2%9C%EB%8C%80%EC%9E%85%EA%B5%AC%EC%97%AD_%EC%97%AD%EB%AA%85%ED%8C%90.jpg/960px-20230708_%EC%9D%B8%EC%B2%9C%EB%8C%80%EC%9E%85%EA%B5%AC%EC%97%AD_%EC%97%AD%EB%AA%85%ED%8C%90.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "d4a4b72b3b83229abc5e0527ec621eaa8ea95f072952995172766cc5499a37fc",
+    "source": "https://ko.wikipedia.org/wiki/%EC%9D%B8%EC%B2%9C%EB%8C%80%EC%9E%85%EA%B5%AC%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-02cbd764b8a9": {
+    "place": "장한평역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Seoul-metro-543-Janghanpyeong-station-platform-20180915-075956.jpg/960px-Seoul-metro-543-Janghanpyeong-station-platform-20180915-075956.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "1a80f77727dfda5562f5d7be403bc8a2db4b6eb3a32fbbd616718d077aa1eaa9",
+    "source": "https://ko.wikipedia.org/wiki/%EC%9E%A5%ED%95%9C%ED%8F%89%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-b17d23b86cdf": {
+    "place": "센트럴파크역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Central_Park_Station.jpg/960px-Central_Park_Station.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "7b39a9f8a1e681bc4143b347aa237dc697227921ddf4ddaf42079f3821599eeb",
+    "source": "https://ko.wikipedia.org/wiki/%EC%84%BC%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-0adcc63d3adf": {
+    "place": "시청역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Q246660_City_Hall_A06.JPG/960px-Q246660_City_Hall_A06.JPG?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "13519e83ba444c424d6e58995ea056585f9845cfc01f5e5d84c443560e1d4468",
+    "source": "https://ko.wikipedia.org/wiki/%EC%8B%9C%EC%B2%AD%EC%97%AD_(%EC%84%9C%EC%9A%B8)",
+    "pending_review": true
+  },
+  "kr-0b404e269119": {
+    "place": "야탑역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Q46186_Yatap_A02.JPG/960px-Q46186_Yatap_A02.JPG?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "8d56ff438d3b675e1abca0d6ae88b0129e5124f7a173e89320a3ffba2129510d",
+    "source": "https://ko.wikipedia.org/wiki/%EC%95%BC%ED%83%91%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-88e1e52577a0": {
+    "place": "압구정로데오역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Apgujeong_Rodeo_Stantion_Ticket_Gate_2012.JPG/250px-Apgujeong_Rodeo_Stantion_Ticket_Gate_2012.JPG?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "9a6afc175e5ad085f00a8872a8ad335a0fa0c27b5681cd81b7eceacd0dc08ecd",
+    "source": "https://ko.wikipedia.org/wiki/%EC%95%95%EA%B5%AC%EC%A0%95%EB%A1%9C%EB%8D%B0%EC%98%A4%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-448aae4367da": {
+    "place": "삼성역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/20260817_%EC%82%BC%EC%84%B1%EC%97%AD_5%EB%B2%88_%EC%B6%9C%EA%B5%AC.jpg/250px-20260817_%EC%82%BC%EC%84%B1%EC%97%AD_5%EB%B2%88_%EC%B6%9C%EA%B5%AC.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "7c60da8e182e217ac35d045a209e9af76800a73fc9bdd980438f1bbb27f6e719",
+    "source": "https://ko.wikipedia.org/wiki/%EC%82%BC%EC%84%B1%EC%97%AD",
+    "pending_review": true,
+    "context_name": "삼성역 5번 출구"
+  },
+  "kr-ede02de7098c": {
+    "place": "의정부 터미널",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/%EC%9D%98%EC%A0%95%EB%B6%80%ED%84%B0%EB%AF%B8%EB%84%90.JPG/500px-%EC%9D%98%EC%A0%95%EB%B6%80%ED%84%B0%EB%AF%B8%EB%84%90.JPG?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "866aaf336698d376523799470320e238c0db4c84b56978b7d23ce77cd8b6af5e",
+    "source": "https://ko.wikipedia.org/wiki/%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%9C%EC%99%B8%EB%B2%84%EC%8A%A4%ED%84%B0%EB%AF%B8%EB%84%90",
+    "pending_review": true
+  },
+  "kr-e0e96cbc40d7": {
+    "place": "혜화역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Seoul_subway_Hyehwa_Station_Exit_01.jpg/250px-Seoul_subway_Hyehwa_Station_Exit_01.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "488430cd3541e350965b995f95f30f8bd992a99d3eae32d4b61c7b813b23b222",
+    "source": "https://ko.wikipedia.org/wiki/%ED%98%9C%ED%99%94%EC%97%AD",
+    "pending_review": true,
+    "context_name": "혜화역 1번 출구"
+  },
+  "kr-a116ce372288": {
+    "place": "압구정역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/20260807_%EC%95%95%EA%B5%AC%EC%A0%95%EC%97%AD_%EC%8A%B9%EA%B0%95%EC%9E%A5.jpg/960px-20260807_%EC%95%95%EA%B5%AC%EC%A0%95%EC%97%AD_%EC%8A%B9%EA%B0%95%EC%9E%A5.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "1bafe7ae252c813b21d2454882ce0a0d618463bd99dd15b596b4880a69735e06",
+    "source": "https://ko.wikipedia.org/wiki/%EC%95%95%EA%B5%AC%EC%A0%95%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-d37962c42932": {
+    "place": "봉은사역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Bongeunsa_Station_Concourse_201604.JPG/250px-Bongeunsa_Station_Concourse_201604.JPG?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "89d35951290b1c6dc36fab87cdbb30e25da6baf4d29e3ffe4646c824b298dd1a",
+    "source": "https://ko.wikipedia.org/wiki/%EB%B4%89%EC%9D%80%EC%82%AC%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-86a4531f50cd": {
+    "place": "부천종합터미널",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/%EA%B2%BD%EA%B8%B0%EB%8F%84_%EB%B6%80%EC%B2%9C%EC%8B%9C_%EC%9B%90%EB%AF%B8%EA%B5%AC_%EC%86%8C%ED%92%8D%ED%84%B0%EB%AF%B8%EB%84%90.jpg/500px-%EA%B2%BD%EA%B8%B0%EB%8F%84_%EB%B6%80%EC%B2%9C%EC%8B%9C_%EC%9B%90%EB%AF%B8%EA%B5%AC_%EC%86%8C%ED%92%8D%ED%84%B0%EB%AF%B8%EB%84%90.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "52985eb6b3d6d9e6ce2b1fba18de580ac206cb642e5c96721d08fcbc6db7d758",
+    "source": "https://ko.wikipedia.org/wiki/%EB%B6%80%EC%B2%9C%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90",
+    "pending_review": true
+  },
+  "kr-025a233578bf": {
+    "place": "남영역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Q137143_Namyeong_A01.JPG/960px-Q137143_Namyeong_A01.JPG?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "2763187e3feae789e287015cb8d9f74d96094deaa4a787fa08aa7a22948167b3",
+    "source": "https://ko.wikipedia.org/wiki/%EB%82%A8%EC%98%81%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-d01361aaafc3": {
+    "place": "건국대학교병원",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Konkuk_University_Hospital_20241102_003.jpg/500px-Konkuk_University_Hospital_20241102_003.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "fb5854c187835ba5155f02aa73cc3423f53741a42f69c32d1c86b45c85e92bb9",
+    "source": "https://ko.wikipedia.org/wiki/%EA%B1%B4%EA%B5%AD%EB%8C%80%ED%95%99%EA%B5%90%EB%B3%91%EC%9B%90",
+    "pending_review": true
+  },
+  "kr-890a98edab84": {
+    "place": "청담대교",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Cheongdam_bridge_night.jpg/500px-Cheongdam_bridge_night.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "f97f69e412bed87f00d8626b7309c653de324e5085fd35a34f93cca2e2c37376",
+    "source": "https://ko.wikipedia.org/wiki/%EC%B2%AD%EB%8B%B4%EB%8C%80%EA%B5%90",
+    "pending_review": true
+  },
+  "kr-99b7110752b1": {
+    "place": "경복궁역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Gyeongbokgung_Station_20230126_007.jpg/960px-Gyeongbokgung_Station_20230126_007.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "cf313e631a8af83b52053275e4a55ed28034c8f05f51d77af5f6d9805f3f216a",
+    "source": "https://ko.wikipedia.org/wiki/%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-3f9c0720e9ca": {
+    "place": "용산역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/20261029_%EC%9A%A9%EC%82%B0%EC%97%AD_%EC%97%AD%EC%82%AC.jpg/960px-20261029_%EC%9A%A9%EC%82%B0%EC%97%AD_%EC%97%AD%EC%82%AC.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "cebd50fe4f725907e1af7eec00c0919f6c54479632179c11fa73dce79ae89641",
+    "source": "https://ko.wikipedia.org/wiki/%EC%9A%A9%EC%82%B0%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-793bd370f1b6": {
+    "place": "효창공원앞역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Q487828_Hyochang_Park_B07.jpg/960px-Q487828_Hyochang_Park_B07.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "3e433e7addc92ad6c0aff6feb40eb1a909a9fdf553e64cdf96ac00a6caf2274a",
+    "source": "https://ko.wikipedia.org/wiki/%ED%9A%A8%EC%B0%BD%EA%B3%B5%EC%9B%90%EC%95%9E%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-37431da0398a": {
+    "place": "마포구청역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Mapo-gu_Office_station_20201009_001.jpg/960px-Mapo-gu_Office_station_20201009_001.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "b73419f05c1c54d531fa6bd2f7b99c08759d61415b9365c403dc8b6785fb7746",
+    "source": "https://ko.wikipedia.org/wiki/%EB%A7%88%ED%8F%AC%EA%B5%AC%EC%B2%AD%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-37720212164d": {
+    "place": "동서울종합터미널",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Eastern_Seoul_Bus_Terminal.jpg/500px-Eastern_Seoul_Bus_Terminal.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "37a9bd6b6c2d4101dec9882f4e7359778e254e7fed310376bd048b9c62012150",
+    "source": "https://ko.wikipedia.org/wiki/%EB%8F%99%EC%84%9C%EC%9A%B8%EC%A2%85%ED%95%A9%ED%84%B0%EB%AF%B8%EB%84%90",
+    "pending_review": true
+  },
+  "kr-6f93e19de55f": {
+    "place": "연세대 미래캠퍼스",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Yonsei_University_Mirae_Campus_main_entrance_01.jpg/500px-Yonsei_University_Mirae_Campus_main_entrance_01.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "a3d29a6b7b830aa19b1275db82e03c27dfbcbbca45ac448bf33670def8eecac5",
+    "source": "https://ko.wikipedia.org/wiki/%EC%97%B0%EC%84%B8%EB%8C%80%ED%95%99%EA%B5%90_%EB%AF%B8%EB%9E%98%EC%BA%A0%ED%8D%BC%EC%8A%A4",
+    "pending_review": true
+  },
+  "kr-33b5be701f68": {
+    "place": "서울대입구(관악구청)역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/20250627_%EA%B4%80%EC%95%85%EB%A1%9C_%EC%84%9C%EC%9A%B8%EB%8C%80%EC%9E%85%EA%B5%AC%EC%97%AD_3%EB%B2%88%EC%B6%9C%EA%B5%AC.jpg/250px-20250627_%EA%B4%80%EC%95%85%EB%A1%9C_%EC%84%9C%EC%9A%B8%EB%8C%80%EC%9E%85%EA%B5%AC%EC%97%AD_3%EB%B2%88%EC%B6%9C%EA%B5%AC.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "6674a632ee11d80dd62a6cb61e7451919c2966aeae2df25909048dca1f834eb2",
+    "source": "https://ko.wikipedia.org/wiki/%EC%84%9C%EC%9A%B8%EB%8C%80%EC%9E%85%EA%B5%AC%EC%97%AD",
+    "pending_review": true,
+    "context_name": "서울대입구역 3번 출구"
+  },
+  "kr-d1c0052506ca": {
+    "place": "강남대학교",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/%EA%B0%95%EB%82%A8%EB%8C%80%ED%95%99%EA%B5%90_001.jpg/500px-%EA%B0%95%EB%82%A8%EB%8C%80%ED%95%99%EA%B5%90_001.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "012c5786adcd5b10a7defe775354f35d664049af29ef7dc8d3e669e2b913c653",
+    "source": "https://ko.wikipedia.org/wiki/%EA%B0%95%EB%82%A8%EB%8C%80%ED%95%99%EA%B5%90",
+    "pending_review": true
+  },
+  "kr-00f65498d240": {
+    "place": "국민건강보험공단 일산병원",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/%EC%9D%BC%EC%82%B0%EB%B3%91%EC%9B%90.jpg/500px-%EC%9D%BC%EC%82%B0%EB%B3%91%EC%9B%90.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "a33840473910844ae2c1788a53107df3052ab7a64dfb5a7d244f88818d0a4cd9",
+    "source": "https://ko.wikipedia.org/wiki/%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EA%B3%B5%EB%8B%A8_%EC%9D%BC%EC%82%B0%EB%B3%91%EC%9B%90",
+    "pending_review": true
+  },
+  "kr-3dd5f6ec7823": {
+    "place": "중앙대학교 서울캠퍼스",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Chung-Ang_University_Building_310_%28100th_Anniversary_Hall%29.jpg/500px-Chung-Ang_University_Building_310_%28100th_Anniversary_Hall%29.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "0450048b6f668a2a8d0ff001fb533c13586b8006d0b3e437fd4c728687fbe20e",
+    "source": "https://ko.wikipedia.org/wiki/%EC%A4%91%EC%95%99%EB%8C%80%ED%95%99%EA%B5%90",
+    "pending_review": true,
+    "context_name": "중앙대학교 310관"
+  },
+  "kr-142d3f66e426": {
+    "place": "동국대학교",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/DONGGUK_UNIVERSITY_%ED%8C%94%EC%A0%95%EB%8F%84.jpg/500px-DONGGUK_UNIVERSITY_%ED%8C%94%EC%A0%95%EB%8F%84.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "f08fc1d810e503ee76f90d79023bb5f0365afa33838b4ab0b712e8bc1466b9ad",
+    "source": "https://ko.wikipedia.org/wiki/%EB%8F%99%EA%B5%AD%EB%8C%80%ED%95%99%EA%B5%90",
+    "pending_review": true
+  },
+  "kr-06e2389fc488": {
+    "place": "원릉역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Korail_Wolleung_station.jpg/250px-Korail_Wolleung_station.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "b541f65b7b6ce6b6361809ae25bcd7804c4ba81474da23c6180a4196ad2b61e8",
+    "source": "https://ko.wikipedia.org/wiki/%EC%9B%90%EB%A6%89%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-083ab0db9664": {
+    "place": "춘천역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/%EC%B6%98%EC%B2%9C%EC%97%AD.JPG/250px-%EC%B6%98%EC%B2%9C%EC%97%AD.JPG?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "5509f0941f26599df0cacd1edf3a140d1a4da70bf0e6ac65aba6d44c057557c3",
+    "source": "https://ko.wikipedia.org/wiki/%EC%B6%98%EC%B2%9C%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-1f6686087907": {
+    "place": "잠실대교",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Jamsil_Bridge_viewed_from_Gwangjin-gu_to_Songpa-gu.jpg/960px-Jamsil_Bridge_viewed_from_Gwangjin-gu_to_Songpa-gu.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "4fc9e310d8bf3b4ebbbcfd8b2f6d01a5cdba2d34483973630c3bb60cc63b65ec",
+    "source": "https://ko.wikipedia.org/wiki/%EC%9E%A0%EC%8B%A4%EB%8C%80%EA%B5%90",
+    "pending_review": true
+  },
+  "kr-1ae11c158fa2": {
+    "place": "전주고속버스터미널",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Jeonju_Express_Bus_Terminal.jpg/960px-Jeonju_Express_Bus_Terminal.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "5edbcc03b200f8e7e3117680a311045be9df435fe2b49351b288c3f7b811f983",
+    "source": "https://ko.wikipedia.org/wiki/%EC%A0%84%EC%A3%BC%EA%B3%A0%EC%86%8D%EB%B2%84%EC%8A%A4%ED%84%B0%EB%AF%B8%EB%84%90",
+    "pending_review": true
+  },
+  "kr-2e265f059067": {
+    "place": "밀양역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Korail_Miryang_Station.jpg/960px-Korail_Miryang_Station.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "10a0beac5162f96877d3aea0fe7d67a0c94c6d8629d9efdb370f6d3b972d4154",
+    "source": "https://ko.wikipedia.org/wiki/%EB%B0%80%EC%96%91%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-98fd5c1a52dd": {
+    "place": "이대역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Seoul-metro-241-Ewha-womans-university-station-platform-20181121-080224.jpg/960px-Seoul-metro-241-Ewha-womans-university-station-platform-20181121-080224.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "26c66e0718c58d8dcfe1c024ad7b5891cbaf3ec0017b0f7f19b7da81caf58fb7",
+    "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%8C%80%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-d852cc567f7c": {
+    "place": "목포역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Mokpo_Station_20241005_001.jpg/960px-Mokpo_Station_20241005_001.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "d8bb772b33f76edfcf59e94f41f3a71e7b1feff6477735e2413cab6ea731b7f6",
+    "source": "https://ko.wikipedia.org/wiki/%EB%AA%A9%ED%8F%AC%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-ce6d6a7cf8b5": {
+    "place": "제주국제공항",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Jejuairport2024.jpg/960px-Jejuairport2024.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "10ef71e862a7445b94adaca53e02d798e73cbd6a8f4d2b34aa47245a44496fa4",
+    "source": "https://ko.wikipedia.org/wiki/%EC%A0%9C%EC%A3%BC%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD",
+    "pending_review": true
+  },
+  "kr-ed7f3553e0d4": {
+    "place": "정자역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/%E6%B0%B4%E4%BB%81%E7%9B%86%E5%94%90%E7%B7%9A_%E4%BA%AD%E5%AD%90%E9%A7%85%E3%81%AE1%E7%95%AA%E5%87%BA%E5%85%A5%E3%82%8A%E5%8F%A3.jpg/250px-%E6%B0%B4%E4%BB%81%E7%9B%86%E5%94%90%E7%B7%9A_%E4%BA%AD%E5%AD%90%E9%A7%85%E3%81%AE1%E7%95%AA%E5%87%BA%E5%85%A5%E3%82%8A%E5%8F%A3.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "6ebe11d3531fccf4f66e250b618ab66c6c5691a1e948d85fca761faa5af85707",
+    "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%9E%90%EC%97%AD",
+    "pending_review": true,
+    "context_name": "정자역 1번 출구"
+  },
+  "kr-f88a489607fc": {
+    "place": "광화문역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Q498108_Gwanghwamun_A03.JPG/250px-Q498108_Gwanghwamun_A03.JPG?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "d79866b83317e50b528122ada795096e86f14a2d7abc2e102bec55c6294ed080",
+    "source": "https://ko.wikipedia.org/wiki/%EA%B4%91%ED%99%94%EB%AC%B8%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-d793bee16973": {
+    "place": "여주경찰서",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Yeoju_Police_Station.JPG/500px-Yeoju_Police_Station.JPG?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "d1d28e26b21afb473b9a8e1d42247a9e4797de36e98a7311a3b447589bc3fb23",
+    "source": "https://ko.wikipedia.org/wiki/%EC%97%AC%EC%A3%BC%EA%B2%BD%EC%B0%B0%EC%84%9C",
+    "pending_review": true
+  },
+  "kr-beae95a0348f": {
+    "place": "종로타워",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Incidental_view_of_Jongno_Tower_in_August_2024.jpg/960px-Incidental_view_of_Jongno_Tower_in_August_2024.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "983bac30e3c7483a48b56c9f59d1d6d907dd4facc6ab4df4cef526fa11237f26",
+    "source": "https://ko.wikipedia.org/wiki/%EC%A2%85%EB%A1%9C%ED%83%80%EC%9B%8C",
+    "pending_review": true
+  },
+  "kr-c4aee93e95e7": {
+    "place": "서울공연예술고등학교",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/School_of_Performing_Arts_Seoul_%28SOPA%29_-_Main_Building.jpg/960px-School_of_Performing_Arts_Seoul_%28SOPA%29_-_Main_Building.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "5a3202fd4cf4be1c9e32945b5091b4cbc71ac67e87aec210abbfb57c6882bfa6",
+    "source": "https://ko.wikipedia.org/wiki/%EC%84%9C%EC%9A%B8%EA%B3%B5%EC%97%B0%EC%98%88%EC%88%A0%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90",
+    "pending_review": true
+  },
+  "kr-739d20da8af2": {
+    "place": "한강철교",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Hangang_Railway_Bridge.jpg/960px-Hangang_Railway_Bridge.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "9e0913a6864cf37990c3caf267d17dec2d98803ba71c6cc497b333441ed34dc5",
+    "source": "https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B0%95%EC%B2%A0%EA%B5%90",
+    "pending_review": true
+  },
+  "kr-a29261bfddb9": {
+    "place": "수원공업고등학교",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Sugong.jpg/960px-Sugong.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "c1f9377c8a13007b3dd04bc135e61b11e88fd272b0bceebeebc8d6f27fe1f7bd",
+    "source": "https://ko.wikipedia.org/wiki/%EC%88%98%EC%9B%90%EA%B3%B5%EC%97%85%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90",
+    "pending_review": true
+  },
+  "kr-1da5aab79030": {
+    "place": "선운산",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/%EC%84%A0%EC%9A%B4%EC%82%B0.jpg/960px-%EC%84%A0%EC%9A%B4%EC%82%B0.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "c4392602d249bc1a0dc074c09aa5efd7faa78d9fce47570355094955cf5ff1d7",
+    "source": "https://ko.wikipedia.org/wiki/%EC%84%A0%EC%9A%B4%EC%82%B0",
+    "pending_review": true
+  },
+  "kr-ab66d536420d": {
+    "place": "하나고등학교",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Hana_Academy_Seoul_20200920_004.jpg/960px-Hana_Academy_Seoul_20200920_004.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "aee8ba9263306aa95b1d8dedc3e32f56c9f016d27103b79045370a693377214a",
+    "source": "https://ko.wikipedia.org/wiki/%ED%95%98%EB%82%98%EA%B3%A0%EB%93%B1%ED%95%99%EA%B5%90",
+    "pending_review": true
+  },
+  "kr-cfa63a69babe": {
+    "place": "노보텔 앰배서더 서울 용산",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/20200717_220248unidentified_places_in_south_korea_IMG_4033.jpg/960px-20200717_220248unidentified_places_in_south_korea_IMG_4033.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "a80ad737e978b7158f4de10606ab24cc12fd908457c24364508bb8c5cccb4e80",
+    "source": "https://ko.wikipedia.org/wiki/%EC%84%9C%EC%9A%B8%EB%93%9C%EB%9E%98%EA%B3%A4%EC%8B%9C%ED%8B%B0",
+    "pending_review": true,
+    "context_name": "서울드래곤시티"
+  },
+  "kr-f572cdf79be8": {
+    "place": "양재역(서초구청)",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/20260814_3%ED%98%B8%EC%84%A0_%EC%96%91%EC%9E%AC%EC%97%AD_%EC%97%AD%EB%AA%85%ED%8C%90.jpg/960px-20260814_3%ED%98%B8%EC%84%A0_%EC%96%91%EC%9E%AC%EC%97%AD_%EC%97%AD%EB%AA%85%ED%8C%90.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "a1d362a9e845c628310c1f72596d8e22a258e28202fa689ca54fc6c1a6d322a2",
+    "source": "https://ko.wikipedia.org/wiki/%EC%96%91%EC%9E%AC%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-6620981b0b07": {
+    "place": "양산역",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Yangsanstation.jpg/960px-Yangsanstation.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "d772ec83595240c653cc3f1a9c13d7cb3bd8e886cf911e2754801383097c37e9",
+    "source": "https://ko.wikipedia.org/wiki/%EC%96%91%EC%82%B0%EC%97%AD",
+    "pending_review": true
+  },
+  "kr-1521a4eb85e2": {
+    "place": "상봉버스터미널",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Sangbong_Bus_Terminal.jpg/960px-Sangbong_Bus_Terminal.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "4e1c87f1332f473d60b8e4ed2859c28a8117d8c134ff4cf96ff302b81e6b4382",
+    "source": "https://ko.wikipedia.org/wiki/%EC%83%81%EB%B4%89%ED%84%B0%EB%AF%B8%EB%84%90",
+    "pending_review": true
+  },
+  "kr-aec7af95e8c5": {
+    "place": "세종특별자치시청",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Sejong_City_Hall_West.jpg/500px-Sejong_City_Hall_West.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "769e176806305d01c5f71cc2eade29425d21176439ed727c93d463901c07eaaf",
+    "source": "https://ko.wikipedia.org/wiki/%EC%84%B8%EC%A2%85%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EC%8B%9C%EC%B2%AD",
+    "pending_review": true
+  },
+  "kr-ddf8ed624a60": {
+    "place": "용산전자상가",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Yongsan_Electronics_Market.jpg/500px-Yongsan_Electronics_Market.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "7c1dce22d66a5040a2176489ecb9a7e50ee571ee5fa2fd848cce0285f36dd6a2",
+    "source": "https://ko.wikipedia.org/wiki/%EC%9A%A9%EC%82%B0%EC%A0%84%EC%9E%90%EC%83%81%EA%B0%80",
+    "pending_review": true
+  },
+  "kr-678543e8c018": {
+    "place": "명성교회",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/MyungsungChurch.jpg/960px-MyungsungChurch.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "0ecf98961210f08884c7418f565c7609334ce12df2a62b56248097151bd7a2f7",
+    "source": "https://ko.wikipedia.org/wiki/%EB%AA%85%EC%84%B1%EA%B5%90%ED%9A%8C",
+    "pending_review": true
+  },
+  "kr-dee49aec19b7": {
+    "place": "서경대학교 북악관",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Seokyeong_University.JPG/500px-Seokyeong_University.JPG?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "3479ed00eac4ba2994dc178317b0de03cb8cbc12e6836297fd9db4ff94a86307",
+    "source": "https://ko.wikipedia.org/wiki/%EC%84%9C%EA%B2%BD%EB%8C%80%ED%95%99%EA%B5%90",
+    "pending_review": true,
+    "context_name": "서경대학교"
+  },
+  "kr-55a2a1deebe2": {
+    "place": "GT타워",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Seocho_Garak_Tower_East.jpg/960px-Seocho_Garak_Tower_East.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "b4f1e52d5a4e717879c4f58687620fa54750a83d776883e384fcfff90bb9a31d",
+    "source": "https://ko.wikipedia.org/wiki/GT%ED%83%80%EC%9B%8C",
+    "pending_review": true
+  },
+  "kr-b2c47309062a": {
+    "place": "신설동역 유령 승강장",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Sinseol-dong_abandoned_platform.jpg/250px-Sinseol-dong_abandoned_platform.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "36ff0763965e5061ca4f460ff97a74537cf98d5fa2f06b8d7ed1d87e75c64110",
+    "source": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%84%A4%EB%8F%99%EC%97%AD",
+    "pending_review": true,
+    "context_name": "신설동역 구 승강장 출입구"
+  },
+  "kr-d1575c68215a": {
+    "place": "원주세브란스기독병원",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/2020-04-03_10.41.41_Wonju_Sevrance_Christian_Hospital.jpg/500px-2020-04-03_10.41.41_Wonju_Sevrance_Christian_Hospital.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "4f983847d27d78b0262886412dc6424ee042d87b1e37a16bfdd328cde93f8490",
+    "source": "https://ko.wikipedia.org/wiki/%EC%97%B0%EC%84%B8%EB%8C%80%ED%95%99%EA%B5%90_%EC%9B%90%EC%A3%BC%EC%84%B8%EB%B8%8C%EB%9E%80%EC%8A%A4%EA%B8%B0%EB%8F%85%EB%B3%91%EC%9B%90",
+    "pending_review": true
+  },
+  "kr-91cbf725e442": {
+    "place": "대학로",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Daehakro.JPG/500px-Daehakro.JPG?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "f315fc578d878a9079f980c27c2db8d79fb5230fd264e412403a08c5a0483d56",
+    "source": "https://ko.wikipedia.org/wiki/%EB%8C%80%ED%95%99%EB%A1%9C_(%EC%84%9C%EC%9A%B8)",
+    "pending_review": true
+  },
+  "kr-5e590003e763": {
+    "place": "컨벤시아대로",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/%EC%BB%A8%EB%B2%A4%EC%8B%9C%EC%95%84%EB%8C%80%EB%A1%9C_2024.jpg/960px-%EC%BB%A8%EB%B2%A4%EC%8B%9C%EC%95%84%EB%8C%80%EB%A1%9C_2024.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "96a5db76cef9d5bbf719876139a636c289ef7104e358b2febb234540b02c6536",
+    "source": "https://ko.wikipedia.org/wiki/%EC%BB%A8%EB%B2%A4%EC%8B%9C%EC%95%84%EB%8C%80%EB%A1%9C",
+    "pending_review": true
+  },
+  "kr-15c02ebe1095": {
+    "place": "영동대로",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/20240105_%EC%98%81%EB%8F%99%EB%8C%80%EB%A1%9C.jpg/250px-20240105_%EC%98%81%EB%8F%99%EB%8C%80%EB%A1%9C.jpg?utm_source=ko.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sha256": "879c5dd9590c281153d312df0eba9af180879056b5836af89b7e54bb13b6d69d",
+    "source": "https://ko.wikipedia.org/wiki/%EC%98%81%EB%8F%99%EB%8C%80%EB%A1%9C",
+    "pending_review": true
+  },
+  "kr-a46d220bdd92": {
+    "place": "호텔엔트라",
+    "url": "https://stat.ameba.jp/user_images/20230620/00/gohanclub/c2/91/p/o0752047115301621268.png?caw=800",
+    "sha256": "16e802c7b2ded7e04d00ff7f7cfcfc7c09801446075047329397ed15de29c802",
+    "source": "https://ameblo.jp/gohanclub/entry-12808544276.html",
+    "pending_review": true,
+    "context_name": "호텔 엔트라 강남 · 객실 전망"
+  },
+  "kr-363a3b6d8c7e": {
+    "place": "파크 하얏트 부산",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/47/4154947_image2_1.jpg",
+    "sha256": "b3d431cb7004caaa22de19cf9fdd8277eb9c8b330a5f0ad51050e777f7407dff",
+    "source": "https://www.koreatriptips.com/accommodation/1986844.html",
+    "pending_review": true,
+    "content_id": 1986844,
+    "distance_m": 3,
+    "source_name": "파크 하얏트 부산"
+  },
+  "kr-438850cbce80": {
+    "place": "자드락",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/80/2950580_image2_1.jpg",
+    "sha256": "cdcf635ca97fb9c57eb30505a0412dc9c14ef495a0e3e6a2f769ff630b7970f4",
+    "source": "https://www.koreatriptips.com/accommodation/397738.html",
+    "pending_review": true,
+    "content_id": 397738,
+    "distance_m": 5,
+    "source_name": "자드락_하나독채_2"
+  },
+  "kr-967c484dc439": {
+    "place": "켄싱턴호텔 여의도",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/23/4114323_image2_1.jpg",
+    "sha256": "1374353cd3c9a93b001c0bd38182f2643547040aeb453bf2b0022a473b563430",
+    "source": "https://www.koreatriptips.com/accommodation/143113.html",
+    "pending_review": true,
+    "content_id": 143113,
+    "distance_m": 8,
+    "source_name": "켄싱턴호텔 여의도"
+  },
+  "kr-a94b2bedaa5a": {
+    "place": "아라리오 뮤지엄",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/30/3488530_image2_1.jpg",
+    "sha256": "58902c396d5b774f5d4af2468e73632e9fb95c1fc9121af1018a566eacc2f1eb",
+    "source": "https://www.koreatriptips.com/cultural-facilities/1941440.html",
+    "pending_review": true,
+    "content_id": 1941440,
+    "distance_m": 11,
+    "source_name": "아라리오뮤지엄 인 스페이스"
+  },
+  "kr-34becb4802f6": {
+    "place": "빅토리아펜션",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/85/4093185_image2_1.jpg",
+    "sha256": "a2751484afd52647bfb8728b54e00d1265891b62b9e8c4f81ab5dad9635cae52",
+    "source": "https://www.koreatriptips.com/accommodation/1271632.html",
+    "pending_review": true,
+    "content_id": 1271632,
+    "distance_m": 12,
+    "source_name": "빅토리아펜션"
+  },
+  "kr-3b0a52718000": {
+    "place": "롯데호텔 서울 도림",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/10/4116010_image2_1.jpg",
+    "sha256": "2fd956bc93e9c575586f9920dff331348815dd7d22742ef617dab008d974f377",
+    "source": "https://www.koreatriptips.com/accommodation/142729.html",
+    "pending_review": true,
+    "content_id": 142729,
+    "distance_m": 12,
+    "source_name": "더그랜드롯데 서울",
+    "context_name": "롯데호텔 서울"
+  },
+  "kr-dcb8941fd556": {
+    "place": "새소리물소리",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/45/3578545_image2_1.jpg",
+    "sha256": "2c3e3fea7c5e404faab0cebb8f94c4257d9fd7824a1d46f27c1725ada174ca7c",
+    "source": "https://www.koreatriptips.com/dining/1891205.html",
+    "pending_review": true,
+    "content_id": 1891205,
+    "distance_m": 13,
+    "source_name": "새소리 물소리"
+  },
+  "kr-c8813eb56099": {
+    "place": "내추럴 가든 529",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/95/4107095_image2_1.jpg",
+    "sha256": "288983119b445e74937346ac20d0d094788d3a6b18d9d50b8590ec7c0cbf5ae7",
+    "source": "https://www.koreatriptips.com/dining/2758049.html",
+    "pending_review": true,
+    "content_id": 2758049,
+    "distance_m": 18,
+    "source_name": "내추럴가든529"
+  },
+  "kr-f74c23e8212e": {
+    "place": "방주교회",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/18/4135418_image2_1.jpg",
+    "sha256": "bb8dee64da838d09b05ff881c87f392b44842da0b6b03bc823db0f2940400d85",
+    "source": "https://www.koreatriptips.com/tourist-attractions/2663244.html",
+    "pending_review": true,
+    "content_id": 2663244,
+    "distance_m": 29,
+    "source_name": "방주교회"
+  },
+  "kr-99af8f99f915": {
+    "place": "김녕미로공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/69/3556269_image2_1.jpg",
+    "sha256": "5de978bd9b6b4999c0402b15470bbb7fe0cab8b814a50e16a8d7600c62398ec5",
+    "source": "https://www.koreatriptips.com/tourist-attractions/127046.html",
+    "pending_review": true,
+    "content_id": 127046,
+    "distance_m": 33,
+    "source_name": "김녕미로공원"
+  },
+  "kr-6ca6a34b266a": {
+    "place": "탑정호수변생태공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/59/3577059_image2_1.jpg",
+    "sha256": "a0d41bd3f366044a1323964bfb174908e42161c3e838e0d015a644ff45828ae0",
+    "source": "https://www.koreatriptips.com/tourist-attractions/2719582.html",
+    "pending_review": true,
+    "content_id": 2719582,
+    "distance_m": 70,
+    "source_name": "탑정호 수변생태공원"
+  },
+  "kr-cf08bd19d086": {
+    "place": "장화리일몰조망지",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/23/3522923_image2_1.jpg",
+    "sha256": "fb2c9806bcec44a85d5cc6978a4be5cfb3c537536c0cd4e155249dbb2018a84a",
+    "source": "https://www.koreatriptips.com/tourist-attractions/2768079.html",
+    "pending_review": true,
+    "content_id": 2768079,
+    "distance_m": 106,
+    "source_name": "장화리일몰조망지"
+  },
+  "kr-8bace6229fc6": {
+    "place": "경의선책거리",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/79/3381279_image2_1.jpg",
+    "sha256": "965d86f5d9570ab0ffed6875d8de83441e1fecd2980daac4381c3d2a02c6ca1f",
+    "source": "https://www.koreatriptips.com/tourist-attractions/2500229.html",
+    "pending_review": true,
+    "content_id": 2500229,
+    "distance_m": 116,
+    "source_name": "경의선책거리"
+  },
+  "kr-3d8425b1b6d8": {
+    "place": "문광저수지 은행나무길",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/26/4093626_image2_1.jpg",
+    "sha256": "0a268938835e6591a1537afaaa75b9295fbbc5d2e157bb7f86bcafcfc2a74fa3",
+    "source": "https://www.koreatriptips.com/tourist-attractions/2684648.html",
+    "pending_review": true,
+    "content_id": 2684648,
+    "distance_m": 173,
+    "source_name": "문광저수지",
+    "context_name": "문광저수지"
+  },
+  "kr-72d8c6b3f128": {
+    "place": "요선암",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/61/4123561_image2_1.jpg",
+    "sha256": "2ffc5afecb1ed5b9d8dc79c3ad2bd0a97e5834533ac14b379ed2d571e0518ef5",
+    "source": "https://www.koreatriptips.com/tourist-attractions/2616104.html",
+    "pending_review": true,
+    "content_id": 2616104,
+    "distance_m": 188,
+    "source_name": "요선암 돌개구멍 (강원고생대 국가지질공원)"
+  },
+  "kr-b174307bf7f2": {
+    "place": "성읍민속마을",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/55/4126355_image2_1.jpg",
+    "sha256": "0a5b173a6abbe1c6c0b625124c6c3feb9a923ee37d3bf12fbcb37c9b4c4f2236",
+    "source": "https://www.koreatriptips.com/tourist-attractions/126471.html",
+    "pending_review": true,
+    "content_id": 126471,
+    "distance_m": 210,
+    "source_name": "성읍민속마을"
+  },
+  "kr-cd55173edc2c": {
+    "place": "대부바다향기테마파크",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/31/3533931_image2_1.jpg",
+    "sha256": "12f51dd034b5c404ebde0fad3035b50d1e672aaf1b4d6c6778899aabef2017d4",
+    "source": "https://www.koreatriptips.com/tourist-attractions/2656733.html",
+    "pending_review": true,
+    "content_id": 2656733,
+    "distance_m": 446,
+    "source_name": "대부바다향기테마파크"
+  },
+  "kr-8782ec481d2c": {
+    "place": "휘닉스 평창 스노우 파크",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/36/4144036_image2_1.jpg",
+    "sha256": "e416dedf7eb8395694cd4c50094d8ba96337bae9a99130b9518db30b9b5c5de3",
+    "source": "https://www.koreatriptips.com/tourist-attractions/128143.html",
+    "pending_review": true,
+    "content_id": 128143,
+    "distance_m": 742,
+    "source_name": "휘닉스 파크",
+    "context_name": "휘닉스 파크"
+  },
+  "kr-536ba2535ca7": {
+    "place": "옥정호",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/41/3372641_image2_1.jpg",
+    "sha256": "b3a965dd2705a42f31b2aafe66016623e520d6c8792043b68ee938464be485fc",
+    "source": "https://www.koreatriptips.com/tourist-attractions/126551.html",
+    "pending_review": true,
+    "content_id": 126551,
+    "distance_m": 1451,
+    "source_name": "옥정호"
+  },
+  "kr-548c9607a028": {
+    "place": "중문관광단지",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/97/3527897_image2_1.jpg",
+    "sha256": "ab1761d52781302076b712bf6695aaf140dee4aa904bb28f333d400f2d02eeb5",
+    "source": "https://www.koreatriptips.com/tourist-attractions/127492.html",
+    "pending_review": true,
+    "content_id": 127492,
+    "distance_m": 1885,
+    "source_name": "중문관광단지"
+  },
+  "kr-88150e7f0f67": {
+    "place": "미성마을",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/66/3537566_image2_1.jpg",
+    "sha256": "816409afea3ca39764034e141383ce77d50a7134a90be116bedf445eb0de5157",
+    "source": "https://www.koreatriptips.com/tourist-attractions/2681409.html",
+    "pending_review": true,
+    "content_id": 2681409,
+    "distance_m": 4,
+    "source_name": "혜원의 집",
+    "context_name": "혜원의 집"
+  },
+  "kr-789787d0fa12": {
+    "place": "라망시크레",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/98/4117498_image2_1.jpg",
+    "sha256": "402059cbbec90a7829a348f8fb0041474ed75af3ca25da2b23463193f366140c",
+    "source": "https://www.koreatriptips.com/accommodation/2586384.html",
+    "pending_review": true,
+    "content_id": 2586384,
+    "distance_m": 5,
+    "source_name": "레스케이프 호텔(L’Escape Hotel)",
+    "context_name": "레스케이프 호텔"
+  },
+  "kr-0f5fec87ac21": {
+    "place": "더플라자",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/27/3556827_image2_1.jpg",
+    "sha256": "b61b0b313723ce0da6f4bef2334e3e727f55ab0ee65b9a9090daacedd8fcd4f6",
+    "source": "https://www.koreatriptips.com/accommodation/142725.html",
+    "pending_review": true,
+    "content_id": 142725,
+    "distance_m": 7,
+    "source_name": "더 플라자 호텔 서울"
+  },
+  "kr-cbedf27f9974": {
+    "place": "갤러리아백화점 WEST점",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/94/4177394_image2_1.jpg",
+    "sha256": "3973472707d2bba77a0be9eb94b6bdb03ee68fb4e2322a666dc309faf9b35ed3",
+    "source": "https://www.koreatriptips.com/shopping/273772.html",
+    "pending_review": true,
+    "content_id": 273772,
+    "distance_m": 8,
+    "source_name": "갤러리아백화점 명품관"
+  },
+  "kr-a9b9a9d77df2": {
+    "place": "카페아라",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/42/3395842_image2_1.JPG",
+    "sha256": "e4cbe30c3aba7c6c2766115d6fb3b4a144087d76d3cded543182a48ff935d355",
+    "source": "https://www.koreatriptips.com/tourist-attractions/2767585.html",
+    "pending_review": true,
+    "content_id": 2767585,
+    "distance_m": 8,
+    "source_name": "경인아라뱃길 아라타워 전망대",
+    "context_name": "아라타워"
+  },
+  "kr-761f2a5b5dd0": {
+    "place": "삼청동쿠크",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/36/2666736_image2_1.jpg",
+    "sha256": "cb870b9f344f079d74388f6ca335367ae6dbae95eae29a392be007db4bfb2b84",
+    "source": "https://www.koreatriptips.com/tourist-attractions/2666751.html",
+    "pending_review": true,
+    "content_id": 2666751,
+    "distance_m": 9,
+    "source_name": "안녕인사동",
+    "context_name": "안녕인사동"
+  },
+  "kr-08099e2dd172": {
+    "place": "메가박스 상암",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/97/1805797_image2_1.jpg",
+    "sha256": "03c07ac16e60c09ba286b1ed98efaf5384189e4d3243ca03621e3e2ac2eea021",
+    "source": "https://www.koreatriptips.com/leisure-sports/131712.html",
+    "pending_review": true,
+    "content_id": 131712,
+    "distance_m": 10,
+    "source_name": "서울월드컵경기장",
+    "context_name": "서울월드컵경기장"
+  },
+  "kr-51db00c4d43a": {
+    "place": "경주세계문화엑스포공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/40/3537940_image2_1.jpg",
+    "sha256": "50899e6038ee7e6d6de2eeb132310819ee5f4a7eeaaba71fdde9683973b3bcc2",
+    "source": "https://www.koreatriptips.com/tourist-attractions/127487.html",
+    "pending_review": true,
+    "content_id": 127487,
+    "distance_m": 20,
+    "source_name": "경주APEC기념공원",
+    "context_name": "경주APEC기념공원"
+  },
+  "kr-09480b587373": {
+    "place": "서울국립현충원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/71/3531571_image2_1.jpg",
+    "sha256": "21023880a17e806278c2c706e707283529b95fd8a74f80f70d9e06b61ff9a987",
+    "source": "https://www.koreatriptips.com/tourist-attractions/126521.html",
+    "pending_review": true,
+    "content_id": 126521,
+    "distance_m": 93,
+    "source_name": "국립서울현충원"
+  },
+  "kr-162007c359cf": {
+    "place": "한국소리터",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/42/3350142_image2_1.jpg",
+    "sha256": "8a3e023b5e7ded4e78b5be40cb8c74a67ad3fca162437352deea969c0a7a70af",
+    "source": "https://www.koreatriptips.com/cultural-facilities/2022937.html",
+    "pending_review": true,
+    "content_id": 2022937,
+    "distance_m": 79,
+    "source_name": "지영희국악관",
+    "context_name": "지영희국악관"
+  },
+  "kr-0cb42882d655": {
+    "place": "남산공원 백범광장",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/70/3586270_image2_1.jpg",
+    "sha256": "cfe56f626aeac9972fc97d0a9cc658abf7bc91657ac23555e4e82d3f18a57e34",
+    "source": "https://www.koreatriptips.com/tourist-attractions/129418.html",
+    "pending_review": true,
+    "content_id": 129418,
+    "source_name": "백범광장(백범 김구선생 동상)"
+  },
+  "kr-924cc812709e": {
+    "place": "구리 한강 시민공원",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/23/4066023_image2_1.jpg",
+    "sha256": "942acd3a58441a3e824990c6a4442f4b7b97ef9ee303cc9d61ecd201e5453669",
+    "source": "https://www.koreatriptips.com/tourist-attractions/228874.html",
+    "pending_review": true,
+    "content_id": 228874,
+    "source_name": "구리한강시민공원(코스모스공원)"
+  },
+  "kr-b9127ba8d3f2": {
+    "place": "이화벽화마을",
+    "url": "https://tong.visitkorea.or.kr/cms/resource_photo/17/3580717_image2_1.jpg",
+    "sha256": "78b766ebe7024a575b3608a53dffb8282c8007033314a65ce7134cb9b89edc2d",
+    "source": "https://www.koreatriptips.com/en/tourist-attractions/4194445.html",
+    "pending_review": true,
+    "content_id": 4194445,
+    "source_name": "Ihwa Mural Village (이화벽화마을)"
+  },
+  "kr-fd33a2c11817": {
+    "place": "을숙도",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/18/3497118_image2_1.jpg",
+    "sha256": "c26985a62773bb28f1e18640139873b0b78a1a1e1f2a0a834f1060fdee23e7c6",
+    "source": "https://www.koreatriptips.com/tourist-attractions/127974.html",
+    "pending_review": true,
+    "content_id": 127974,
+    "source_name": "을숙도 공원"
+  },
+  "kr-ec19a5bcde55": {
+    "place": "대둔산",
+    "url": "https://tong.visitkorea.or.kr/cms/resource/87/3396487_image2_1.JPG",
+    "sha256": "3b0016f07731a6aad605f4d1676964913eceeaaf69433cb7cb69a980be1245ad",
+    "source": "https://www.koreatriptips.com/tourist-attractions/127673.html",
+    "pending_review": true,
+    "content_id": 127673,
+    "source_name": "대둔산도립공원(전북)"
+  }
+}

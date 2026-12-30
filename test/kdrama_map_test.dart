@@ -2,8 +2,13 @@ import 'dart:convert';
 
 import 'package:anitrip/account/supabase_api.dart';
 import 'package:anitrip/kdrama/kr_map_layer.dart';
+import 'package:anitrip/kdrama/kr_plan_points.dart';
+import 'package:anitrip/kdrama/kr_still_image.dart';
+import 'package:anitrip/explore/widgets/explore_search_bar.dart';
+import 'package:anitrip/map/map_work_widgets.dart';
 import 'package:anitrip/kdrama/kr_navigation.dart';
 import 'package:anitrip/kdrama/kr_spots.dart';
+import 'package:anitrip/kdrama/kr_stills.dart';
 import 'package:anitrip/kdrama/kr_spots_controller.dart';
 import 'package:anitrip/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -42,10 +47,34 @@ Map<String, dynamic> _row({
 };
 
 final _rows = [
-  _row(id: 'a', name: '地点A', lat: 37.566, lng: 126.975, tmdb: 1, drama: '鬼怪', ep: 1),
+  _row(
+    id: 'a',
+    name: '地点A',
+    lat: 37.566,
+    lng: 126.975,
+    tmdb: 1,
+    drama: '鬼怪',
+    ep: 1,
+  ),
   // 同一个地点出现在第二部剧里
-  _row(id: 'a', name: '地点A', lat: 37.566, lng: 126.975, tmdb: 2, drama: '另一部', ep: 3),
-  _row(id: 'b', name: '地点B', lat: 37.895, lng: 128.831, tmdb: 1, drama: '鬼怪', region: '강원특별자치도'),
+  _row(
+    id: 'a',
+    name: '地点A',
+    lat: 37.566,
+    lng: 126.975,
+    tmdb: 2,
+    drama: '另一部',
+    ep: 3,
+  ),
+  _row(
+    id: 'b',
+    name: '地点B',
+    lat: 37.895,
+    lng: 128.831,
+    tmdb: 1,
+    drama: '鬼怪',
+    region: '강원특별자치도',
+  ),
 ];
 
 KrSpotsController _controller() => KrSpotsController(
@@ -58,6 +87,9 @@ KrSpotsController _controller() => KrSpotsController(
 );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(KrStillIndex.load);
+
   group('导航链接', () {
     const to = LatLng(37.5661668, 126.9751703);
 
@@ -248,5 +280,144 @@ void main() {
     await c.load();
     await tester.pumpWidget(host(KrFilterBar(controller: c)));
     expect(find.text('韩国地图上还没有核实过的取景地。'), findsOneWidget);
+  });
+
+  testWidgets('窄屏下地图可以搜地点，保留同地点已选的剧，空筛选可清除', (tester) async {
+    tester.view.physicalSize = const Size(320, 600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final c = _controller();
+    await c.load();
+    c.filterDrama(2);
+    await tester.pumpWidget(host(KrFilterBar(controller: c)));
+    expect(find.byType(ExploreSearchBar), findsOneWidget);
+    expect(find.byType(MapWorkFilterBar), findsOneWidget);
+    await tester.tap(find.byType(ExploreSearchBar));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '地点A');
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ListTile, '地点A'));
+    await tester.pumpAndSettle();
+    final sheet = tester.widget<KrPlaceSheet>(find.byType(KrPlaceSheet));
+    expect(sheet.place.featured.dramaTmdbId, 2);
+    expect(c.dramaFilter, 2);
+    Navigator.pop(tester.element(find.byType(KrPlaceSheet)));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('kr-frames-only')));
+    await tester.pumpAndSettle();
+    expect(find.text('当前筛选没有已核实机位'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+    expect(c.places, hasLength(2));
+  });
+
+  testWidgets('同机位筛选内搜作品和地点只返回已核对的画面，选中后保持筛选', (tester) async {
+    final rows = [
+      ..._rows,
+      _row(
+        id: 'kr-d3621d40d736',
+        name: '湖畔木桥',
+        lat: 37.5,
+        lng: 127.0,
+        tmdb: 96162,
+        drama: '梨泰院 Class',
+        ep: 15,
+      ),
+      _row(
+        id: 'kr-d3621d40d736',
+        name: '湖畔木桥',
+        lat: 37.5,
+        lng: 127.0,
+        tmdb: 1,
+        drama: '鬼怪',
+        ep: 15,
+      ),
+    ];
+    final c = KrSpotsController(
+      repository: KrSpotRepository(
+        backend: _backend,
+        httpClient: MockClient(
+          (_) async => http.Response.bytes(utf8.encode(jsonEncode(rows)), 200),
+        ),
+      ),
+    );
+    await c.load();
+    c.filterFrames(true);
+    expect(c.searchPlaces('地点A'), isEmpty);
+    expect(c.searchPlaces('木桥').single.scenes, hasLength(1));
+    expect(c.regions, ['서울특별시']);
+    await tester.pumpWidget(host(KrFilterBar(controller: c)));
+    await tester.tap(find.byType(ExploreSearchBar));
+    await tester.pumpAndSettle();
+    expect(find.text('鬼怪'), findsNothing);
+    expect(
+      tester.widget<KrStillImage>(find.byType(KrStillImage)).still.path,
+      c.places.single.featured.still!.path,
+    );
+    await tester.enterText(find.byType(TextField), '梨泰院');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('梨泰院 Class'));
+    await tester.pumpAndSettle();
+    expect(c.dramaFilter, 96162);
+    expect(c.framesOnly, isTrue);
+    c.filterRegion('other');
+    expect(c.framePreviews(search: false), isEmpty);
+    c.focus(c.searchPlaces('木桥').single);
+    expect(c.framesOnly, isTrue);
+    expect(c.places.single.featured.episodeNumber, 15);
+    c.filterFrames(false);
+    expect(c.searchPlaces('地点A'), isNotEmpty);
+  });
+
+  testWidgets('地点打开大图，剧照和同机位图分开，未核实的不会进入拍摄计划', (tester) async {
+    final index = await KrStillIndex.load();
+    KrSpot scene(String id, int? ep) => KrSpot.fromSceneRow(
+      _row(
+        id: id,
+        name: '地点',
+        lat: 37,
+        lng: 127,
+        tmdb: 83941,
+        drama: '男朋友',
+        ep: ep,
+      ),
+      index: index,
+    )!;
+    final library = scene('kr-de603dd5836d', null);
+    expect(library.still?.path, '/bfpF1Bv0iAlSLDxB2fK8nZUQ8X6.jpg');
+    final bridge = scene('kr-df2d5956221e', 2);
+    expect(bridge.still, isNull);
+    // The cover is reserved, but the episode now has a second gallery still.
+    expect(bridge.preview?.kind, KrImageKind.episode);
+    expect(bridge.preview?.episode, 2);
+    expect(bridge.preview?.path, '/imUtgBmrqduvQa1DcAh5ar8nhhD.jpg');
+    expect(bridge.artwork.any((s) => s.kind == KrImageKind.series), isTrue);
+    expect(
+      bridge.artwork.map((s) => s.path),
+      isNot(contains('/xcIRqjmi6yaVtlYdl9wRgT1JklJ.jpg')),
+    );
+    expect(
+      bridge.artwork.map((s) => s.path),
+      isNot(contains(library.still!.path)),
+    );
+    expect(scene('other', 4).preview?.episode, 4);
+    expect(krPlaceToPoint(KrPlace([bridge])).referenceImageUrl, isNull);
+    expect(scene('other', null).preview?.kind, KrImageKind.series);
+    expect(
+      scene('other', 15).preview?.path,
+      isNot(index.lookup(83941, 15, 'kr-7e793ef19393')!.path),
+    );
+    await tester.pumpWidget(host(KrPlaceSheet(place: KrPlace([bridge]))));
+    expect(find.byKey(ValueKey('kr-artwork-${bridge.slug}')), findsOneWidget);
+    expect(find.byType(KrStillImage), findsWidgets);
+    expect(find.byKey(ValueKey('kr-hero-${bridge.slug}')), findsNothing);
+    expect(find.text('剧照仅供浏览，尚未核实此处机位'), findsOneWidget);
+    expect(find.text('同机位拍摄'), findsNothing);
+    await tester.pumpWidget(host(KrPlaceSheet(place: KrPlace([library]))));
+    expect(
+      tester.widget<KrStillImage>(find.byType(KrStillImage)).large,
+      isTrue,
+    );
+    expect(find.text('剧照仅供浏览，尚未核实此处机位'), findsNothing);
   });
 }

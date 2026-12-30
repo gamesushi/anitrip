@@ -2253,11 +2253,20 @@
   "kdramaStillsTitle": "Ảnh trong phim",
   "kdramaEpisodeStill": "Cảnh tập {n}",
   "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaStillsNote": "Ảnh lấy từ TMDB, là cảnh của tập đó, không nhất thiết là địa điểm này.",
+  "kdramaStillsNote": "Chạm để xem ảnh gốc và căn theo cảnh thực.",
   "krAddToPlan": "Thêm vào chuyến đi",
   "krAddedToPlan": "Đã thêm vào chuyến đi phim Hàn",
   "krAddToPlanFailed": "Không thêm được. Vui lòng thử lại.",
   "krNotInKorea": "Bạn không ở Hàn Quốc nên bản đồ hiển thị Seoul.",
   "krPlanDefaultName": "Chuyến đi phim Hàn",
-  "krPlanDefaultArea": "Hàn Quốc"
+  "krPlanDefaultArea": "Hàn Quốc",
+  "kdramaPoster": "Áp phích",
+  "krFramesOnly": "Có ảnh mẫu",
+  "krMatchShot": "Chụp cùng góc",
+  "krPickShot": "Chọn ảnh để chụp",
+  "krShotPlanNote": "Mở máy ảnh sẽ thêm cảnh vào kế hoạch.",
+  "krArtworkOnly": "Ảnh phim · Chưa xác minh góc chụp tại đây",
+  "krNoMatchingFrames": "Không có góc chụp đã xác minh cho bộ lọc này",
+  "krPlacePhoto": "Ảnh địa điểm thực tế",
+  "krShotReference": "Góc máy tham khảo"
 }

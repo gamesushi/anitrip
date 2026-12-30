@@ -1,12 +1,14 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
+import '../data/web_image_proxy.dart';
 import '../l10n/app_localizations.dart';
-import '../widgets/image_viewer_screen.dart';
 import 'drama.dart';
+import '../plan/pilgrimage_plan_controller.dart';
+import 'kr_scene_camera.dart';
 import 'kr_spots.dart';
+import 'kr_still_image.dart';
+import 'kr_stills.dart';
 import 'tmdb_client.dart';
 
 /// 韩剧作品详情：海报、三种语言名称、年份、简介、演员、取景地数量。
@@ -14,8 +16,10 @@ class KDramaDetailScreen extends StatefulWidget {
   const KDramaDetailScreen({
     required this.drama,
     this.client,
+    this.featuredScene,
     this.spots,
     this.onViewOnMap,
+    this.planController,
     super.key,
   });
 
@@ -23,11 +27,15 @@ class KDramaDetailScreen extends StatefulWidget {
   final Drama drama;
   final TmdbClient? client;
 
+  /// Keep the tapped carousel scene first while the rest of the work loads.
+  final KrSpot? featuredScene;
+
   /// 取景地来源；测试时换成假的。
   final KrSpotRepository? spots;
 
   /// 点“在地图查看”：调用方负责切到地图页。没有就不显示按钮。
   final VoidCallback? onViewOnMap;
+  final PilgrimagePlanController? planController;
 
   @override
   State<KDramaDetailScreen> createState() => _KDramaDetailScreenState();
@@ -36,11 +44,10 @@ class KDramaDetailScreen extends StatefulWidget {
 class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
   late Drama _drama = widget.drama;
   bool _loaded = false;
-  List<KrSpot> _spots = const [];
+  late List<KrSpot> _spots = [?widget.featuredScene];
   bool _spotsLoaded = false;
 
-  /// 集数 → 这一集的截图（TMDB）。
-  Map<int, String> _episodeStills = const {};
+  List<KrStill> _gallery = const [];
 
   @override
   void didChangeDependencies() {
@@ -54,29 +61,38 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
   Future<void> _loadSpots() async {
     final repository = widget.spots ?? KrSpotRepository();
     try {
-      final spots = await repository.spotsForDrama(widget.drama.tmdbId);
-      if (mounted) setState(() => _spots = spots);
-      if (spots.any((s) => s.episodeNumber != null)) {
-        unawaited(_loadEpisodeStills());
+      final index = await KrStillIndex.load();
+      if (!mounted) return;
+      setState(
+        () => _gallery = index.gallery(krSceneDramaId(widget.drama.tmdbId)),
+      );
+      final rows = await repository.spotsForDrama(widget.drama.tmdbId);
+      if (!mounted || rows.isEmpty) return;
+      // Keep episode order within each group and the tapped scene first.
+      final spots = [
+        ...rows.where((s) => s.still != null),
+        ...rows.where((s) => s.still == null && s.guide != null),
+        ...rows.where((s) => s.still == null && s.guide == null),
+      ];
+      final featured = widget.featuredScene;
+      if (featured == null) {
+        setState(() => _spots = spots);
+      } else {
+        bool matches(KrSpot s) =>
+            s.slug == featured.slug &&
+            s.dramaTmdbId == featured.dramaTmdbId &&
+            s.episodeNumber == featured.episodeNumber;
+        setState(
+          () => _spots = [
+            spots.firstWhere(matches, orElse: () => featured),
+            ...spots.where((s) => !matches(s)),
+          ],
+        );
       }
     } catch (_) {
       // 读不到就当作还没有取景地。
     } finally {
       if (mounted) setState(() => _spotsLoaded = true);
-    }
-  }
-
-  /// 只读第 1 季：绝大多数韩剧只有一季，取景地数据里也没有季数。
-  Future<void> _loadEpisodeStills() async {
-    final client = widget.client ?? TmdbClient();
-    try {
-      final stills = await client.episodeStills(
-        widget.drama.tmdbId,
-        language: tmdbLanguageFor(Localizations.localeOf(context)),
-      );
-      if (mounted) setState(() => _episodeStills = stills);
-    } catch (_) {
-      // 没有截图就不显示。
     }
   }
 
@@ -88,11 +104,6 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
     } catch (_) {
       // 补全失败就继续显示搜索结果里已有的信息。
     }
-  }
-
-  String? _episodeStillFor(KrSpot spot) {
-    final n = spot.episodeNumber;
-    return n == null ? null : _episodeStills[n];
   }
 
   @override
@@ -107,6 +118,11 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
       fontWeight: FontWeight.w700,
     );
     final names = drama.displayNames;
+    final gallery = <String, KrStill>{
+      for (final path in drama.stills) path: KrStill(path),
+      for (final still in _gallery) still.path: still,
+    }.values.toList();
+    final sources = _spots.map((s) => s.still?.source).nonNulls.toSet();
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(title: Text(drama.name)),
@@ -121,7 +137,7 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
                   child: Image.network(
-                    poster,
+                    webImageProxy(poster),
                     width: 120,
                     fit: BoxFit.cover,
                     errorBuilder: (_, _, _) =>
@@ -150,7 +166,9 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
                     if (drama.year != null) Text('${drama.year}', style: body),
                     const SizedBox(height: 8),
                     Text(
-                      l10n.kdramaSpotsCount(_spots.length),
+                      l10n.kdramaSpotsCount(
+                        _spots.map((s) => s.locationId).toSet().length,
+                      ),
                       key: const ValueKey('kdrama-spots-count'),
                       style: body,
                     ),
@@ -159,7 +177,7 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
               ),
             ],
           ),
-          if (drama.stills.isNotEmpty) ...[
+          if (gallery.isNotEmpty) ...[
             const SizedBox(height: 20),
             Text(l10n.kdramaStillsTitle, style: heading),
             const SizedBox(height: 8),
@@ -168,19 +186,17 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
               child: ListView.separated(
                 key: const ValueKey('kdrama-stills'),
                 scrollDirection: Axis.horizontal,
-                itemCount: drama.stills.length,
+                itemCount: gallery.length,
                 separatorBuilder: (_, _) => const SizedBox(width: 8),
                 itemBuilder: (context, index) {
-                  final path = drama.stills[index];
-                  return _StillImage(
+                  return KrStillImage(
                     key: ValueKey('kdrama-still-$index'),
-                    url: tmdbImageUrl(path, size: 'w300')!,
+                    still: gallery[index],
                     width: 196,
                     height: 110,
-                    onTap: () => ImageViewerScreen.show(
-                      context,
-                      imageUrl: tmdbImageUrl(path, size: 'original'),
-                    ),
+                    showLabel:
+                        gallery[index].source != "TMDB" ||
+                        gallery[index].episode != null,
                   );
                 },
               ),
@@ -201,48 +217,56 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
             ),
           if (_spotsLoaded && _spots.isEmpty)
             Text(l10n.kdramaSpotsEmpty, style: body)
-          else
+          else ...[
+            if (widget.planController != null && _spots.isNotEmpty)
+              Text(l10n.krShotPlanNote, style: const TextStyle(fontSize: 12)),
+            if (sources.isNotEmpty) KrStillNote(sources: sources),
             for (final spot in _spots)
-              ListTile(
-                key: ValueKey('kdrama-spot-${spot.slug}'),
-                contentPadding: EdgeInsets.zero,
-                leading: _episodeStillFor(spot) == null
-                    ? null
-                    : _StillImage(
-                        url: tmdbImageUrl(
-                          _episodeStillFor(spot),
-                          size: 'w185',
-                        )!,
-                        width: 72,
-                        height: 44,
-                        label: l10n.kdramaEpisodeStill(spot.episodeNumber!),
-                        onTap: () => ImageViewerScreen.show(
-                          context,
-                          imageUrl: tmdbImageUrl(
-                            _episodeStillFor(spot),
-                            size: 'original',
-                          ),
-                        ),
+              Padding(
+                key: ValueKey('kdrama-spot-${spot.slug}-${spot.episodeNumber}'),
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (spot.still ?? spot.placePhoto case final image?) ...[
+                      KrFramePreview(frame: image),
+                      const SizedBox(height: 10),
+                    ],
+                    Text(spot.name, style: heading),
+                    Text(
+                      [
+                        if (spot.episodeNumber != null)
+                          l10n.kdramaEpisodeShort(spot.episodeNumber!),
+                        if (spot.nameKo.isNotEmpty && spot.nameKo != spot.name)
+                          spot.nameKo,
+                        if (spot.area.isNotEmpty) spot.area,
+                      ].join(' · '),
+                      style: const TextStyle(
+                        color: AppColors.textSecondary,
+                        fontSize: 12,
                       ),
-                title: Text(spot.name),
-                subtitle: Text(
-                  [
-                    if (spot.episodeNumber != null)
-                      l10n.kdramaEpisodeShort(spot.episodeNumber!),
-                    if (spot.nameKo.isNotEmpty) spot.nameKo,
-                    if (spot.area.isNotEmpty) spot.area,
-                  ].join(' · '),
+                    ),
+                    if (spot.still case final still?) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        still.hint(
+                          Localizations.localeOf(context).languageCode,
+                        ),
+                        style: const TextStyle(fontSize: 13, height: 1.5),
+                      ),
+                      const SizedBox(height: 6),
+                    ],
+                    if (spot.guide case final guide?) KrGuideLink(guide),
+                    if (widget.planController != null)
+                      KrSceneCamera(
+                        scene: spot,
+                        controller: widget.planController!,
+                        prominent: spot.still != null,
+                      ),
+                  ],
                 ),
               ),
-          if (_episodeStills.isNotEmpty &&
-              _spots.any((s) => _episodeStillFor(s) != null))
-            Text(
-              l10n.kdramaStillsNote,
-              style: const TextStyle(
-                color: AppColors.textSecondary,
-                fontSize: 11,
-              ),
-            ),
+          ],
           if (drama.overview.isNotEmpty) ...[
             const SizedBox(height: 20),
             Text(l10n.kdramaOverviewTitle, style: heading),
@@ -270,73 +294,6 @@ class _KDramaDetailScreenState extends State<KDramaDetailScreen> {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// 一张 TMDB 图片：圆角、点开看大图；有 [label] 时在图上标出（例如"第 3 集画面"）。
-class _StillImage extends StatelessWidget {
-  const _StillImage({
-    required this.url,
-    required this.width,
-    required this.height,
-    required this.onTap,
-    this.label,
-    super.key,
-  });
-
-  final String url;
-  final double width;
-  final double height;
-  final VoidCallback onTap;
-  final String? label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: label,
-      child: GestureDetector(
-        onTap: onTap,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(6),
-          child: SizedBox(
-            width: width,
-            height: height,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.network(
-                  url,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) =>
-                      const ColoredBox(color: AppColors.surface),
-                ),
-                if (label != null)
-                  Align(
-                    alignment: Alignment.bottomLeft,
-                    child: Container(
-                      color: Colors.black54,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 3,
-                        vertical: 1,
-                      ),
-                      child: Text(
-                        label!,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 8,
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ),
-        ),
       ),
     );
   }

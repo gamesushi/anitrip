@@ -132,13 +132,28 @@ def category_of(place_type, place_name):
 
 
 EPISODE_RE = re.compile(r"(\d+)\s*(?:[~∼\-–,]\s*\d+\s*)*회")
+# Unknown episodes in the original import often use 화 instead of 회.
+# Accept explicit episode numbers only, not e.g. 2화장실, 3화재, or a range.
+SINGLE_HWA = re.compile(r"(?<!\d)([1-9]\d?)\s*화(?=에서|에|의|[. ,()~]|$)")
+
+
+def single_hwa(description):
+    text = clean(description)
+    if re.search(r"시즌|전체\s*\d|전편\s*\d|\d\s*[~∼,–-]\s*\d|\d\s*회", text):
+        return None
+    numbers = set(SINGLE_HWA.findall(text))
+    if numbers != set(re.findall(r"(\d+)\s*화", text)):
+        return None
+    return int(numbers.pop()) if len(numbers) == 1 else None
+
+
 KNOWN_TYPES = {"cafe", "station", "restaurant", "stay", "store"}
 
 
 def episode_of(description):
     """从"6회에서 ..."、"1~2회" 这类说明里取第一集。没有就是 None。"""
     m = EPISODE_RE.search(clean(description))
-    return int(m.group(1)) if m else None
+    return int(m.group(1)) if m else single_hwa(description)
 
 
 def category_for(item):

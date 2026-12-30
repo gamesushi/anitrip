@@ -15,6 +15,13 @@ bool hasAnyReferenceImage(PilgrimagePoint point) {
 }
 
 bool isLocalUploadedReference(PilgrimagePoint point) {
+  // Imported Korean locations are manual points too. Their downloaded
+  // thumbnails are a cache, not a replacement for the original online image.
+  if (point.sourceId?.startsWith('kr:') == true &&
+      _isCacheOrEmpty(point.referenceThumbnailPath) &&
+      _isCacheOrEmpty(point.referenceFullImagePath)) {
+    return false;
+  }
   if (point.source == PointSource.manual &&
       (_hasNonEmptyPath(point.referenceThumbnailPath) ||
           _hasNonEmptyPath(point.referenceFullImagePath))) {
@@ -55,4 +62,11 @@ bool _isLocalUploadPath(String? path) {
       normalized.startsWith('assets/user_reference_images/') ||
       normalized.contains('/user_references/') ||
       normalized.startsWith('assets/user_references/');
+}
+
+bool _isCacheOrEmpty(String? path) {
+  if (!_hasNonEmptyPath(path)) return true;
+  final normalized = '/${path!.replaceAll(r'\', '/')}';
+  return normalized.contains('/reference_thumbnails/') ||
+      normalized.contains('/reference_full/');
 }

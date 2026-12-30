@@ -1,0 +1,94 @@
+[
+  {
+    "tmdb": 129888,
+    "episode": 2,
+    "slug": "kr-ca500c4febf3",
+    "url": "https://tour.jeonju.go.kr/board/view.jeonju?boardId=BBS_0000022&dataSid=10201&menuCd=DOM_000000101012000000&paging=ok&startPage=7"
+  },
+  {
+    "tmdb": 129888,
+    "episode": 10,
+    "slug": "kr-762057bfb187",
+    "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&vcontsId=1660160",
+    "extra": true,
+    "coordinate_source": "https://infotravelog.com/places/5881",
+    "location": {
+      "name": "三浦海滩",
+      "name_ko": "삼포해변",
+      "name_en": "Sampo Beach",
+      "address_ko": "강원특별자치도 고성군 죽왕면 삼포해변길 15-4",
+      "latitude": 38.3149490205,
+      "longitude": 128.5354263465,
+      "region": "강원특별자치도",
+      "city": "고성군",
+      "category": "beach"
+    }
+  },
+  {
+    "tmdb": 129888,
+    "episode": 16,
+    "slug": "kr-ca500c4febf3",
+    "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&vcontsId=1660160",
+    "extra": true
+  },
+  {
+    "tmdb": 129888,
+    "episode": 9,
+    "slug": "kr-9dbd95deb27a",
+    "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=219&vcontsId=1660160",
+    "zh": "两人在春川大桥上看见彩虹，白易辰向罗希度告白。",
+    "en": "Yi-jin tells Hee-do he loves her as they watch a rainbow on Chuncheondaegyo Bridge."
+  },
+  {
+    "tmdb": 83941,
+    "episode": null,
+    "slug": "kr-5492b6040dc6",
+    "url": "https://www.mof.go.kr/doc/ko/selectDoc.do?bbsSeq=17&docSeq=28016&menuSeq=381",
+    "zh": "车秀贤和金振赫面对面坐着玩沙，场景在沙川津港旁的海滩。",
+    "en": "Soo-hyun and Jin-hyuk sit facing each other and play in the sand beside Sacheonjin Port."
+  },
+  {
+    "tmdb": 62511,
+    "episode": null,
+    "slug": "kr-373545b43916",
+    "url": "https://www.incheon.go.kr/goodmorning/GOOD010301/view?nttNo=2042184",
+    "zh": "仁川市的取景介绍里可以看到拍摄时期的松岛中央公园。",
+    "en": "The city guide shows Songdo Central Park as it looked when the series was filmed."
+  },
+  {
+    "tmdb": 65143,
+    "episode": null,
+    "slug": "kr-18b628385669",
+    "url": "https://itour.incheon.go.kr/thmtour/rcmdtour/detail.do?cotId=ITA21121416012008332",
+    "zh": "第 13、14 集的会谈场景在松岛 G 塔取景。",
+    "en": "Songdo G-Tower appears as the venue for the talks in episodes 13 and 14."
+  },
+  {
+    "tmdb": 65143,
+    "episode": null,
+    "slug": "kr-2b9117c3bb74",
+    "url": "https://itour.incheon.go.kr/thmtour/rcmdtour/detail.do?cotId=ITA21121416012008332",
+    "zh": "姜暮烟去见院长的顶层套房位于仁川奥克伍德酒店。",
+    "en": "The penthouse where Mo-yeon meets the hospital director is at Oakwood Premier Incheon."
+  },
+  {
+    "tmdb": 96162,
+    "episode": 11,
+    "slug": "kr-d84925e1b8d4",
+    "url": "https://itour.incheon.go.kr/thmtour/thmtour/detail.do?cotId=ITA21121416074516670",
+    "zh": "赵以瑞向朴世路告白时，背景是松岛 Triple Street 树上的灯串。",
+    "en": "The trees strung with lights on Triple Street frame Yi-seo’s confession to Sae-ro-yi."
+  },
+  {
+    "tmdb": 117376,
+    "slug": "kr-b3e1466b4ec3",
+    "episode": null,
+    "url": "https://mediahub.seoul.go.kr/archives/2001308"
+  },
+  {
+    "tmdb": 93097,
+    "slug": "kr-b24a1046a259",
+    "episode": null,
+    "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?con_type=11000&cotid=3e09029e-387a-400d-80f7-a3aa67d093a6"
+  }
+]

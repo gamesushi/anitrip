@@ -9,6 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../data/anitabi_image_fetcher.dart';
+import '../data/reference_panel.dart';
 import '../data/anitabi_image_source_scope.dart';
 import '../desktop/desktop_asset_image.dart';
 import '../l10n/app_localizations.dart';
@@ -101,7 +102,12 @@ class ImageViewerScreen extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       builder: (ctx) => kIsWeb
-          ? _WebSaveSheet(onSave: () => _saveImageFile(ctx, messenger))
+          ? _WebSaveSheet(
+              onSave: () {
+                Navigator.of(ctx).pop();
+                _saveImageFile(context, messenger);
+              },
+            )
           : _MobileSaveSheet(
               onShare: () async {
                 Navigator.of(ctx).pop();
@@ -133,20 +139,20 @@ class ImageViewerScreen extends StatelessWidget {
   }
 
   Future<void> _saveImageFile(
-    BuildContext sheetContext,
+    BuildContext viewerContext,
     ScaffoldMessengerState messenger,
   ) async {
-    final l10n = AppLocalizations.of(sheetContext)!;
-    Navigator.of(sheetContext).pop();
+    final l10n = AppLocalizations.of(viewerContext)!;
     try {
-      final imageBytes = await _resolveImageBytes(sheetContext);
+      final imageBytes = await _resolveImageBytes(viewerContext);
       if (imageBytes == null || imageBytes.isEmpty) {
         _showSnackBar(messenger, l10n.imageViewerReadFailed);
         return;
       }
+      if (!viewerContext.mounted) return;
       final extension = _preferredExtension();
       final result = await deliverPlanExport(
-        context: sheetContext,
+        context: viewerContext,
         bytes: imageBytes,
         fileName:
             'anitrip_image_${DateTime.now().microsecondsSinceEpoch}.$extension',
@@ -201,6 +207,7 @@ class ImageViewerScreen extends StatelessWidget {
       return Uint8List.fromList(anitabiBytes);
     }
 
+    if (ReferencePanel.isGuide(url)) return null;
     final response = await http.get(Uri.parse(url));
     if (response.statusCode < 200 || response.statusCode >= 300) {
       return null;
@@ -245,6 +252,7 @@ class ImageViewerScreen extends StatelessWidget {
           extension: _extensionFromUrl(url),
         );
       }
+      if (ReferencePanel.isGuide(url)) return null;
       final response = await http.get(Uri.parse(url));
       if (response.statusCode < 200 || response.statusCode >= 300) {
         return null;
@@ -275,6 +283,7 @@ class ImageViewerScreen extends StatelessWidget {
   }
 
   String _extensionFromUrl(String url) {
+    if (ReferencePanel.isGuide(url)) return 'png';
     final path = Uri.tryParse(url)?.path.toLowerCase() ?? '';
     if (path.endsWith('.png')) return 'png';
     if (path.endsWith('.webp')) return 'webp';
@@ -283,6 +292,9 @@ class ImageViewerScreen extends StatelessWidget {
   }
 
   String _preferredExtension() {
+    if (filePath == null && ReferencePanel.isGuide(imageUrl ?? '')) {
+      return 'png';
+    }
     final path = filePath ?? Uri.tryParse(imageUrl ?? '')?.path;
     final lowerPath = path?.toLowerCase() ?? '';
     if (lowerPath.endsWith('.png')) return 'png';
@@ -393,6 +405,7 @@ Future<Uint8List?> _resolveRemoteImageBytes(
   }
 
   try {
+    if (ReferencePanel.isGuide(url)) return null;
     final response = await http.get(Uri.parse(url));
     if (response.statusCode < 200 || response.statusCode >= 300) {
       return null;
@@ -569,7 +582,10 @@ class _MobileSaveSheet extends StatelessWidget {
           const SizedBox(height: 12),
           ListTile(
             leading: const Icon(Icons.share_outlined, color: Colors.white),
-            title: Text(l10n.btnShare, style: const TextStyle(color: Colors.white)),
+            title: Text(
+              l10n.btnShare,
+              style: const TextStyle(color: Colors.white),
+            ),
             onTap: onShare,
           ),
           ListTile(

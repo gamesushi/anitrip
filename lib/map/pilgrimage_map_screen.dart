@@ -10,6 +10,8 @@ import '../content/content_mode_switcher.dart';
 import '../kdrama/kr_map_layer.dart';
 import '../kdrama/kr_plan_points.dart';
 import '../kdrama/kr_spots_controller.dart';
+import '../kdrama/kr_still_image.dart';
+import '../kdrama/kr_stills.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../app_theme.dart';
@@ -37,6 +39,7 @@ import '../explore/explore_work_item.dart';
 import '../explore/work_importer.dart';
 import 'map_navigation_launcher.dart';
 import 'map_spots.dart';
+import 'map_point_marker.dart';
 import 'thumbnail_viewport_selection.dart';
 import 'gps_fix_stream.dart';
 import 'gps_track.dart';
@@ -519,7 +522,7 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
   Future<void> _stopGpsTrack() async {
     final finished = await _gpsRecorder.stop();
     _syncGpsTicker();
-    if (finished == null) {
+    if (!mounted || finished == null) {
       return;
     }
     _showSnackBar(
@@ -1284,17 +1287,8 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
 
   /// 把韩剧取景地加进当前的韩剧计划（韩剧模式下，当前计划就是韩剧计划）。
   Future<bool> _addKrPlaceToPlan(KrPlace place) async {
-    final repository = _controller.repository;
-    final plan = _controller.plan;
-    if (repository == null || !plan.isKDrama) return false;
-    if (plan.points.any((p) => p.id == krPointId(place))) return true;
     try {
-      final updated = await repository.addPointToPlan(
-        planId: plan.id,
-        point: krPlaceToPoint(place),
-      );
-      _controller.applyPlan(updated);
-      return true;
+      return await saveKrScene(_controller, krPlaceToPoint(place)) != null;
     } catch (_) {
       return false;
     }
@@ -1597,7 +1591,11 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
               if (contentModeController.value == ContentMode.kDrama)
                 KrSpotLayer(
                   controller: krSpotsController,
+                  showThumbnails: _showThumbnailMarkers,
+                  thumbnailLimit: widget.settings.mapThumbnailVisibleThreshold,
+                  imageLoadLimiter: _thumbnailLoadLimiter,
                   onAddToPlan: _addKrPlaceToPlan,
+                  planController: _controller,
                 ),
               PolygonLayer(
                 polygons: groupAreaPolygons(
@@ -1685,7 +1683,7 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
                             imageSource: widget.settings.anitabiImageSource,
                             onTap: () => _selectSpot(displaySpot.markerEntries),
                           )
-                        : _PointMarker(
+                        : MapPointMarker(
                             selected: isSelected,
                             status: status,
                             sequenceNumber: sequenceByPointId[point.id],
@@ -1847,7 +1845,11 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
                   ),
                   const SizedBox(height: 8),
                   if (contentModeController.value == ContentMode.kDrama)
-                    KrFilterBar(controller: krSpotsController)
+                    KrFilterBar(
+                      controller: krSpotsController,
+                      onAddToPlan: _addKrPlaceToPlan,
+                      planController: _controller,
+                    )
                   else if (widget.onStartSearch != null)
                     ExploreSearchBar(
                       hintText: AppLocalizations.of(context)!.exploreSearchHint,
@@ -1867,7 +1869,7 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
                       onClear: selectedWorkCount == 1 ? _clearWorkFocus : null,
                     ),
                   ],
-                  if (selectedGroup != null) ...[
+                  if (!isKr && selectedGroup != null) ...[
                     if (widget.onStartSearch != null || showWorkFilter)
                       const SizedBox(height: 8),
                     _MapGroupFilterBar(
@@ -1895,9 +1897,9 @@ class _PilgrimageMapScreenState extends State<PilgrimageMapScreen>
           Positioned(
             right: 12,
             top:
-                (widget.onStartSearch != null ? 140 : 76) +
-                (showWorkFilter ? 46 : 0) +
-                (_radarActive ? 46 : 0),
+                (isKr || widget.onStartSearch != null ? 140 : 76) +
+                (isKr || showWorkFilter ? 46 : 0) +
+                (_radarActive && !isKr ? 46 : 0),
             child: SafeArea(
               bottom: false,
               child: Column(
@@ -2378,92 +2380,6 @@ class _MapFloatingIconButton extends StatelessWidget {
   }
 }
 
-class _PointMarker extends StatelessWidget {
-  const _PointMarker({
-    required this.selected,
-    required this.status,
-    required this.onTap,
-    this.sequenceNumber,
-    this.color,
-  });
-
-  final bool selected;
-  final VisitStatus status;
-  final VoidCallback onTap;
-  final int? sequenceNumber;
-
-  /// Work colour used when several works share the map; null keeps the theme
-  /// accent.
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) {
-    final markerColors = switch (status) {
-      VisitStatus.current => (color ?? AppColors.accent, Colors.white),
-      VisitStatus.completed => (
-        AppColors.surfaceMuted,
-        AppColors.textSecondary,
-      ),
-      VisitStatus.pending => (AppColors.surface, color ?? AppColors.accentDark),
-    };
-
-    if (sequenceNumber != null) {
-      return GestureDetector(
-        onTap: onTap,
-        child: Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            color: markerColors.$1,
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: selected ? AppColors.warning : Colors.white,
-              width: selected ? 3 : 2,
-            ),
-            boxShadow: const [
-              BoxShadow(
-                color: Colors.black26,
-                blurRadius: 3,
-                offset: Offset(0, 1),
-              ),
-            ],
-          ),
-          alignment: Alignment.center,
-          child: Text(
-            '$sequenceNumber',
-            style: TextStyle(
-              color: markerColors.$2,
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-            ),
-          ),
-        ),
-      );
-    }
-
-    return IconButton(
-      tooltip: AppLocalizations.of(context)!.tooltipPoint,
-      onPressed: onTap,
-      style: IconButton.styleFrom(
-        backgroundColor: markerColors.$1,
-        foregroundColor: markerColors.$2,
-        side: BorderSide(
-          color: selected
-              ? AppColors.warning
-              : (status == VisitStatus.pending && color != null
-                    ? color!
-                    : AppColors.border),
-          width: selected ? 2 : 1,
-        ),
-      ),
-      icon: Icon(
-        status == VisitStatus.completed ? Icons.check : Icons.place,
-        size: 24,
-      ),
-    );
-  }
-}
-
 class _PointCard extends StatelessWidget {
   const _PointCard({
     required this.planId,
@@ -2655,6 +2571,27 @@ class _PointThumbnail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (point.sourceId?.startsWith('kr:') == true &&
+        point.work.id.startsWith('kr-tmdb-') && !hasAnyReferenceImage(point)) {
+      final id = int.tryParse(point.work.id.substring('kr-tmdb-'.length));
+      final ep = int.tryParse(point.episodeLabel.replaceFirst('EP ', ''));
+      // Display-only artwork must never be persisted by the reference cache.
+      return FutureBuilder<KrStillIndex>(
+        future: KrStillIndex.load(),
+        builder: (context, snapshot) {
+          final art = snapshot.data?.placePhoto(id, point.sourceId!.substring(3)) ??
+              snapshot.data?.artwork(id, ep).firstOrNull;
+          return art == null
+              ? const SizedBox.square(dimension: 64, child: Icon(Icons.movie_outlined))
+              : Tooltip(
+                  message: art is KrPlacePhoto
+                      ? AppLocalizations.of(context)!.krPlacePhoto
+                      : AppLocalizations.of(context)!.krArtworkOnly,
+                  child: KrStillImage(still: art, width: 76, height: 64),
+                );
+        },
+      );
+    }
     final repository = this.repository;
     final remoteImageUrl = hasRemoteReferenceImage(point)
         ? point.referenceImageUrl

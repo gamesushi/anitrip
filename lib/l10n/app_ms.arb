@@ -2253,11 +2253,20 @@
   "kdramaStillsTitle": "Gambar pegun",
   "kdramaEpisodeStill": "Gambar ep. {n}",
   "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaStillsNote": "Gambar daripada TMDB. Ia menunjukkan episod itu, bukan semestinya tempat ini.",
+  "kdramaStillsNote": "Ketik untuk melihat imej penuh dan sejajarkan latar di lokasi.",
   "krAddToPlan": "Tambah ke perjalanan",
   "krAddedToPlan": "Ditambah ke perjalanan K-Drama",
   "krAddToPlanFailed": "Tidak dapat ditambah. Sila cuba lagi.",
   "krNotInKorea": "Anda tidak di Korea, jadi peta menunjukkan Seoul.",
   "krPlanDefaultName": "Perjalanan K-Drama",
-  "krPlanDefaultArea": "Korea"
+  "krPlanDefaultArea": "Korea",
+  "kdramaPoster": "Poster",
+  "krFramesOnly": "Dengan rujukan",
+  "krMatchShot": "Rakam sudut sama",
+  "krPickShot": "Pilih imej dan rakam",
+  "krShotPlanNote": "Membuka kamera menambah adegan pada pelan.",
+  "krArtworkOnly": "Gambar drama · Sudut belum disahkan di sini",
+  "krNoMatchingFrames": "Tiada sudut disahkan untuk penapis ini",
+  "krPlacePhoto": "Foto lokasi",
+  "krShotReference": "Rujukan sudut kamera"
 }

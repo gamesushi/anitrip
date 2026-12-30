@@ -36,7 +36,7 @@ Future<String?> ensureReferenceThumbnailCached(
   if (existingPath != null &&
       thumbnailUrl != null &&
       isDesktopAssetPath(existingPath) &&
-      _cachedPathMatchesUrl(existingPath, thumbnailUrl)) {
+      referenceCachePathMatchesUrl(existingPath, thumbnailUrl)) {
     try {
       final existing = await tauri.readDesktopAsset(path: existingPath);
       if (existing.dataBase64.isNotEmpty) {
@@ -107,7 +107,7 @@ String _stableUrlHash(String value) {
   return hash.toRadixString(16).padLeft(8, '0');
 }
 
-bool _cachedPathMatchesUrl(String path, String url) {
+bool referenceCachePathMatchesUrl(String path, String url) {
   return path.contains('_${_stableUrlHash(url)}');
 }
 

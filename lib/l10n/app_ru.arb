@@ -2253,11 +2253,20 @@
   "kdramaStillsTitle": "Кадры",
   "kdramaEpisodeStill": "Кадр из серии {n}",
   "@kdramaEpisodeStill": {"placeholders": {"n": {"type": "int"}}},
-  "kdramaStillsNote": "Кадры из TMDB. Кадр серии показывает серию, а не обязательно это место.",
+  "kdramaStillsNote": "Откройте кадр и совместите ориентиры на месте.",
   "krAddToPlan": "Добавить в поездку",
   "krAddedToPlan": "Добавлено в поездку по К-драмам",
   "krAddToPlanFailed": "Не удалось добавить. Попробуйте ещё раз.",
   "krNotInKorea": "Вы не в Корее, поэтому показан Сеул.",
   "krPlanDefaultName": "Поездка по К-драмам",
-  "krPlanDefaultArea": "Корея"
+  "krPlanDefaultArea": "Корея",
+  "kdramaPoster": "Постер",
+  "krFramesOnly": "Только с кадром",
+  "krMatchShot": "Повторить кадр",
+  "krPickShot": "Выбрать кадр и снять",
+  "krShotPlanNote": "При открытии камеры сцена добавится в план.",
+  "krArtworkOnly": "Кадр сериала · Ракурс здесь не проверен",
+  "krNoMatchingFrames": "Нет проверенных ракурсов по этим фильтрам",
+  "krPlacePhoto": "Фото места съёмок",
+  "krShotReference": "Образец кадра"
 }

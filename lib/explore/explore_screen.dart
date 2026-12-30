@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../app_theme.dart';
 import '../content/content_mode.dart';
-import '../content/content_mode_switcher.dart';
+import 'widgets/explore_header.dart';
 import '../content/kdrama_home.dart';
 import '../data/anitabi_client.dart';
 import '../data/pilgrimage_repository.dart';
@@ -152,6 +152,7 @@ class _ExploreScreenState extends State<ExploreScreen>
   /// outside (e.g. the map tab's search bar).
   void _onSearchRequested() {
     if (widget.searchRequest?.value == true) {
+      if (contentModeController.value == ContentMode.kDrama) return;
       widget.searchRequest?.value = false;
       _startSearch();
     }
@@ -400,6 +401,7 @@ class _ExploreScreenState extends State<ExploreScreen>
     final workByKey = <String, (PilgrimageWork, String)>{};
     final pointCounts = <String, int>{};
     for (final plan in plans) {
+      if (plan.isKDrama) continue;
       final counts = <String, int>{};
       for (final point in plan.points) {
         counts.update(point.work.id, (value) => value + 1, ifAbsent: () => 1);
@@ -658,7 +660,22 @@ class _ExploreScreenState extends State<ExploreScreen>
   Widget build(BuildContext context) {
     super.build(context);
     final l10n = AppLocalizations.of(context)!;
-    final localWorks = _localWorks();
+
+    if (contentModeController.value == ContentMode.kDrama) {
+      return Scaffold(
+        backgroundColor: AppColors.background,
+        body: SafeArea(
+          bottom: false,
+          child: KDramaHome(
+            onOpenMap: widget.onOpenMap ?? () {},
+            planController: widget.controller,
+            plans: _allPlans ?? const [],
+            onRefresh: _loadAllPlans,
+            searchRequest: widget.searchRequest,
+          ),
+        ),
+      );
+    }
 
     // ── Search mode: full-screen results ────────────────────────────
     if (_isSearching) {
@@ -684,28 +701,7 @@ class _ExploreScreenState extends State<ExploreScreen>
       );
     }
 
-    // ── K-Drama mode: 韩剧首页 ────────────────────────────────────
-    if (contentModeController.value == ContentMode.kDrama) {
-      return Scaffold(
-        backgroundColor: AppColors.background,
-        body: SafeArea(
-          bottom: false,
-          child: ListView(
-            children: [
-              const Padding(
-                padding: EdgeInsets.fromLTRB(16, 12, 16, 8),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: ContentModeSwitcher(),
-                ),
-              ),
-              KDramaHome(onOpenMap: widget.onOpenMap ?? () {}),
-            ],
-          ),
-        ),
-      );
-    }
-
+    final localWorks = _localWorks();
     // ── Normal mode: catalog + collections ────────────────────────
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -717,39 +713,10 @@ class _ExploreScreenState extends State<ExploreScreen>
           child: CustomScrollView(
             slivers: [
               SliverToBoxAdapter(
-                child: ExploreSearchBar(
-                  hintText: l10n.exploreSearchHint,
-                  onTap: _startSearch,
-                ),
-              ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const ContentModeSwitcher(),
-                      const SizedBox(height: 8),
-                      Text(
-                        l10n.tabExplore,
-                        style: const TextStyle(
-                          color: AppColors.textPrimary,
-                          fontSize: 30,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 0,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        l10n.exploreTagline,
-                        style: const TextStyle(
-                          color: AppColors.textSecondary,
-                          fontSize: 14,
-                          letterSpacing: 0,
-                        ),
-                      ),
-                    ],
-                  ),
+                child: ExploreHeader(
+                  hint: l10n.exploreSearchHint,
+                  tagline: l10n.exploreTagline,
+                  onSearch: _startSearch,
                 ),
               ),
               SliverToBoxAdapter(
@@ -790,6 +757,7 @@ class _ExploreScreenState extends State<ExploreScreen>
                   builder: (context, _) {
                     final favorites = [
                       for (final work in FavoritesStore.instance.works)
+                        if (!work.key.startsWith('work:kr-tmdb-'))
                         ExploreWorkItem(
                           title: work.title,
                           bangumiId: work.bangumiId,

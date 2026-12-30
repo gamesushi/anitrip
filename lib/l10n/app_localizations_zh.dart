@@ -4914,7 +4914,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kdramaHeroTitle => '韩剧圣地巡礼';
 
   @override
-  String get kdramaHeroSubtitle => '走进你喜欢的韩剧里的那些地方。';
+  String get kdramaHeroSubtitle => '发现韩剧里的真实场景';
 
   @override
   String get kdramaComingSoon => '韩剧取景地正在逐个核实，核实过的地点会陆续上线。';
@@ -4941,7 +4941,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get regionJeju => '济州';
 
   @override
-  String get kdramaSearchHint => '搜索韩剧（韩文、英文、中文都行）';
+  String get kdramaSearchHint => '搜索韩剧名称';
 
   @override
   String get kdramaTokenMissing => '还没有配置 TMDB 访问令牌，暂时不能搜索韩剧。';
@@ -5020,7 +5020,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get kdramaStillsNote => '剧照来自 TMDB，是这一集的画面，不一定是这个地点。';
+  String get kdramaStillsNote => '点击查看原图，到现场对齐画面中的地标。';
 
   @override
   String get krAddToPlan => '加入巡礼计划';
@@ -5039,6 +5039,33 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get krPlanDefaultArea => '韩国';
+
+  @override
+  String get kdramaPoster => '海报';
+
+  @override
+  String get krFramesOnly => '只看有参考图的地点';
+
+  @override
+  String get krMatchShot => '同机位拍摄';
+
+  @override
+  String get krPickShot => '选图对比拍摄';
+
+  @override
+  String get krShotPlanNote => '拍摄时会将场景加入当前韩剧计划。';
+
+  @override
+  String get krArtworkOnly => '剧照仅供浏览，尚未核实此处机位';
+
+  @override
+  String get krNoMatchingFrames => '当前筛选没有已核实机位';
+
+  @override
+  String get krPlacePhoto => '取景地实景';
+
+  @override
+  String get krShotReference => '同机位参考';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -9927,7 +9954,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get kdramaHeroTitle => '韓劇聖地巡禮';
 
   @override
-  String get kdramaHeroSubtitle => '走進你喜歡的韓劇裡的那些地方。';
+  String get kdramaHeroSubtitle => '發現韓劇裡的真實場景';
 
   @override
   String get kdramaComingSoon => '韓劇取景地正在逐個核實，核實過的地點會陸續上線。';
@@ -9954,7 +9981,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get regionJeju => '濟州';
 
   @override
-  String get kdramaSearchHint => '搜尋韓劇（韓文、英文、中文都可以）';
+  String get kdramaSearchHint => '搜尋韓劇名稱';
 
   @override
   String get kdramaTokenMissing => '尚未設定 TMDB 存取權杖，暫時無法搜尋韓劇。';
@@ -10033,7 +10060,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get kdramaStillsNote => '劇照來自 TMDB，是這一集的畫面，不一定是這個地點。';
+  String get kdramaStillsNote => '點選原圖，在現場對齊畫面中的地標。';
 
   @override
   String get krAddToPlan => '加入巡禮計畫';
@@ -10052,4 +10079,31 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get krPlanDefaultArea => '韓國';
+
+  @override
+  String get kdramaPoster => '海報';
+
+  @override
+  String get krFramesOnly => '只看有參考圖的地點';
+
+  @override
+  String get krMatchShot => '同機位拍攝';
+
+  @override
+  String get krPickShot => '選圖對比拍攝';
+
+  @override
+  String get krShotPlanNote => '拍攝時會將場景加入目前的韓劇計畫。';
+
+  @override
+  String get krArtworkOnly => '劇照僅供瀏覽，尚未核實此處機位';
+
+  @override
+  String get krNoMatchingFrames => '目前篩選沒有已核實機位';
+
+  @override
+  String get krPlacePhoto => '取景地實景';
+
+  @override
+  String get krShotReference => '同機位參考';
 }

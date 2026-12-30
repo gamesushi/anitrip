@@ -23,8 +23,12 @@ import json
 import os
 import urllib.parse
 import urllib.request
+from pathlib import Path
+
+from kr_location_guides import add_scenes, apply_episode_index, read_guides, scene_supplements
 
 SITE = "https://anitrip.pages.dev"
+STILL_INDEX = Path(__file__).resolve().parents[1] / "assets" / "kr_stills.json"
 TMDB_IMG = "https://image.tmdb.org/t/p"
 TMDB_NOTE = "作品信息和海报来自 TMDB。本站使用 TMDB API，但未经 TMDB 认可或认证。"
 TMDB_NOTE_EN = "Series data and posters are from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB."
@@ -64,7 +68,7 @@ def load_remote(base, key):
         base, key, "drama_scenes",
         {
             "select": "episode_number,scene_title,scene_description,"
-            "kr_locations(slug,name,name_ko,name_en,address,address_ko,latitude,longitude,region,city,category,description),"
+            "kr_locations(id,slug,name,name_ko,name_en,address,address_ko,latitude,longitude,region,city,category,description),"
             "dramas(tmdb_id,slug,title,original_title,translated_title,overview,poster_path,first_air_date,updated_at)",
             "order": "id.asc",
         },
@@ -82,17 +86,43 @@ def load_remote(base, key):
 # ---- 整理 --------------------------------------------------------------------
 
 
+def scene_image(entry, episode, slug):
+    key = f"{episode if episode is not None else '-'}:{slug}"
+    frame = entry.get("frames", {}).get(key)
+    if not frame:
+        return None
+    if frame.get("locationPage"):
+        return frame["path"], "取景地剧照", frame["locationPage"]
+    return frame["path"], f"第 {episode} 集画面" if episode is not None else "同机位参考"
+
+
 def organize(data):
     """把场景行整理成 dramas / locations 两张表（按 slug）。"""
+    index = json.loads(STILL_INDEX.read_text(encoding="utf-8"))
     dramas, locations = {}, {}
-    for row in data.get("scenes") or []:
+    names = json.loads((Path(__file__).with_name("data") / "place_names_zh.json").read_text(encoding="utf-8"))
+    rows = list(apply_episode_index(data.get("scenes") or [], index))
+    # An incomplete SEO fixture may omit a source scene.
+    present = {((r.get("dramas") or {}).get("tmdb_id"), r.get("episode_number"),
+                (r.get("kr_locations") or {}).get("slug")) for r in rows}
+    extras = [f for f in scene_supplements() if (f["tmdb"], f["base_episode"], f["slug"]) in present]
+    for row in add_scenes(rows, read_guides() + extras):
         d, loc = row.get("dramas"), row.get("kr_locations")
         if not isinstance(d, dict) or not isinstance(loc, dict) or not d.get("slug") or not loc.get("slug"):
             continue
+        if loc.get("name") == loc.get("name_ko") and loc.get("name") in names:
+            loc = dict(loc, name=names[loc["name"]])
         dr = dramas.setdefault(d["slug"], {**d, "spots": []})
+        entry = index.get(str(d.get("tmdb_id")), {})
+        if not dr.get("poster_path"):
+            dr["poster_path"] = entry.get("poster")
         lo = locations.setdefault(loc["slug"], {**loc, "dramas": [], "media": []})
+        ep = row.get("episode_number")
+        key = f"{ep if ep is not None else '-'}:{loc['slug']}"
         scene = {
+            "guide": entry.get("guides", {}).get(key),
             "episode": row.get("episode_number"),
+            "image": scene_image(entry, row.get("episode_number"), loc["slug"]),
             "title": row.get("scene_title") or "",
             "description": row.get("scene_description") or "",
         }
@@ -120,6 +150,14 @@ STYLE = """
   .cta{display:inline-block;margin:12px 0;padding:8px 16px;background:#ff7eb6;color:#fff;border-radius:999px;font-weight:700}
   footer{margin-top:40px;padding-top:16px;border-top:1px solid #e5e5ea;color:#6e6e73;font-size:12px}
   nav{font-size:14px;margin-bottom:12px}
+  .scenes{padding:0;list-style:none;clear:both}
+  .scenes li div>a{display:block;font-weight:600}
+  .scenes li{display:flex;align-items:center;gap:12px;margin-bottom:16px;overflow-wrap:anywhere}
+  .still{position:relative;flex:0 0 min(32%,144px);border-radius:8px;overflow:hidden;background:#eef1f4}
+  .still img{width:100%;aspect-ratio:16/9;object-fit:contain;display:block}
+  .still img.cover{object-fit:contain}
+  .still span{position:absolute;bottom:0;left:0;color:white;background:#000a;font-size:11px;padding:1px 5px}
+  .poster{max-width:34%} figure img{max-width:100%;height:auto}
 """
 
 
@@ -180,29 +218,98 @@ def poster_url(d, size="w500"):
     return f"{TMDB_IMG}/{size}{d['poster_path']}" if d.get("poster_path") else None
 
 
+def still_html(scene, title):
+    if not scene.get("image"):
+        return ""
+    if len(scene["image"]) == 3:
+        _, label, page = scene["image"]
+        credit = {
+            "kdramamap.com": "KDramaMap",
+            "traveltodrama.com": "Travel to Drama",
+            "filme-p.com": "Filme-P",
+            "koreatravelart.wordpress.com": "korea.travel.art",
+            "kjtamusings.wordpress.com": "kjtamusings",
+            "kversal.com": "Kversal",
+            "lynnjourney.com": "Lynn Journey",
+            "thefangirlverdict.com": "The Fangirl Verdict",
+            "www.idntimes.com": "IDN Times",
+            "dramacurrent.com": "DramaCurrent",
+            "lilytogo.com": "LilyToGo",
+            "creatrip.com": "Creatrip",
+            "kasioda.com": "K Village MODULY",
+            "www.flyhoneystars.com": "FlyHoneyStars",
+        }.get(urllib.parse.urlsplit(page).hostname)
+        if not credit:
+            return ""
+        return f'<a href="{esc(page)}" rel="noreferrer">{credit} · {esc(label)} ↗</a>'
+    path, label = scene["image"]
+    maze = path.startswith("https://static.tvmaze.com/")
+    video = path.startswith("https://i.ytimg.com/vi/")
+    original = path if maze else f"{TMDB_IMG}/original{path}"
+    if video:
+        original = "https://www.youtube.com/watch?v=" + path.split("/")[4]
+    size = "w342" if label == "海报" else "w300"
+    thumb = path if maze or video else f"{TMDB_IMG}/{size}{path}"
+    css = ' class="cover"' if label == "海报" else ""
+    return (
+        f'<a class="still" href="{esc(original)}">'
+        f'<img{css} loading="lazy" src="{esc(thumb)}?anitrip=page" alt="{esc(title)} · {esc(label)}">'
+        f'<span>{esc(label)}</span></a>'
+    )
+
+
+def guide_html(scene):
+    guide = scene.get("guide")
+    if not guide:
+        return ""
+    return (f'<br>{esc(guide["zh"])} '
+            f'<a href="{esc(guide.get("urlZh") or guide["url"])}">{esc(guide["publisher"][0])} ↗</a>')
+
+
+def place_count(drama):
+    return len({s["loc"]["slug"] for s in drama["spots"]})
+
+
+def scene_list(rows):
+    note = ""
+    if any('class="still"' in row for row in rows):
+        sources = []
+        if any("image.tmdb.org" in row for row in rows):
+            sources.append("TMDB")
+        if any("i.ytimg.com" in row for row in rows):
+            sources.append("YouTube")
+        if any("static.tvmaze.com" in row for row in rows):
+            sources.append('<a href="https://www.tvmaze.com/">TVmaze</a>')
+        note = f'<p class="muted">{" · ".join(sources)} · 点击剧照查看原图，按画面中的地标对齐构图。</p>'
+    return note + '<ul class="scenes">' + "".join(rows) + '</ul>'
+
+
 def render_drama(d):
     names = names_of(d)
     title = f"{names[0]} 取景地 · 圣地巡礼 | AniTrip"
     year = (d.get("first_air_date") or "")[:4]
-    desc = f"{' / '.join(names)}{'（' + year + '）' if year else ''}的取景地：共 {len(d['spots'])} 处已核实地点。"
+    desc = f"{' / '.join(names)}{'（' + year + '）' if year else ''}的取景地：共 {place_count(d)} 处已核实地点。"
     spots = []
     for s in d["spots"]:
         loc = s["loc"]
-        ep = f"第 {s['episode']} 集 · " if s["episode"] else ""
+        info = [
+            f"第 {s['episode']} 集" if s["episode"] else "",
+            loc.get("name_ko") if loc.get("name_ko") != loc["name"] else "",
+            loc.get("region"),
+        ]
         spots.append(
-            f'<li><a href="{esc(location_url(loc["slug"]))}">{esc(loc["name"])}</a>'
-            f' <span class="muted">{esc(ep)}{esc(loc.get("name_ko") or "")}'
-            f'{" · " + esc(loc.get("region") or "") if loc.get("region") else ""}</span></li>'
+            f'<li>{still_html(s, names[0])}<div><a href="{esc(location_url(loc["slug"]))}">{esc(loc["name"])}</a>'
+            f'<span class="muted">{esc(" · ".join(filter(None, info)))}</span>{guide_html(s)}</div></li>'
         )
     poster = poster_url(d)
     body = f"""
-{f'<img class="poster" src="{esc(poster)}" alt="{esc(names[0])}" width="180" loading="lazy">' if poster else ''}
+{f'<img class="poster" src="{esc(poster)}?anitrip=page" alt="{esc(names[0])}" width="180" loading="lazy">' if poster else ''}
 <h1>{esc(names[0])}</h1>
 <p class="muted">{esc(' / '.join(names[1:]))}{' · ' + esc(year) if year else ''}</p>
 <p>{esc(d.get('overview'))}</p>
 <a class="cta" href="{SITE}/">在 App 里查看地图和路线</a>
-<h2>取景地（{len(d['spots'])}）</h2>
-<ul>{''.join(spots)}</ul>
+<h2>取景地（{place_count(d)}）</h2>
+{scene_list(spots)}
 """
     ld = {
         "@context": "https://schema.org",
@@ -269,8 +376,8 @@ def render_location(loc):
             if s["loc"]["slug"] == loc["slug"]:
                 ep = f"第 {s['episode']} 集" if s["episode"] else ""
                 scenes.append(
-                    f'<li><a href="{esc(drama_url(d["slug"]))}">{esc(names_of(d)[0])}</a> '
-                    f'<span class="muted">{esc(ep)} {esc(s["description"])}</span></li>'
+                    f'<li>{still_html(s, names_of(d)[0])}<div><a href="{esc(drama_url(d["slug"]))}">{esc(names_of(d)[0])}</a> '
+                    f'<span class="muted">{esc(ep)} {esc(s["description"])}</span>{guide_html(s)}</div></li>'
                 )
     body = f"""
 <h1>{esc(loc['name'])}</h1>
@@ -279,7 +386,7 @@ def render_location(loc):
 <span class="muted">{esc(loc.get('region') or '')} {esc(loc.get('city') or '')} · {lat:.5f}, {lng:.5f}</span></p>
 {credit}
 <h2>出现在这些剧里</h2>
-<ul>{''.join(scenes)}</ul>
+{scene_list(scenes)}
 <h2>导航</h2>
 <p>{' · '.join(f'<a href="{esc(u)}" rel="nofollow noopener">{esc(n)}</a>' for n, u in nav)}</p>
 <a class="cta" href="{SITE}/">在 App 里加入巡礼路线</a>
@@ -312,7 +419,7 @@ def render_location(loc):
 def render_index(dramas):
     items = "".join(
         f'<li><a href="{esc(drama_url(d["slug"]))}">{esc(names_of(d)[0])}</a>'
-        f' <span class="muted">{esc((d.get("first_air_date") or "")[:4])} · {len(d["spots"])} 处</span></li>'
+        f' <span class="muted">{esc((d.get("first_air_date") or "")[:4])} · {place_count(d)} 处</span></li>'
         for d in sorted(dramas.values(), key=lambda x: names_of(x)[0])
     )
     body = f"""

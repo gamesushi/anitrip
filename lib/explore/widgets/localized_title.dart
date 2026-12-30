@@ -40,6 +40,15 @@ class _LocalizedTitleState extends State<LocalizedTitle> {
     _recompute();
   }
 
+  @override
+  void didUpdateWidget(LocalizedTitle oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.item != oldWidget.item) {
+      _resolveStarted = false;
+      _recompute();
+    }
+  }
+
   void _recompute() {
     final locale = Localizations.localeOf(context);
     final isZh = locale.languageCode == 'zh';
@@ -76,7 +85,7 @@ class _LocalizedTitleState extends State<LocalizedTitle> {
       bangumiId: bangumiId,
       originalTitle: widget.item.titleOriginal ?? '',
     );
-    if (!mounted) return;
+    if (!mounted || widget.item.bangumiId != bangumiId) return;
     if (Localizations.localeOf(context).languageCode == 'zh') return;
     if (english != null && english.isNotEmpty && english != _text) {
       setState(() => _text = english);

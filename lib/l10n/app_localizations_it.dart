@@ -5212,7 +5212,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get kdramaStillsNote =>
-      'I fotogrammi provengono da TMDB. Mostrano l\'episodio, non per forza questo luogo.';
+      'Tocca per ingrandire e allineare i punti di riferimento.';
 
   @override
   String get krAddToPlan => 'Aggiungi al viaggio';
@@ -5231,4 +5231,34 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get krPlanDefaultArea => 'Corea';
+
+  @override
+  String get kdramaPoster => 'Locandina';
+
+  @override
+  String get krFramesOnly => 'Con riferimento';
+
+  @override
+  String get krMatchShot => 'Ricrea lo scatto';
+
+  @override
+  String get krPickShot => 'Scegli foto e scatta';
+
+  @override
+  String get krShotPlanNote =>
+      'La fotocamera aggiunge la scena al piano corrente.';
+
+  @override
+  String get krArtworkOnly =>
+      'Fotogramma della serie · Inquadratura non verificata';
+
+  @override
+  String get krNoMatchingFrames =>
+      'Nessuna inquadratura verificata con questi filtri';
+
+  @override
+  String get krPlacePhoto => 'Foto del luogo';
+
+  @override
+  String get krShotReference => 'Inquadratura di riferimento';
 }

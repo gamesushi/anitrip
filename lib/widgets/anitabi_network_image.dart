@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/anitabi_image_url.dart';
 import '../data/web_image_proxy.dart';
+import '../widgets/reference_image_provider.dart';
 import '../plan/pilgrimage_models.dart';
 import 'image_load_limiter.dart';
 
@@ -159,8 +160,8 @@ class _AnitabiNetworkImageState extends State<AnitabiNetworkImage> {
     }
 
     return widget.imageBuilder?.call(candidate, loadingBuilder, errorBuilder) ??
-        Image.network(
-          candidate,
+        Image(
+          image: referenceImageProvider(candidate),
           width: widget.width,
           height: widget.height,
           fit: widget.fit,

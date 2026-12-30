@@ -31,6 +31,13 @@ String? anitabiThumbnailImageUrl(String? url) {
   }
 
   final uri = Uri.tryParse(fullUrl);
+  if (uri != null &&
+      uri.host == 'image.tmdb.org' &&
+      uri.path.startsWith('/t/p/original/')) {
+    return uri
+        .replace(path: uri.path.replaceFirst('/original/', '/w300/'))
+        .toString();
+  }
   if (uri == null || !anitabiImageHosts.contains(uri.host)) {
     return fullUrl;
   }

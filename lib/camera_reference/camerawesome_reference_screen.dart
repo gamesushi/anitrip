@@ -56,9 +56,11 @@ class CamerawesomeReferenceScreen extends StatefulWidget {
     required this.point,
     required this.settings,
     this.controller,
+    this.initialReferenceBytes,
     super.key,
   });
 
+  final Uint8List? initialReferenceBytes;
   final PilgrimagePoint point;
   final AppSettings settings;
   final PilgrimagePlanController? controller;
@@ -92,6 +94,7 @@ class _CamerawesomeReferenceScreenState
   @override
   void initState() {
     super.initState();
+    _localReferenceBytes = widget.initialReferenceBytes;
     _overlayOpacity = ValueNotifier<double>(0.46);
     _zoom = ValueNotifier<double>(0);
     _nativeCameraController = _NativeCameraController();
@@ -337,7 +340,7 @@ class _CamerawesomeReferenceScreenState
               overlayOpacity: _overlayOpacity.value,
               referenceImageScale: widget.settings.referenceImageScale,
               onModeChanged: (mode) => setState(() => _mode = mode),
-              onOpacityChanged: (value) => _overlayOpacity.value = value,
+              onOpacityChanged: (value) => setState(() => _overlayOpacity.value = value),
               onPickReference: _pickReferenceImage,
               onPickGallery: _pickGalleryImage,
             )

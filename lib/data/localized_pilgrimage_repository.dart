@@ -1,3 +1,4 @@
+import '../kdrama/kr_plan_points.dart';
 import '../plan/pilgrimage_models.dart';
 import '../plan/plan_partition.dart';
 import '../utils/translation_service.dart';
@@ -11,7 +12,10 @@ class LocalizedPilgrimageRepository implements PilgrimageRepository {
   Future<PilgrimagePlan> _translate(PilgrimagePlan plan) async {
     final settings = await delegate.loadAppSettings();
     final resolvedLang = TranslationService.resolveLanguage(settings.language);
-    return TranslationService.translatePlan(plan, resolvedLang);
+    return TranslationService.translatePlan(
+      await withKrStills(plan),
+      resolvedLang,
+    );
   }
 
   Future<List<PilgrimagePlan>> _translateList(
@@ -19,9 +23,13 @@ class LocalizedPilgrimageRepository implements PilgrimageRepository {
   ) async {
     final settings = await delegate.loadAppSettings();
     final resolvedLang = TranslationService.resolveLanguage(settings.language);
-    return plans
-        .map((p) => TranslationService.translatePlan(p, resolvedLang))
-        .toList();
+    return [
+      for (final plan in plans)
+        TranslationService.translatePlan(
+          await withKrStills(plan),
+          resolvedLang,
+        ),
+    ];
   }
 
   @override

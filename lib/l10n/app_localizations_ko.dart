@@ -5047,7 +5047,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get kdramaStillsNote => '스틸컷은 TMDB 제공이며, 해당 회차의 장면으로 이 장소가 아닐 수 있습니다.';
+  String get kdramaStillsNote => '눌러서 원본을 보고 현장에서 배경을 맞춰 보세요.';
 
   @override
   String get krAddToPlan => '순례 계획에 추가';
@@ -5066,4 +5066,31 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get krPlanDefaultArea => '한국';
+
+  @override
+  String get kdramaPoster => '포스터';
+
+  @override
+  String get krFramesOnly => '참고 사진 있는 곳만';
+
+  @override
+  String get krMatchShot => '같은 구도로 촬영';
+
+  @override
+  String get krPickShot => '사진 선택 후 촬영';
+
+  @override
+  String get krShotPlanNote => '카메라를 열면 현재 한국 드라마 계획에 추가됩니다.';
+
+  @override
+  String get krArtworkOnly => '드라마 스틸컷 · 이 장소의 구도는 미확인';
+
+  @override
+  String get krNoMatchingFrames => '이 조건에 맞는 확인된 촬영 구도가 없어요';
+
+  @override
+  String get krPlacePhoto => '촬영지 실제 사진';
+
+  @override
+  String get krShotReference => '구도 참고';
 }

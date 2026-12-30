@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:anitrip/content/kdrama_home.dart';
-import 'package:anitrip/kdrama/drama.dart';
+import 'package:anitrip/kdrama/kr_explore_catalog.dart';
 import 'package:anitrip/kdrama/kdrama_detail_screen.dart';
 import 'package:anitrip/kdrama/tmdb_client.dart';
 import 'package:anitrip/l10n/app_localizations.dart';
@@ -104,6 +104,8 @@ TmdbClient _client({
 );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(KrExploreCatalog.load);
   group('TmdbClient', () {
     test('搜索只返回韩国剧，并带上令牌和语言', () async {
       final seen = <Uri>[];
@@ -191,7 +193,7 @@ void main() {
     locale: const Locale('zh'),
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    home: Scaffold(body: SingleChildScrollView(child: child)),
+    home: Scaffold(body: child),
   );
 
   testWidgets('搜索 → 结果 → 详情页', (tester) async {
@@ -199,6 +201,8 @@ void main() {
       host(KDramaHome(onOpenMap: () {}, client: _client())),
     );
 
+    await tester.tap(find.text('搜索韩剧名称'));
+    await tester.pump();
     await tester.enterText(
       find.byKey(const ValueKey('kdrama-search-field')),
       '鬼怪',
@@ -232,6 +236,19 @@ void main() {
         ),
       ),
     );
+    expect(find.textContaining('TMDB 访问令牌'), findsNothing);
+    await tester.tap(find.text('搜索韩剧名称'));
+    await tester.pump();
+    await tester.enterText(find.byType(TextField), 'no-such-drama-xyz');
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
     expect(find.textContaining('TMDB 访问令牌'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '男朋友');
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(ListTile, '男朋友'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.pumpAndSettle();
+    expect(find.text('热门作品'), findsOneWidget);
   });
 }

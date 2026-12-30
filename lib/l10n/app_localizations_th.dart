@@ -5132,8 +5132,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get kdramaStillsNote =>
-      'ภาพจาก TMDB เป็นภาพของตอนนั้น ไม่จำเป็นต้องเป็นสถานที่นี้';
+  String get kdramaStillsNote => 'แตะเพื่อดูภาพเต็มและจัดแนวกับสถานที่จริง';
 
   @override
   String get krAddToPlan => 'เพิ่มในแผนเดินทาง';
@@ -5152,4 +5151,31 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get krPlanDefaultArea => 'เกาหลี';
+
+  @override
+  String get kdramaPoster => 'โปสเตอร์';
+
+  @override
+  String get krFramesOnly => 'มีภาพอ้างอิง';
+
+  @override
+  String get krMatchShot => 'ถ่ายมุมเดียวกัน';
+
+  @override
+  String get krPickShot => 'เลือกภาพแล้วถ่าย';
+
+  @override
+  String get krShotPlanNote => 'เปิดกล้องเพื่อเพิ่มฉากลงในแผนปัจจุบัน';
+
+  @override
+  String get krArtworkOnly => 'ภาพจากซีรีส์ · ยังไม่ยืนยันมุมถ่ายที่นี่';
+
+  @override
+  String get krNoMatchingFrames => 'ไม่มีมุมถ่ายที่ยืนยันแล้วตามตัวกรองนี้';
+
+  @override
+  String get krPlacePhoto => 'ภาพสถานที่จริง';
+
+  @override
+  String get krShotReference => 'ภาพอ้างอิงมุมกล้อง';
 }
